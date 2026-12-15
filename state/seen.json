@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "lastCheckedAt": "2026-12-11T10:15:00+08:00",
-  "lastUpdatedAt": "2026-12-11T10:15:00+08:00",
+  "lastCheckedAt": "2026-12-15T18:30:00+08:00",
+  "lastUpdatedAt": "2026-12-15T18:30:00+08:00",
   "seenTweetIds": [
     "2126754224843473374",
     "2128595523787431957",
@@ -23,7 +23,8 @@
     "2131158266075906392",
     "2130722441203012027",
     "2130344597134201086",
-    "2130533972757082603"
+    "2130533972757082603",
+    "2128264504743997575"
   ],
   "seenUrls": [
     "https://x.com/poteto/status/2126754224843473374",
@@ -74,7 +75,8 @@
     "https://x.com/0xReso/status/2130344597134201086",
     "https://github.com/StarKnightt/world-taste",
     "https://x.com/sl1ma4/status/2130533972757082603",
-    "https://github.com/op7418/Humanizer-zh"
+    "https://github.com/op7418/Humanizer-zh",
+    "https://x.com/hanakoxbt/status/2128264504743997575"
   ],
   "seenSlugs": [
     "coding-scrap-and-rewrite",
@@ -140,7 +142,8 @@
     "gamedev-world-taste-3d-slop",
     "writing-humanizer-zh-fidelity",
     "repo-unslop-ui",
-    "repo-world-taste"
+    "repo-world-taste",
+    "workflow-one-agent-measurable-failure"
   ],
   "entries": [
     {
@@ -971,6 +974,26 @@
         "delta": 0,
         "reportPath": "benchmarks/reports/2026-12-11-writing-humanizer-zh-fidelity.md",
         "shortSummary": "保真满分但过于保守，残留通稿过渡腔平局"
+      }
+    },
+    {
+      "slug": "workflow-one-agent-measurable-failure",
+      "category": "workflow",
+      "title": "单代理闭环优先与可度量失败触发器",
+      "author": "@hanakoxbt（转述 Anthropic 智能体蓝图）",
+      "addedAt": "2026-12-15",
+      "sourceUrl": "https://x.com/hanakoxbt/status/2128264504743997575",
+      "status": "accepted",
+      "benchmark": {
+        "verdict": "pass",
+        "testedAt": "2026-12-15",
+        "taskId": "workflow-01-delegation-brief",
+        "mode": "direct",
+        "baselineScore": 7.3,
+        "treatmentScore": 9,
+        "delta": 1.7,
+        "reportPath": "benchmarks/reports/2026-12-15-workflow-one-agent-measurable-failure.md",
+        "shortSummary": "验收强制命令级可判定，复杂度绑定失败证据"
       }
     }
   ],

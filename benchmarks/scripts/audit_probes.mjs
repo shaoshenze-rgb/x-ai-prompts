@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Deterministic hard-probe auditor for prompt benchmarks.
- * Zero external dependencies. Computes objective metrics for coding / visual / gamedev / writing outputs.
+ * Zero external dependencies. Computes objective metrics for coding / visual / gamedev / writing / web / spine / workflow outputs.
  *
  * Usage:
  *   node benchmarks/scripts/audit_probes.mjs --category writing --file path/to/out.txt
@@ -216,17 +216,52 @@ function auditCoding(text, baseFile) {
   return result;
 }
 
+function auditGenericText(text) {
+  const cleaned = text.trim();
+  const nonCodeText = cleaned.replace(/```[\s\S]*?```/g, "").trim();
+  const fillerHits =
+    nonCodeText.match(/(好的[！!，,]|我很乐意|当然可以|希望这?能帮到你|如果还有其他问题|Certainly!|Sure!|I'd be happy to|Hope this helps)/gi) || [];
+  const clicheHits =
+    cleaned.match(/(赋能|抓手|闭环|全链路|生态体系|降本增效|重磅|震撼|颠覆性|史诗级|总而言之|综上所述|毋庸置疑)/g) || [];
+  const vagueHits =
+    cleaned.match(/(酌情处理|适当调整|视情况而定|根据实际情况|差不多|尽量做好|优化一下|完善一下)/g) || [];
+  const quantifiedNumbers = (cleaned.match(/(\d+(\.\d+)?\s*(ms|s|秒|帧|fps|px|%|度|°|行|次|条|天|小时))/g) || []).length;
+  const listItemCount = (cleaned.match(/^\s*(?:[-*]|\d+[.、)])/gm) || []).length;
+  const sentences = cleaned
+    .split(/[。！？!?\n]+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  return {
+    totalChars: cleaned.length,
+    nonCodeProseChars: nonCodeText.length,
+    sentenceCount: sentences.length,
+    avgSentenceChars: sentences.length ? Number((cleaned.length / sentences.length).toFixed(1)) : 0,
+    fillerCount: fillerHits.length,
+    clicheCount: clicheHits.length,
+    vagueWordingCount: vagueHits.length,
+    quantifiedParamCount: quantifiedNumbers,
+    listItemCount
+  };
+}
+
 function runAudit(category, filePath, baseFile) {
   const text = fs.readFileSync(filePath, "utf8");
   switch (category) {
     case "writing":
       return auditWriting(text);
     case "visual":
+    case "web":
+      // web（官网 / 活动页）与 visual 同为单文件 HTML 交付，复用反 AI 味硬探针
       return auditVisual(text);
     case "gamedev":
       return auditGamedev(text);
     case "coding":
       return auditCoding(text, baseFile);
+    case "spine":
+    case "workflow":
+      // spine / workflow 多为纯文本方案交付，使用通用文本质量探针
+      return auditGenericText(text);
     default:
       throw new Error(`Unsupported category: ${category}`);
   }
@@ -234,7 +269,7 @@ function runAudit(category, filePath, baseFile) {
 
 const args = parseArgs(process.argv.slice(2));
 if (!args.category || (!args.file && (!args.baseline || !args.candidate))) {
-  console.error("Usage: node audit_probes.mjs --category <coding|visual|gamedev|writing> (--file <path> | --baseline <aPath> --candidate <bPath>) [--base-file <origCode>]");
+  console.error("Usage: node audit_probes.mjs --category <coding|visual|gamedev|writing|web|spine|workflow> (--file <path> | --baseline <aPath> --candidate <bPath>) [--base-file <origCode>]");
   process.exit(2);
 }
 
