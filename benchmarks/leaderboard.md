@@ -4,8 +4,8 @@
   <img src="assets/benchmark-leaderboard.png" alt="Benchmark 实测总榜海报" width="760" />
 </p>
 
-截至 `2026-12-11`，全库累计完成 **43 组** 隔离 A/B 盲测实跑（含 42 条候选提示词 + 1 条 2024 角色扮演校准反例）：
-- **PASS（通过收录，保留在 `prompts/` 主库）**：**17 条**（`Δ >= +1.5` 且硬探针无倒退）
+截至 `2026-12-15`，全库累计完成 **44 组** 隔离 A/B 盲测实跑（含 43 条候选提示词 + 1 条 2024 角色扮演校准反例）：
+- **PASS（通过收录，保留在 `prompts/` 主库）**：**18 条**（`Δ >= +1.5` 且硬探针无倒退）
 - **WATCHLIST（边际有效 / 多轮适配 / 外部视频生图模型受限）**：**11 条**（归档见 [watchlist.md](watchlist.md)）
 - **REJECTED（打假 / 淘汰：天花板饱和、无显著收益或过度工程倒退）**：**15 条**（归档见 [rejected.md](rejected.md)）
 
@@ -28,6 +28,7 @@
 | 2026-12-09 | **PASS** | `gamedev` | 状态机驱动的可读动作战斗铁律 | `gamedev-05-action-combat-duel` | `7.5 → 9.5`（**+2.0**） | JS 语法 `True→True`，外链 `0→0`，手感信号 `4→4`，集中配置表 + 权威去重 | [报告](reports/2026-12-09-gamedev-mengto-action-combat-fsm.md) |
 | 2026-12-08 | **PASS** | `gamedev` | 街机级打击感 / Juice 注入 | `gamedev-01-arcade-core-toy` | `7.5 → 9.5`（**+2.0**） | JS 语法 `True→True`，外链 `0→0`，手感信号 `3→5` | [报告](reports/2026-12-08-backtest-gamedev-arcade-juice-hitstop.md) |
 | 2026-12-08 | **PASS** | `visual` | 减法聚焦 + 美术总监双端自审 | `visual-02-tool-panel-motion` | `7.5 → 9.5`（**+2.0**） | `transition: all` `1→0`，厚阴影 `1→1`，`slopFlags` `1→0` | [报告](reports/2026-12-08-backtest-visual-distill-and-art-director-review.md) |
+| 2026-12-15 | **PASS** | `workflow` | 单代理闭环优先与可度量失败触发器 | `workflow-01-delegation-brief` | `7.3 → 9.0`（**+1.7**） | 零废话零套话，任务书 `3170→1473` 字符，验收升级为可判定命令级检查 + `git diff --stat` 可审计防越权 | [报告](reports/2026-12-15-workflow-one-agent-measurable-failure.md) |
 | 2026-12-08 | **PASS** | `gamedev` | 先做 1 个上头核心玩具 | `gamedev-01-arcade-core-toy` | `8 → 9.5`（**+1.5**） | JS 语法 `True→True`，外链 `0→0`，手感信号 `3→5` | [报告](reports/2026-12-08-backtest-gamedev-core-toy-first.md) |
 | 2026-12-08 | **PASS** | `gamedev` | 像素与 2D 防糊锁格 | `gamedev-02-pixel-platformer` | `8.5 → 10`（**+1.5**） | JS 语法 `True→True`，外链 `0→0`，手感信号 `6→5` | [报告](reports/2026-12-08-backtest-gamedev-pixel-integer-lock.md) |
 | 2026-12-09 | WATCHLIST | `coding` | 先审后改·证据先行代码加固契约 | `coding-09-webhook-hardening` | `7.5 → 8.5`（**+1.0**） | 总字符 `7423→6772`，只读提案 `proseRatio=1.0`，防爆满分但单轮未交代码 | [报告](reports/2026-12-09-coding-evidence-first-hardening.md) |

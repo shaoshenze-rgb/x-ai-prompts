@@ -19,7 +19,10 @@ const CAT_CN = {
   coding: "写代码",
   visual: "做视觉",
   gamedev: "做游戏",
-  writing: "写作人设"
+  writing: "写作人设",
+  web: "做网页",
+  spine: "Spine动画",
+  workflow: "AI工作流"
 };
 
 function esc(s) {
@@ -533,7 +536,7 @@ const html = `<!DOCTYPE html>
   </div>
 
   <h1 class="hero-title">实测 X 上 ${totalRealPrompts} 条爆款 AI 提示词，通过率仅 <span class="hl">${passRate}%</span></h1>
-  <p class="hero-deck">面向写代码 / 做视觉 / 做游戏 / 写作人设共实测 ${totalBenchmarked} 组（含校准反例），采用合成脱敏题 + 隔离 A/B 盲评（10 分制），净提升 ≥ +1.5 且硬探针无倒退才正式收录。</p>
+  <p class="hero-deck">面向写代码 / 做视觉 / 做游戏 / 写作人设 / 做网页 / Spine 动画 / AI 工作流共实测 ${totalBenchmarked} 组（含校准反例），采用合成脱敏题 + 隔离 A/B 盲评（10 分制），净提升 ≥ +1.5 且硬探针无倒退才正式收录。</p>
 
   <div class="kpi-grid">
     <div class="kpi kpi-pass">
@@ -613,7 +616,7 @@ ${watchChipsHtml}
   </div>
 
   <div class="footer">
-    <span>全量 ${totalBenchmarked} 份脱敏盲测报告 &amp; 自动评测脚本开源：<span class="footer-repo">github.com/MagicLizi/x-ai-prompts</span></span>
+    <span>全量 ${totalBenchmarked} 份脱敏盲测报告 &amp; 自动评测脚本开源：<span class="footer-repo">github.com/shaoshenze-rgb/x-ai-prompts</span></span>
     <span>${esc(updatedDate)} · AUTO-GENERATED</span>
   </div>
 </div>

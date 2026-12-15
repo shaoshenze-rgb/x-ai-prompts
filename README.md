@@ -1,50 +1,86 @@
-# X (Twitter) 高能实战 AI 提示词库（经 Benchmark 盲测验证）
+# X AI 提示词库（经 Benchmark 盲测验证 · 自用版）
 
-面向 **写代码 / 做视觉（UI・动效） / 做游戏 / 去 AI 味调教** 场景，持续追踪 X (Twitter) 上高热度 AI 提示词与开源 Skill。
+我的个人提示词库：只收录经**隔离 A/B 盲测 + 硬指标探针**验证、相对裸模型净提升 `Δ >= +1.5` 且无副作用的实战提示词。每条都可以直接复制使用。目前共 18 条 PASS 收录（累计 44 组盲测）。
 
-> 核心原则：**不盲信 X 高赞标题党，全部先跑隔离 A/B 盲测 + 硬指标探针**。只有相对 2026 旗舰裸模型跑出 **净提升 Δ >= +1.5 分且无副作用** 的硬核提示词才会进入 `prompts/` 主库；测出来边际有效、天花板饱和或反作用翻车的，**全部脱敏留档**进 [观望档案](benchmarks/watchlist.md) 与 [打假/淘汰档案](benchmarks/rejected.md)。
+> **AI 查找提示词时请先看本目录表**定位到条目，再去对应的 `prompts/*.md` 文件里复制完整正文；未通过实测的提示词不会出现在 `prompts/` 主库，但翻车原因公开留档在 [打假档案](benchmarks/rejected.md) 与 [观望档案](benchmarks/watchlist.md)。
+
+基于 [MagicLizi/x-ai-prompts](https://github.com/MagicLizi/x-ai-prompts)。
 
 <p align="center">
-  <img src="benchmarks/assets/benchmark-leaderboard.png" alt="X AI Prompt Benchmark 自动盲测总榜" width="820" />
+  <img src="benchmarks/assets/benchmark-leaderboard.png" alt="Benchmark 自动盲测总榜" width="820" />
 </p>
 
 ---
 
-## 目录导航（主库仅收 PASS，全库 100% 已实测）
+## 总目录：每条提示词什么场景用
 
-| 分类 | 内容重点 | 入口 |
-| :--- | :--- | :--- |
-| **写代码（3 条 PASS）** | 设计树追问拷打（+5.5）、高杠杆工程术语硬约束（+3.5）、仓库规则审计与盲法消融（+2.5） | [prompts/coding.md](prompts/coding.md) |
-| **做视觉（7 条 PASS）** | 封杀默认紫蓝模板（+5.0）、UI 文案与装饰硬删铁律（+4.5）、砍废话排版（+3.5）、反 AI 味三级门禁（+3.0）、LLM UI 坏味道防泄漏（+3.0）、减法与美术总监自审（+2.0）、界面微质感工程铁律（+2.0） | [prompts/visual.md](prompts/visual.md) |
-| **做游戏（6 条 PASS）** | 单文件游戏多视口防裁切（+2.5）、街机级打击感 Juice（+2.0）、状态机动作战斗铁律（+2.0）、Three.js 3D 美术导演清单（+2.0）、先做核心玩具（+1.5）、像素整数锁格（+1.5） | [prompts/gamedev.md](prompts/gamedev.md) |
-| **写作与人设（1 条 PASS）** | 角色人设盲审自循环（+2.5） | [prompts/writing.md](prompts/writing.md) |
-| **高星开源 Skill 仓** | 已核实可装的工程、设计、动效、游戏开发 Agent Skills 仓库 | [skills-and-repos.md](skills-and-repos.md) |
-| **Benchmark 总榜（43 组实测）** | 全量隔离 A/B 盲测跑分总表（17 PASS / 11 WATCHLIST / 15 REJECTED） | [benchmarks/leaderboard.md](benchmarks/leaderboard.md) |
-| **打假 / 淘汰档案（15 条）** | 实测无效、天花板饱和或过度工程倒退的 X 热门提示词公开归档（全脱敏） | [benchmarks/rejected.md](benchmarks/rejected.md) |
-| **观望 / 受限档案（11 条）** | 边际有效（+0.5~+1.0）或强依赖外部闭源视频/生图模型的记录 | [benchmarks/watchlist.md](benchmarks/watchlist.md) |
+### 写代码 — [prompts/coding.md](prompts/coding.md)
+
+| 提示词 | 什么场景用 | 实测 Δ |
+| :--- | :--- | :---: |
+| [设计树追问拷打](prompts/coding.md#1-设计树追问拷打动手前穷尽决策绝不瞎猜) | 新功能立项、复杂重构或提 PR 前，防止 AI 带着一堆未确认假设直接开写 | +5.5 |
+| [高杠杆工程术语硬约束](prompts/coding.md#3-高杠杆工程术语硬约束不可表示状态--解析而非校验--禁废话单测) | 写订单、订阅、支付、审批等复杂状态机与边界解析，防止松散布尔拼出矛盾状态和假测试 | +3.5 |
+| [仓库规则审计与盲法消融](prompts/coding.md#2-仓库规则审计与盲法消融清理失效的-agentsmd--claudemd) | 仓库里 AGENTS.md / CLAUDE.md 越积越多，想瘦身并把软规则升级成确定性门禁 | +2.5 |
+
+### 做视觉（UI / 动效）— [prompts/visual.md](prompts/visual.md)
+
+| 提示词 | 什么场景用 | 实测 Δ |
+| :--- | :--- | :---: |
+| [封杀默认紫蓝模板](prompts/visual.md#1-封杀默认紫蓝模板先定美术方向再写代码) | 做任何落地页 / 官网 / Web UI，杜绝居中大标题 + 紫蓝渐变 + 三张相同卡片的 AI 模板味 | +5.0 |
+| [UI 文案与装饰件去 AI 腔硬删铁律](prompts/visual.md#7-ui-文案与装饰件去-ai-腔硬删铁律专治-dashboard-脉冲点彩色边条与多重数据编码) | 做 Dashboard、数据看板，清除脉冲点、彩色边条、假指标与机器人解说腔 | +4.5 |
+| [砍废话排版](prompts/visual.md#2-砍废话排版瞬间去掉一半-ai-塑料味) | 页面文案冗长空洞、到处是废话副标题时，一键去塑料味 | +3.5 |
+| [反 AI 味三级门禁与穿帮黑名单](prompts/visual.md#3-反-ai-味三级门禁与隐蔽穿帮黑名单专治新一代精致模板腔) | 视觉已经不错但仍有说不清的"精致模板腔"，需要逐条排查隐蔽穿帮 | +3.0 |
+| [LLM UI 坏味道防泄漏与动机审计](prompts/visual.md#5-llm-ui-坏味道防泄漏与动机审计专治上下文泄漏伪遥测与第二代文艺模板) | 防止 AI 在 UI 里塞伪遥测数据、无用徽章卡片和上下文泄漏文案 | +3.0 |
+| [减法聚焦 + 美术总监双端自审](prompts/visual.md#4-减法聚焦--美术总监双端自审) | 页面元素越加越多、失焦时，砍掉装饰并强制双端自审 | +2.0 |
+| [界面微质感工程铁律](prompts/visual.md#6-界面微质感工程铁律同心圆角--可中断动效--外扩热区) | 打磨界面细节：同心圆角、动效可中断、触控热区等 19 条工程级质感规则 | +2.0 |
+
+### 做游戏 — [prompts/gamedev.md](prompts/gamedev.md)
+
+| 提示词 | 什么场景用 | 实测 Δ |
+| :--- | :--- | :---: |
+| [单文件游戏视听氛围与多视口防裁切](prompts/gamedev.md#5-单文件游戏视听氛围与多视口防裁切) | 单文件 HTML 游戏在宽屏/窄屏下被裁切、没有音效氛围时 | +2.5 |
+| [街机级打击感 / Juice 注入](prompts/gamedev.md#1-街机级打击感--juice-注入) | 游戏手感发飘发干，需要顿帧、震屏、粒子、音效一套打击感 | +2.0 |
+| [状态机驱动的可读动作战斗铁律](prompts/gamedev.md#4-状态机驱动的可读动作战斗铁律消除判绘脱节与无脑复读) | 动作游戏战斗判定与动画脱节、敌人无脑复读攻击时 | +2.0 |
+| [Three.js 3D 世界美术导演清单](prompts/gamedev.md#6-threejs-3d-世界美术导演与反塑料清单world-taste) | Three.js 3D 场景一股塑料味、光线构图假时 | +2.0 |
+| [先做 1 个上头核心玩具](prompts/gamedev.md#2-先做-1-个上头核心玩具拒绝菜单地狱) | 新项目一上来就堆菜单/系统，核心玩法迟迟不好玩 | +1.5 |
+| [像素与 2D 防糊锁格](prompts/gamedev.md#3-像素与-2d-防糊锁格) | 像素游戏画面发糊、抖动、亚像素错位 | +1.5 |
+
+### 写作与人设 — [prompts/writing.md](prompts/writing.md)
+
+| 提示词 | 什么场景用 | 实测 Δ |
+| :--- | :--- | :---: |
+| [角色人设盲审自循环](prompts/writing.md#1-角色人设盲审自循环批量跑样本--独立盲审--反推删改专治客服味和油腻腔) | 调教 AI 角色 / 客服 / 品牌人设时，批量跑样本独立盲审，根治客服味和油腻腔 | +2.5 |
+
+### 做网页（官网 / 活动页）— [prompts/web.md](prompts/web.md)
+
+暂无通过 Benchmark 的条目（题库已就绪，每日巡检实测后更新）。
+
+### Spine / 立绘动画 — [prompts/spine.md](prompts/spine.md)
+
+暂无通过 Benchmark 的条目（题库已就绪，每日巡检实测后更新）。
+
+### AI 工作流（派活 / 审查 / 需求追问）— [prompts/workflow.md](prompts/workflow.md)
+
+| 提示词 | 什么场景用 | 实测 Δ |
+| :--- | :--- | :---: |
+| [单代理闭环优先与可度量失败触发器](prompts/workflow.md#1-单代理闭环优先与可度量失败触发器派活任务书防过度设计) | 给 AI / 同事写派活任务书、验收标准时，防止越写越厚而验收只剩空话 | +1.7 |
 
 ---
+
+## 评测档案
+
+| 内容 | 入口 |
+| :--- | :--- |
+| Benchmark 总榜（全部实测跑分） | [benchmarks/leaderboard.md](benchmarks/leaderboard.md) |
+| 打假 / 淘汰档案（实测无效或翻车，公开留档） | [benchmarks/rejected.md](benchmarks/rejected.md) |
+| 观望 / 边际有效档案 | [benchmarks/watchlist.md](benchmarks/watchlist.md) |
+| 高星开源 Skill 仓库清单 | [skills-and-repos.md](skills-and-repos.md) |
+| 评测规则与脚本说明 | [benchmarks/README.md](benchmarks/README.md) |
+| 每日巡检日志 | [daily-log/](daily-log/) |
 
 ## 收录标准（先跑 Benchmark，宁缺毋滥）
 
-1. **短而狠，能直用**：能用一两句硬约束解决的问题，绝不塞进一段空泛套话。
-2. **必须过 Benchmark 门禁**：所有新候选提示词必须在标准化脱敏合成题上跑隔离 A/B 对照 + 硬指标探针 + 随机盲法裁判；只有净提升 `Δ >= +1.5` 分（10 分制）且无副作用才会正式收录进 `prompts/` 主库。
-3. **淘汰与翻车也公开留档**：测出来无效、纯安慰剂或产生副作用的提示词不进主库，但全部脱敏归档到 [benchmarks/rejected.md](benchmarks/rejected.md) 与 [benchmarks/reports/](benchmarks/reports/)，不删历史。
-4. **中文优先 & 零隐私泄漏**：全库提供可直接复制的自然中文版，提交前强制通过 `node benchmarks/scripts/sanitize_check.mjs` 公开脱敏门禁。
-5. **每日巡检，有真干货才推送**：每日自动追踪 X 上新冒头的高信号提示词；没通过 Benchmark 的不打扰推送，但脱敏评测记录会透明归档进仓库。
-
-> 评测规则与运行脚本详见 [benchmarks/README.md](benchmarks/README.md)。
-
----
-
-## 最近更新
-
-- **2026-12-11（每日巡检 + Benchmark 实测）** — 实测 4 条近 72 小时高信号候选：**3 条 PASS 正式收录**（`UI 文案与装饰件去 AI 腔硬删铁律 / unslop-ui` **+4.5**、`高杠杆工程术语硬约束` **+3.5**、`Three.js 3D 世界美术导演清单 / world-taste` **+2.0**）、**1 条 REJECTED 打假淘汰**（24.7k+ Star 中文去 AI 味仓 `Humanizer-zh` 实测 **+0.0**，保真满分但过度保守残留机器通稿过渡腔）；新增 2 个经 PASS 验证的开源 Skill 仓 `felipebasurto/unslop-ui` 与 `StarKnightt/world-taste`。详见 [daily-log/2026-12-11.md](daily-log/2026-12-11.md)。
-- **2026-12-10（每日巡检 + Benchmark 实测）** — 实测 4 条近 72 小时高信号候选：**2 条 PASS 正式收录**（`单文件游戏视听氛围与多视口防裁切` **+2.5**、`界面微质感 19 条工程铁律` **+2.0**）、**2 条 REJECTED 打假淘汰**（335k+ Star `obra/superpowers` TDD 铁律单轮实测 **-2.5**、19.5k+ Star `hardikpandya/stop-slop` 硬套中文短帖实测 **-1.5**）；新增高星界面工程仓 `jakubkrehel/make-interfaces-feel-better`。详见 [daily-log/2026-12-10.md](daily-log/2026-12-10.md)。
-- **2026-12-09（每日巡检 + Benchmark 实测）** — 实测 4 条近 72 小时高信号候选：**2 条 PASS 正式收录**（`LLM UI 坏味道防泄漏与动机审计` **+3.0**、`状态机驱动的可读动作战斗铁律` **+2.0**）、**1 条 WATCHLIST 观望**（`先审后改·证据先行代码加固契约` **+1.0**）、**1 条 REJECTED 打假淘汰**（X 2,897 赞热帖 `土豆姐三步实证对齐法` **+0.0**，裸模型已根治，打包硬约束反致输出膨胀 2.36×）；新增高星游戏开发 Skill 仓 `MengTo/Skills`。详见 [daily-log/2026-12-09.md](daily-log/2026-12-09.md)。
-- **2026-12-08（全量历史回测清库）** — 完成全库 **30 条历史提示词 + 1 条 2024 校准反例（共 31 组）** 100% 隔离 A/B 盲测回测：**10 条 PASS** 保留在主库并附实测分差，**10 条 WATCHLIST**（含 7 条边际有效、1 条条件有效、2 条外部视频生图模型受限），**11 条 REJECTED** 移入公开打假/淘汰档案（全部附单条脱敏报告）。详见 [daily-log/2026-12-08-backtest.md](daily-log/2026-12-08-backtest.md) 与 [benchmarks/leaderboard.md](benchmarks/leaderboard.md)。
-- **2026-12-08（架构升级）** — 上线 Benchmark 准入门禁、合成脱敏题库、硬探针脚本与公开脱敏检查门禁。
-- **2026-12-08** — 每日巡检捕获 4 条候选提示词与 3 个开源 Skill 仓，详见 [daily-log/2026-12-08.md](daily-log/2026-12-08.md)。
-- **2026-12-07** — 每日巡检捕获 4 条候选提示词与 4 个开源 Skill 仓，详见 [daily-log/2026-12-07.md](daily-log/2026-12-07.md)。
-- **2026-12-06** — 每日巡检捕获 3 条候选提示词与 3 个开源 Skill 仓，详见 [daily-log/2026-12-06.md](daily-log/2026-12-06.md)。
-- **2026-12-05** — 初始化提示词库与 6 个高星开源 Skill 仓，详见 [daily-log/2026-12-05.md](daily-log/2026-12-05.md)。
+1. **必须过 Benchmark 门禁**：所有候选提示词在标准化脱敏合成题上跑隔离 A/B 对照 + 硬指标探针 + 随机盲法裁判；净提升 `Δ >= +1.5`（10 分制）且无副作用才收录。
+2. **淘汰与翻车也公开留档**：无效、安慰剂或产生副作用的提示词全部脱敏归档，不删历史。
+3. **中文优先 & 零隐私泄漏**：全部提供可直接复制的中文版，提交前强制通过 `node benchmarks/scripts/sanitize_check.mjs` 脱敏门禁。
+4. **每日巡检**：每天自动追踪 X / GitHub 上新冒头的高信号提示词（7 大分类：写代码 / 做视觉 / 做游戏 / 写作人设 / 做网页 / Spine 动画 / AI 工作流），有真干货才更新推送。
