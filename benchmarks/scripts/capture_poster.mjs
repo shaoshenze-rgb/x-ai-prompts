@@ -18,8 +18,11 @@
  *     browser exit, a timeout, a partial screenshot, a bad PNG, a tiling artifact,
  *     or a trim/publish error.
  *   - The old PNG is replaced only after the browser exits 0, the file is a valid
- *     PNG (signature + dimensions), and every processing step succeeds. The new
- *     bytes are written to a temp file in the same directory, then atomically renamed.
+ *     PNG (signature, chunk order, CRC, IEND, inflate length, filters) and every
+ *     processing step succeeds. The new bytes are written to a temp file in the
+ *     same directory, then atomically renamed.
+ *   - This run's shot, profile and stage live in an exclusive directory / name and
+ *     are removed on every exit. The HTML produced by render_poster.mjs is kept.
  */
 
 import fs from "node:fs";
@@ -32,7 +35,6 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const TMP_DIR = path.join(ROOT, "benchmarks/.tmp");
 const HTML_PATH = path.join(TMP_DIR, "benchmark-poster.html");
 const OUT_PNG = path.join(ROOT, "benchmarks/assets/benchmark-leaderboard.png");
-const SHOT_PATH = path.join(TMP_DIR, "benchmark-poster-shot.png");
 
 function skip(reason) {
   console.log(`SKIP: ${reason}`);
@@ -72,18 +74,6 @@ if (!browser) {
   skip("no supported browser found (Chrome / Chromium / Edge / ego lite under /Applications; or set POSTER_BROWSER)");
 }
 
-fs.mkdirSync(TMP_DIR, { recursive: true });
-
-// Throwaway profile so we never touch the browser's real user data.
-const profileDir = fs.mkdtempSync(path.join(TMP_DIR, "poster-profile-"));
-const cleanup = () => {
-  try {
-    fs.rmSync(profileDir, { recursive: true, force: true });
-  } catch {
-    /* best effort */
-  }
-};
-
 // --- zero-dependency PNG decode / bottom-trim / encode --------------------
 // headless Chrome screenshots are exactly the window size; trimming rows of
 // solid background color at the bottom removes dead space below the poster.
@@ -113,36 +103,92 @@ function pngChunk(type, data) {
   return Buffer.concat([len, body, crc]);
 }
 
+function isAncillaryChunk(type) {
+  const c = type.charCodeAt(0);
+  return c >= 97 && c <= 122;
+}
+
 function decodePng(buf) {
   const sig = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
-  if (!buf.subarray(0, 8).equals(sig)) throw new Error("not a png");
+  if (buf.length < 8 || !buf.subarray(0, 8).equals(sig)) throw new Error("not a png");
   let pos = 8;
-  let width = 0, height = 0, bitDepth = 0, colorType = 0;
+  let width = 0;
+  let height = 0;
+  let bitDepth = 0;
+  let colorType = 0;
+  let sawIHDR = false;
+  let sawIDAT = false;
+  let idatEnded = false;
+  let sawIEND = false;
   const idat = [];
-  while (pos < buf.length) {
+  while (pos + 12 <= buf.length) {
     const len = buf.readUInt32BE(pos);
+    if (len > buf.length || pos + 12 + len > buf.length) throw new Error("png chunk truncated");
     const type = buf.toString("ascii", pos + 4, pos + 8);
+    if (!/^[A-Za-z]{4}$/.test(type)) throw new Error("png bad chunk type");
     const data = buf.subarray(pos + 8, pos + 8 + len);
+    const crcGot = buf.readUInt32BE(pos + 8 + len);
+    if (crc32(Buffer.concat([Buffer.from(type, "ascii"), data])) !== crcGot) {
+      throw new Error(`png bad crc ${type}`);
+    }
+    pos += 12 + len;
+    if (sawIEND) throw new Error("png data after IEND");
+    if (!sawIHDR && type !== "IHDR") throw new Error("png IHDR is not first");
     if (type === "IHDR") {
+      if (sawIHDR) throw new Error("png duplicate IHDR");
+      if (len !== 13) throw new Error("png bad IHDR length");
       width = data.readUInt32BE(0);
       height = data.readUInt32BE(4);
       bitDepth = data[8];
       colorType = data[9];
+      const compression = data[10];
+      const filterMethod = data[11];
+      const interlace = data[12];
+      if (!(width > 0 && height > 0) || width > 20000 || height > 20000) {
+        throw new Error(`png dimensions out of range (${width}x${height})`);
+      }
+      if (bitDepth !== 8 || (colorType !== 2 && colorType !== 6)) {
+        throw new Error(`unsupported png format bitDepth=${bitDepth} colorType=${colorType}`);
+      }
+      if (compression !== 0 || filterMethod !== 0 || interlace !== 0) {
+        throw new Error("unsupported png compression/filter/interlace");
+      }
+      sawIHDR = true;
     } else if (type === "IDAT") {
-      idat.push(data);
-    } else if (type === "IEND") break;
-    pos += 12 + len;
+      if (idatEnded) throw new Error("png nonconsecutive IDAT");
+      sawIDAT = true;
+      idat.push(Buffer.from(data));
+    } else if (type === "IEND") {
+      if (len !== 0) throw new Error("png bad IEND");
+      if (!sawIDAT) throw new Error("png missing IDAT");
+      sawIEND = true;
+      idatEnded = true;
+    } else if (isAncillaryChunk(type)) {
+      if (sawIDAT) idatEnded = true;
+    } else {
+      throw new Error(`png unsupported critical chunk ${type}`);
+    }
   }
-  if (bitDepth !== 8 || (colorType !== 6 && colorType !== 2)) {
-    throw new Error(`unsupported png format bitDepth=${bitDepth} colorType=${colorType}`);
-  }
+  if (pos !== buf.length) throw new Error("png trailing bytes");
+  if (!sawIEND) throw new Error("png missing IEND");
   const bpp = colorType === 6 ? 4 : 3;
-  const raw = zlib.inflateSync(Buffer.concat(idat));
   const stride = width * bpp;
+  const expected = height * (stride + 1);
+  let raw;
+  try {
+    raw = zlib.inflateSync(Buffer.concat(idat));
+  } catch {
+    throw new Error("png inflate failed");
+  }
+  if (raw.length !== expected) {
+    throw new Error(`png scanline length ${raw.length} != ${expected}`);
+  }
   const px = Buffer.alloc(width * height * bpp);
   let rp = 0;
   for (let y = 0; y < height; y++) {
     const filter = raw[rp++];
+    if (filter > 4) throw new Error(`png bad filter ${filter}`);
+    if (rp + stride > raw.length) throw new Error("png scanline overrun");
     const row = raw.subarray(rp, rp + stride);
     rp += stride;
     const out = px.subarray(y * stride, (y + 1) * stride);
@@ -156,12 +202,15 @@ function decodePng(buf) {
       else if (filter === 3) v = (v + ((a + b) >> 1)) & 0xff;
       else if (filter === 4) {
         const p = a + b - c;
-        const pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c);
+        const pa = Math.abs(p - a);
+        const pb = Math.abs(p - b);
+        const pc = Math.abs(p - c);
         v = (v + (pa <= pb && pa <= pc ? a : pb <= pc ? b : c)) & 0xff;
       }
       out[x] = v;
     }
   }
+  if (rp !== raw.length) throw new Error("png scanline leftover");
   return { width, height, bpp, px };
 }
 
@@ -183,22 +232,6 @@ function encodePng(width, height, bpp, px) {
     pngChunk("IDAT", zlib.deflateSync(raw, { level: 9 })),
     pngChunk("IEND", Buffer.alloc(0))
   ]);
-}
-
-function assertValidPng(buf) {
-  const sig = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
-  if (buf.length < 24 || !buf.subarray(0, 8).equals(sig)) {
-    throw new Error("not a png (bad signature)");
-  }
-  const len = buf.readUInt32BE(8);
-  const type = buf.toString("ascii", 12, 16);
-  if (type !== "IHDR" || len < 13) throw new Error("png missing IHDR");
-  const width = buf.readUInt32BE(16);
-  const height = buf.readUInt32BE(20);
-  if (!(width > 0 && height > 0) || width > 20000 || height > 20000) {
-    throw new Error(`png dimensions out of range (${width}x${height})`);
-  }
-  return { width, height };
 }
 
 function detectTilingArtifact(decoded) {
@@ -280,6 +313,48 @@ function renderTrimmedPng(decoded, original) {
 
 // --------------------------------------------------------------------------
 
+let runDir = null;
+let stagePath = null;
+
+function cleanupRun() {
+  if (stagePath) {
+    try {
+      fs.rmSync(stagePath, { force: true });
+    } catch {
+      /* this run's stage only */
+    }
+  }
+  if (runDir) {
+    try {
+      fs.rmSync(runDir, { recursive: true, force: true });
+    } catch {
+      /* this run's directory only; render HTML stays put */
+    }
+  }
+}
+
+function fail(reason) {
+  cleanupRun();
+  skip(reason);
+}
+
+let shotPath;
+let profileDir;
+try {
+  fs.mkdirSync(TMP_DIR, { recursive: true });
+  runDir = fs.mkdtempSync(path.join(TMP_DIR, "poster-run-"));
+  profileDir = path.join(runDir, "profile");
+  fs.mkdirSync(profileDir);
+  shotPath = path.join(runDir, "shot.png");
+} catch (err) {
+  fail(`failed to prepare temp dir (${err.message}); keeping existing PNG`);
+}
+
+const timeoutMs = Number(process.env.POSTER_BROWSER_TIMEOUT_MS || 60000);
+if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) {
+  fail("invalid POSTER_BROWSER_TIMEOUT_MS; keeping existing PNG");
+}
+
 const args = [
   "--headless=new",
   "--no-first-run",
@@ -292,29 +367,20 @@ const args = [
   "--force-device-scale-factor=2",
   "--window-size=1290,2200",
   `--user-data-dir=${profileDir}`,
-  `--screenshot=${SHOT_PATH}`,
+  `--screenshot=${shotPath}`,
   pathToFileURL(HTML_PATH).href
 ];
-
-try {
-  fs.rmSync(SHOT_PATH, { force: true });
-} catch {
-  /* a stale shot must not be mistaken for this run */
-}
 
 let result;
 try {
   result = spawnSync(browser, args, {
     encoding: "utf8",
-    timeout: 60000,
+    timeout: timeoutMs,
     killSignal: "SIGKILL"
   });
 } catch (err) {
-  cleanup();
-  skip(`failed to launch browser: ${err.message}; keeping existing PNG`);
+  fail(`failed to launch browser: ${err.message}; keeping existing PNG`);
 }
-
-cleanup();
 
 if (!result || result.error || result.signal || result.status !== 0) {
   const why = !result
@@ -324,41 +390,38 @@ if (!result || result.error || result.signal || result.status !== 0) {
       : result.signal
         ? `signal ${result.signal}`
         : `exit code ${result.status}`;
-  skip(`browser run failed (${why}); keeping existing PNG`);
+  fail(`browser run failed (${why}); keeping existing PNG`);
 }
-if (!fs.existsSync(SHOT_PATH)) {
-  skip("browser exited 0 but produced no screenshot; keeping existing PNG");
+if (!shotPath || !fs.existsSync(shotPath)) {
+  fail("browser exited 0 but produced no screenshot; keeping existing PNG");
 }
 
 let finalBuf;
 try {
-  const raw = fs.readFileSync(SHOT_PATH);
+  const raw = fs.readFileSync(shotPath);
   if (raw.length < 10000) {
-    skip(`screenshot looks broken (only ${raw.length} bytes); keeping existing PNG`);
+    fail(`screenshot looks broken (only ${raw.length} bytes); keeping existing PNG`);
   }
-  assertValidPng(raw);
   const decoded = decodePng(raw);
   const dupRow = detectTilingArtifact(decoded);
   if (dupRow > 0) {
-    skip(`screenshot contains repeated content tiles (browser headless rendering artifact near row ${dupRow}); keeping existing PNG — try POSTER_BROWSER with stock Chrome/Chromium`);
+    fail(`screenshot contains repeated content tiles (browser headless rendering artifact near row ${dupRow}); keeping existing PNG — try POSTER_BROWSER with stock Chrome/Chromium`);
   }
   finalBuf = renderTrimmedPng(decoded, raw);
 } catch (err) {
-  skip(`screenshot processing failed (${err.message}); keeping existing PNG`);
+  fail(`screenshot processing failed (${err.message}); keeping existing PNG`);
 }
 
-const stagePath = path.join(path.dirname(OUT_PNG), `.leaderboard-stage-${process.pid}.png`);
 try {
+  stagePath = path.join(path.dirname(OUT_PNG), `.leaderboard-stage-${process.pid}-${Date.now()}.png`);
   fs.writeFileSync(stagePath, finalBuf);
   fs.renameSync(stagePath, OUT_PNG);
+  stagePath = null;
 } catch (err) {
-  try {
-    fs.rmSync(stagePath, { force: true });
-  } catch {
-    /* stage file is best-effort */
-  }
-  skip(`failed to publish ${path.relative(ROOT, OUT_PNG)} (${err.message}); keeping existing PNG`);
+  fail(`failed to publish ${path.relative(ROOT, OUT_PNG)} (${err.message}); keeping existing PNG`);
 }
+
+cleanupRun();
 
 console.log(
   JSON.stringify({

@@ -92,4 +92,6 @@ git pull --ff-only → 巡检与 Benchmark → 回写档案 → 海报刷新（�
 - 若有实测记录（无论 PASS、WATCHLIST 还是 REJECTED）：按规范提交并推送：
   - 有正式收录：`chore(daily): YYYY-MM-DD 新增 N 条 / 淘汰 M 条（经 Benchmark 验证）`
   - 仅归档淘汰/观望：`chore(bench): YYYY-MM-DD 归档 M 条未达标候选评测记录`
+- **提交身份只用当次进程的匿名项目名，不改本机或仓库的 git 配置**。每次 `git commit` 前在该次命令的环境里设置 `GIT_AUTHOR_NAME`、`GIT_AUTHOR_EMAIL`、`GIT_COMMITTER_NAME`、`GIT_COMMITTER_EMAIL`：姓名为 `x-ai-prompts`，邮箱为 `x-ai-prompts@users.noreply.github.com`。不要用个人账号或工作邮箱，也不要加签名（Signed-off-by）。
+- **推送前核对本次新增提交的元数据**：对 `origin/main..HEAD` 每个新提交，确认 author 与 committer 的姓名和邮箱都是上述匿名身份，提交说明里没有个人邮箱或本机路径。任一不符就停止推送，先改正再推。
 - 推送目标为本仓库自己的 `main`；**严禁向上游 fork 来源仓库提 PR 或发任何消息**。
