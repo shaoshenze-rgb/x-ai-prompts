@@ -38,8 +38,10 @@ const CANDIDATES = [
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
   "/Applications/Chromium.app/Contents/MacOS/Chromium",
   "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
-  // ego lite (Chromium-based). Placeholder entry — exact executable name to be
-  // confirmed on the target machine; override anytime via POSTER_BROWSER.
+  // ego lite (Chromium-based). Launched as a direct executable (never via the
+  // macOS `open` command) with a throwaway --user-data-dir, so a concurrently
+  // running everyday ego lite instance is never reused or disturbed; override
+  // anytime via POSTER_BROWSER.
   "/Applications/ego lite.app/Contents/MacOS/ego lite"
 ];
 
@@ -177,6 +179,69 @@ function encodePng(width, height, bpp, px) {
   ]);
 }
 
+function rowSignature(px, stride, bpp, row, width) {
+  // 16 evenly spaced pixels of one row, quantized — cheap duplicate detector
+  let sig = "";
+  for (let s = 0; s < 16; s++) {
+    const x = Math.floor((s + 0.5) * width / 16) * bpp;
+    const i = row * stride + x;
+    sig += (px[i] >> 4) + "," + (px[i + 1] >> 4) + "," + (px[i + 2] >> 4) + ";";
+  }
+  return sig;
+}
+
+function detectTilingArtifact(imgPath) {
+  // Some Chromium-embedded browsers (not stock Chrome/Chromium) mis-render
+  // headless screenshots of tall windows: the page content is repeated in
+  // tiles instead of being painted once. Detect this deterministically by
+  // checking whether the top-of-page signature rows reappear further down.
+  const { width, height, bpp, px } = decodePng(fs.readFileSync(imgPath));
+  const stride = width * bpp;
+  // exact-match row comparison over 40 sample pixels: tiling artifacts copy
+  // rows pixel-perfectly, so exact equality is the right test (no quantization)
+  const rowUniform = (r) => {
+    const i0 = r * stride;
+    const rC = px[i0], gC = px[i0 + 1], bC = px[i0 + 2];
+    for (let s = 1; s < 40; s++) {
+      const x = Math.floor((s + 0.5) * width / 40) * bpp;
+      const i = r * stride + x;
+      if (px[i] !== rC || px[i + 1] !== gC || px[i + 2] !== bC) return false;
+    }
+    return true;
+  };
+  const rowsEqual = (r1, r2) => {
+    for (let s = 0; s < 40; s++) {
+      const x = Math.floor((s + 0.5) * width / 40) * bpp;
+      const i1 = r1 * stride + x, i2 = r2 * stride + x;
+      if (px[i1] !== px[i2] || px[i1 + 1] !== px[i2 + 1] || px[i1 + 2] !== px[i2 + 2]) return false;
+    }
+    return true;
+  };
+  // find the topmost non-uniform (content-bearing) row in the header zone;
+  // uniform background rows legitimately repeat all over any document, only
+  // rows with actual painted content are meaningful tiling evidence
+  let firstContent = -1;
+  for (let r = 0; r < Math.min(height, 600); r++) {
+    if (!rowUniform(r)) { firstContent = r; break; }
+  }
+  if (firstContent === -1) return -1;
+  const probe = firstContent;
+  const lowerStart = Math.max(Math.floor(height * 0.45), probe + 300);
+  for (let row = lowerStart; row < height - 3; row++) {
+    if (rowUniform(row)) continue;
+    // require 3 consecutive rows to match pixel-perfectly: tiling copies blocks,
+    // accidental single-row equality (rules, divider lines) must not trigger
+    if (
+      rowsEqual(probe, row) &&
+      rowsEqual(probe + 1, row + 1) &&
+      rowsEqual(probe + 2, row + 2)
+    ) {
+      return row;
+    }
+  }
+  return -1;
+}
+
 function trimBottomBlankRows(imgPath) {
   const { width, height, bpp, px } = decodePng(fs.readFileSync(imgPath));
   const stride = width * bpp;
@@ -247,6 +312,15 @@ if (!fs.existsSync(SHOT_PATH)) {
 const stat = fs.statSync(SHOT_PATH);
 if (stat.size < 10000) {
   skip(`screenshot looks broken (only ${stat.size} bytes), keeping existing PNG`);
+}
+
+try {
+  const dupRow = detectTilingArtifact(SHOT_PATH);
+  if (dupRow > 0) {
+    skip(`screenshot contains repeated content tiles (browser headless rendering artifact near row ${dupRow}); keeping existing PNG — try POSTER_BROWSER with stock Chrome/Chromium`);
+  }
+} catch {
+  // undecodable format: keep going, the copy below is still a valid file handoff
 }
 
 try {
