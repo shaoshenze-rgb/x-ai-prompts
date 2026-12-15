@@ -14,15 +14,21 @@
  *   - Always uses a throwaway --user-data-dir inside benchmarks/.tmp/ and never
  *     touches the browser's everyday profile or a running instance.
  *   - Any failure at any step prints SKIP with the reason and exits 0, leaving
- *     the existing benchmark-leaderboard.png untouched.
+ *     the existing benchmark-leaderboard.png untouched. That includes a non-zero
+ *     browser exit, a timeout, a partial screenshot, a bad PNG, a tiling artifact,
+ *     or a trim/publish error.
+ *   - The old PNG is replaced only after the browser exits 0, the file is a valid
+ *     PNG (signature + dimensions), and every processing step succeeds. The new
+ *     bytes are written to a temp file in the same directory, then atomically renamed.
  */
 
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
 import { spawnSync } from "node:child_process";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const TMP_DIR = path.join(ROOT, "benchmarks/.tmp");
 const HTML_PATH = path.join(TMP_DIR, "benchmark-poster.html");
 const OUT_PNG = path.join(ROOT, "benchmarks/assets/benchmark-leaderboard.png");
@@ -179,23 +185,28 @@ function encodePng(width, height, bpp, px) {
   ]);
 }
 
-function rowSignature(px, stride, bpp, row, width) {
-  // 16 evenly spaced pixels of one row, quantized — cheap duplicate detector
-  let sig = "";
-  for (let s = 0; s < 16; s++) {
-    const x = Math.floor((s + 0.5) * width / 16) * bpp;
-    const i = row * stride + x;
-    sig += (px[i] >> 4) + "," + (px[i + 1] >> 4) + "," + (px[i + 2] >> 4) + ";";
+function assertValidPng(buf) {
+  const sig = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+  if (buf.length < 24 || !buf.subarray(0, 8).equals(sig)) {
+    throw new Error("not a png (bad signature)");
   }
-  return sig;
+  const len = buf.readUInt32BE(8);
+  const type = buf.toString("ascii", 12, 16);
+  if (type !== "IHDR" || len < 13) throw new Error("png missing IHDR");
+  const width = buf.readUInt32BE(16);
+  const height = buf.readUInt32BE(20);
+  if (!(width > 0 && height > 0) || width > 20000 || height > 20000) {
+    throw new Error(`png dimensions out of range (${width}x${height})`);
+  }
+  return { width, height };
 }
 
-function detectTilingArtifact(imgPath) {
+function detectTilingArtifact(decoded) {
   // Some Chromium-embedded browsers (not stock Chrome/Chromium) mis-render
   // headless screenshots of tall windows: the page content is repeated in
   // tiles instead of being painted once. Detect this deterministically by
-  // checking whether the top-of-page signature rows reappear further down.
-  const { width, height, bpp, px } = decodePng(fs.readFileSync(imgPath));
+  // checking whether a content-bearing header row reappears further down.
+  const { width, height, bpp, px } = decoded;
   const stride = width * bpp;
   // exact-match row comparison over 40 sample pixels: tiling artifacts copy
   // rows pixel-perfectly, so exact equality is the right test (no quantization)
@@ -242,8 +253,8 @@ function detectTilingArtifact(imgPath) {
   return -1;
 }
 
-function trimBottomBlankRows(imgPath) {
-  const { width, height, bpp, px } = decodePng(fs.readFileSync(imgPath));
+function renderTrimmedPng(decoded, original) {
+  const { width, height, bpp, px } = decoded;
   const stride = width * bpp;
   const tol = 6;
   const matchesBg = (row, r, g, b) => {
@@ -262,10 +273,9 @@ function trimBottomBlankRows(imgPath) {
   while (cut > 1 && matchesBg(cut - 1, r, g, b)) cut--;
   const margin = 8; // keep a few px of breathing room
   const newHeight = Math.min(height, cut + margin);
-  if (newHeight >= height) return false;
+  if (newHeight >= height) return original;
   const trimmed = px.subarray(0, newHeight * stride);
-  fs.writeFileSync(imgPath, encodePng(width, newHeight, bpp, Buffer.from(trimmed)));
-  return true;
+  return encodePng(width, newHeight, bpp, Buffer.from(trimmed));
 }
 
 // --------------------------------------------------------------------------
@@ -283,8 +293,14 @@ const args = [
   "--window-size=1290,2200",
   `--user-data-dir=${profileDir}`,
   `--screenshot=${SHOT_PATH}`,
-  `file://${HTML_PATH}`
+  pathToFileURL(HTML_PATH).href
 ];
+
+try {
+  fs.rmSync(SHOT_PATH, { force: true });
+} catch {
+  /* a stale shot must not be mistaken for this run */
+}
 
 let result;
 try {
@@ -295,45 +311,53 @@ try {
   });
 } catch (err) {
   cleanup();
-  skip(`failed to launch browser: ${err.message}`);
+  skip(`failed to launch browser: ${err.message}; keeping existing PNG`);
 }
 
 cleanup();
 
-if (result.error) {
-  skip(`browser run failed: ${result.error.message}`);
-}
-if (result.status !== 0 && !fs.existsSync(SHOT_PATH)) {
-  skip(`browser exited with code ${result.status} and produced no screenshot`);
+if (!result || result.error || result.signal || result.status !== 0) {
+  const why = !result
+    ? "no result"
+    : result.error
+      ? result.error.message
+      : result.signal
+        ? `signal ${result.signal}`
+        : `exit code ${result.status}`;
+  skip(`browser run failed (${why}); keeping existing PNG`);
 }
 if (!fs.existsSync(SHOT_PATH)) {
-  skip("browser finished but no screenshot file was produced");
-}
-const stat = fs.statSync(SHOT_PATH);
-if (stat.size < 10000) {
-  skip(`screenshot looks broken (only ${stat.size} bytes), keeping existing PNG`);
+  skip("browser exited 0 but produced no screenshot; keeping existing PNG");
 }
 
+let finalBuf;
 try {
-  const dupRow = detectTilingArtifact(SHOT_PATH);
+  const raw = fs.readFileSync(SHOT_PATH);
+  if (raw.length < 10000) {
+    skip(`screenshot looks broken (only ${raw.length} bytes); keeping existing PNG`);
+  }
+  assertValidPng(raw);
+  const decoded = decodePng(raw);
+  const dupRow = detectTilingArtifact(decoded);
   if (dupRow > 0) {
     skip(`screenshot contains repeated content tiles (browser headless rendering artifact near row ${dupRow}); keeping existing PNG — try POSTER_BROWSER with stock Chrome/Chromium`);
   }
-} catch {
-  // undecodable format: keep going, the copy below is still a valid file handoff
+  finalBuf = renderTrimmedPng(decoded, raw);
+} catch (err) {
+  skip(`screenshot processing failed (${err.message}); keeping existing PNG`);
 }
 
+const stagePath = path.join(path.dirname(OUT_PNG), `.leaderboard-stage-${process.pid}.png`);
 try {
-  trimBottomBlankRows(SHOT_PATH);
+  fs.writeFileSync(stagePath, finalBuf);
+  fs.renameSync(stagePath, OUT_PNG);
 } catch (err) {
-  // trimming is best-effort: an untrimmed but valid screenshot is still usable
-  console.error(`trim skipped: ${err.message}`);
-}
-
-try {
-  fs.copyFileSync(SHOT_PATH, OUT_PNG);
-} catch (err) {
-  skip(`failed to write ${path.relative(ROOT, OUT_PNG)}: ${err.message}`);
+  try {
+    fs.rmSync(stagePath, { force: true });
+  } catch {
+    /* stage file is best-effort */
+  }
+  skip(`failed to publish ${path.relative(ROOT, OUT_PNG)} (${err.message}); keeping existing PNG`);
 }
 
 console.log(

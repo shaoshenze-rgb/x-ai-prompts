@@ -9,8 +9,9 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const SEEN_PATH = path.join(ROOT, "state/seen.json");
 const OUT_DIR = path.join(ROOT, "benchmarks/.tmp");
 const OUT_HTML = path.join(OUT_DIR, "benchmark-poster.html");
