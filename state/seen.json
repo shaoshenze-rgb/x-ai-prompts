@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "lastCheckedAt": "2026-12-15T18:30:00+08:00",
-  "lastUpdatedAt": "2026-12-15T18:30:00+08:00",
+  "lastCheckedAt": "2026-12-16T10:10:00+08:00",
+  "lastUpdatedAt": "2026-12-16T10:10:00+08:00",
   "seenTweetIds": [
     "2126754224843473374",
     "2128595523787431957",
@@ -24,7 +24,10 @@
     "2130722441203012027",
     "2130344597134201086",
     "2130533972757082603",
-    "2128264504743997575"
+    "2128264504743997575",
+    "2131826053911863638",
+    "2132128174159057234",
+    "2132722272641384669"
   ],
   "seenUrls": [
     "https://x.com/poteto/status/2126754224843473374",
@@ -76,7 +79,12 @@
     "https://github.com/StarKnightt/world-taste",
     "https://x.com/sl1ma4/status/2130533972757082603",
     "https://github.com/op7418/Humanizer-zh",
-    "https://x.com/hanakoxbt/status/2128264504743997575"
+    "https://x.com/hanakoxbt/status/2128264504743997575",
+    "https://x.com/josesilesdata/status/2131826053911863638",
+    "https://github.com/VoltAgent/awesome-design-md",
+    "https://x.com/shino_ojisan/status/2132128174159057234",
+    "https://github.com/shino369/live2d-from-image",
+    "https://x.com/asad0801/status/2132722272641384669"
   ],
   "seenSlugs": [
     "coding-scrap-and-rewrite",
@@ -143,7 +151,10 @@
     "writing-humanizer-zh-fidelity",
     "repo-unslop-ui",
     "repo-world-taste",
-    "workflow-one-agent-measurable-failure"
+    "workflow-one-agent-measurable-failure",
+    "web-design-md-lock",
+    "spine-live2d-production-checks",
+    "workflow-review-from-shipped-bugs"
   ],
   "entries": [
     {
@@ -994,6 +1005,66 @@
         "delta": 1.7,
         "reportPath": "benchmarks/reports/2026-12-15-workflow-one-agent-measurable-failure.md",
         "shortSummary": "验收强制命令级可判定，复杂度绑定失败证据"
+      }
+    },
+    {
+      "slug": "web-design-md-lock",
+      "category": "web",
+      "title": "DESIGN.md 九段锁设计再实现",
+      "author": "VoltAgent / @josesilesdata",
+      "addedAt": "2026-12-16",
+      "sourceUrl": "https://x.com/josesilesdata/status/2131826053911863638",
+      "status": "accepted",
+      "benchmark": {
+        "verdict": "pass",
+        "testedAt": "2026-12-16",
+        "taskId": "web-01-product-official-site",
+        "mode": "direct",
+        "baselineScore": 6.6,
+        "treatmentScore": 9.6,
+        "delta": 3.0,
+        "reportPath": "benchmarks/reports/2026-12-16-web-design-md-lock.md",
+        "shortSummary": "先锁九段 DESIGN.md，单强调色"
+      }
+    },
+    {
+      "slug": "spine-live2d-production-checks",
+      "category": "spine",
+      "title": "生产检查表先行的立绘待机约束",
+      "author": "@shino_ojisan",
+      "addedAt": "2026-12-16",
+      "sourceUrl": "https://x.com/shino_ojisan/status/2132128174159057234",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-16",
+        "taskId": "spine-01-idle-animation-spec",
+        "mode": "direct",
+        "baselineScore": 9.2,
+        "treatmentScore": 8.2,
+        "delta": -1.0,
+        "reportPath": "benchmarks/reports/2026-12-16-spine-live2d-production-checks.md",
+        "shortSummary": "失败检查挤掉眨眼主循环"
+      }
+    },
+    {
+      "slug": "workflow-review-from-shipped-bugs",
+      "category": "workflow",
+      "title": "从已出事故写可评分审查意见",
+      "author": "@asad0801",
+      "addedAt": "2026-12-16",
+      "sourceUrl": "https://x.com/asad0801/status/2132722272641384669",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-16",
+        "taskId": "workflow-03-review-report",
+        "mode": "direct",
+        "baselineScore": 8.7,
+        "treatmentScore": 9.2,
+        "delta": 0.5,
+        "reportPath": "benchmarks/reports/2026-12-16-workflow-review-from-shipped-bugs.md",
+        "shortSummary": "触发输入变硬，净分未过线"
       }
     }
   ],

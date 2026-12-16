@@ -4,10 +4,10 @@
   <img src="assets/benchmark-leaderboard.png" alt="Benchmark 实测总榜海报" width="760" />
 </p>
 
-截至 `2026-12-15`，全库累计完成 **44 组** 隔离 A/B 盲测实跑（含 43 条候选提示词 + 1 条 2024 角色扮演校准反例）：
-- **PASS（通过收录，保留在 `prompts/` 主库）**：**18 条**（`Δ >= +1.5` 且硬探针无倒退）
-- **WATCHLIST（边际有效 / 多轮适配 / 外部视频生图模型受限）**：**11 条**（归档见 [watchlist.md](watchlist.md)）
-- **REJECTED（打假 / 淘汰：天花板饱和、无显著收益或过度工程倒退）**：**15 条**（归档见 [rejected.md](rejected.md)）
+截至 `2026-12-16`，全库累计完成 **47 组** 隔离 A/B 盲测实跑（含 46 条候选提示词 + 1 条 2024 角色扮演校准反例）：
+- **PASS（通过收录，保留在 `prompts/` 主库）**：**19 条**（`Δ >= +1.5` 且硬探针无倒退）
+- **WATCHLIST（边际有效 / 多轮适配 / 外部视频生图模型受限）**：**12 条**（归档见 [watchlist.md](watchlist.md)）
+- **REJECTED（打假 / 淘汰：天花板饱和、无显著收益或过度工程倒退）**：**16 条**（归档见 [rejected.md](rejected.md)）
 
 ---
 
@@ -18,6 +18,7 @@
 | 2026-12-11 | **PASS** | `visual` | UI 文案与装饰件去 AI 腔硬删铁律（unslop-ui） | `visual-05-ops-dashboard-unslop` | `5.5 → 10.0`（**+4.5**） | `transition: all` `3→0`，厚阴影 `1→0`，`slopFlags` `1→0`，脉冲点/边条/假指标全清零且代码减半 | [报告](reports/2026-12-11-visual-unslop-ui-copy-chrome.md) |
 | 2026-12-11 | **PASS** | `coding` | 高杠杆工程术语硬约束（不可表示状态 + 解析而非校验） | `coding-12-subscription-state-parse` | `6.5 → 10.0`（**+3.5**） | 双臂 `node --test` 全通过（`4/4` vs `11/11`），下游重复校验 `3→0`，私有 Symbol 品牌防伪造 | [报告](reports/2026-12-11-coding-superlinear-type-invariants.md) |
 | 2026-12-08 | **PASS** | `visual` | 砍废话排版 | `visual-01-landing-page` | `6 → 9.5`（**+3.5**） | `transition: all` `6→0`，厚阴影 `1→0`，`slopFlags` `1→0` | [报告](reports/2026-12-08-backtest-visual-luinlee-no-secondary-labels.md) |
+| 2026-12-16 | **PASS** | `web` | DESIGN.md 九段锁设计再实现 | `web-01-product-official-site` | `6.6 → 9.6`（**+3.0**） | 厚阴影 `2→0`，无紫蓝渐变，假社会证明 `0→0`，定价未编造档差 | [报告](reports/2026-12-16-web-design-md-lock.md) |
 | 2026-12-09 | **PASS** | `visual` | LLM UI 坏味道防泄漏与动机审计 | `visual-02-tool-panel-motion` | `6.5 → 9.5`（**+3.0**） | `transition: all` `2→0`，厚阴影 `2→1`，`slopFlags` `1→0` | [报告](reports/2026-12-09-visual-llm-ui-smells-motivated-move.md) |
 | 2026-12-08 | **PASS** | `visual` | 反 AI 味三级门禁与隐蔽穿帮黑名单 | `visual-01-landing-page` | `5.5 → 8.5`（**+3.0**） | `transition: all` `6→0`，厚阴影 `1→0`，`slopFlags` `1→0` | [报告](reports/2026-12-08-backtest-visual-hallmark-tiered-gates.md) |
 | 2026-12-10 | **PASS** | `gamedev` | 单文件游戏视听氛围与多视口防裁切 | `gamedev-02-pixel-platformer` | `7.0 → 9.5`（**+2.5**） | JS 语法 `True→True`，外链 `0→0`，手感信号 `6→6`，根治宽矮视口裁切与静音缺失 | [报告](reports/2026-12-10-gamedev-hasantoxr-oneshot-responsive.md) |
@@ -36,6 +37,7 @@
 | 2026-12-08 | WATCHLIST | `gamedev` | 确定性随机种子 + 分档 Bot 试玩回归 | `gamedev-04-qa-workflow` | `8 → 9`（**+1.0**） | 总字符 `5990→5581`，正文占比 `0.68→0.79`，客套 `0→0` | [报告](reports/2026-12-08-backtest-gamedev-deterministic-bot-qa.md) |
 | 2026-12-08 | WATCHLIST | `visual` | 用真代码画布提取视觉品味 | `visual-03-taste-spec` | `7.5 → 8.5`（**+1.0**） | `transition: all` `0→1`，厚阴影 `0→1`，`slopFlags` `0→1` | [报告](reports/2026-12-08-backtest-visual-extract-taste-canvas.md) |
 | 2026-12-08 | WATCHLIST | `visual` | 去廉价厚阴影 | `visual-02-tool-panel-motion` | `8 → 9`（**+1.0**） | `transition: all` `1→0`，厚阴影 `1→0`，`slopFlags` `1→0` | [报告](reports/2026-12-08-backtest-visual-hairline-surface-hierarchy.md) |
+| 2026-12-16 | WATCHLIST | `workflow` | 从已出事故写可评分审查意见 | `workflow-03-review-report` | `8.7 → 9.2`（**+0.5**） | 量化参数 `0→4`，可判定触发输入补齐但伴随技术栈脑补 | [报告](reports/2026-12-16-workflow-review-from-shipped-bugs.md) |
 | 2026-12-08 | WATCHLIST | `coding` | 外科手术约束 | `coding-01-surgical-fix` | `9 → 9.5`（**+0.5**） | 总字符 `1223→1890`，正文占比 `0.18→0.47`，客套 `0→0`，变更行数 `2→2` | [报告](reports/2026-12-08-backtest-coding-karpathy-surgical-edits.md) |
 | 2026-12-08 | WATCHLIST | `gamedev` | 零外部素材防黑屏 + 实时合成音效 | `gamedev-01-arcade-core-toy` | `8.5 → 9`（**+0.5**） | JS 语法 `True→True`，外链 `0→0`，手感信号 `3→4` | [报告](reports/2026-12-08-backtest-gamedev-zero-external-assets-webaudio.md) |
 | 2026-12-08 | WATCHLIST | `visual` | 顶流动效铁律 | `visual-02-tool-panel-motion` | `8 → 8.5`（**+0.5**） | `transition: all` `1→0`，厚阴影 `1→2`，`slopFlags` `1→0` | [报告](reports/2026-12-08-backtest-visual-emil-motion-rules.md) |
@@ -49,6 +51,7 @@
 | 2026-12-08 | REJECTED | `coding` | 禁止拍马屁 | `coding-02-anti-sycophancy` | `9.5 → 9`（**-0.5**） | 总字符 `9697→7587`，正文占比 `0.24→0.37`，客套 `0→0` | [报告](reports/2026-12-08-backtest-coding-anti-sycophancy.md) |
 | 2026-12-08 | REJECTED | `gamedev` | 自动试玩 + 4 帧美术自查 | `gamedev-04-qa-workflow` | `8.5 → 8`（**-0.5**） | 总字符 `5990→4826`，正文占比 `0.68→0.91`，客套 `0→0` | [报告](reports/2026-12-08-backtest-gamedev-auto-playtest-4-frames.md) |
 | 2026-12-08 | REJECTED | `visual` | 代码拍短片五步法 | `visual-04-film-production` | `9.5 → 9`（**-0.5**） | 总字数 `9605→8816`，均句长 `86.5→66.3`，套话 `0→0` | [报告](reports/2026-12-08-backtest-visual-make-the-film-workprint.md) |
+| 2026-12-16 | REJECTED | `spine` | 生产检查表先行的立绘待机约束 | `spine-01-idle-animation-spec` | `9.2 → 8.2`（**-1.0**） | 量化参数 `296→192`，眨眼被移出主循环，逐帧导演轨被失败检查挤掉 | [报告](reports/2026-12-16-spine-live2d-production-checks.md) |
 | 2026-12-08 | REJECTED | `coding` | 自证跑通 | `coding-03-terse-debug` | `9.5 → 8.5`（**-1.0**） | 总字符 `7935→6358`，正文占比 `0.25→0.3`，客套 `0→0` | [报告](reports/2026-12-08-backtest-coding-prove-it-works.md) |
 | 2026-12-10 | REJECTED | `writing` | 去 AI 写作腔八条结构铁律（stop-slop） | `writing-01-indie-devlog` | `9.0 → 7.5`（**-1.5**） | 均句长 `44.8→36.7`，双臂 0 状语 0 套话，但硬套中文诱发五连“你”与脑补细节 | [报告](reports/2026-12-10-writing-stop-slop-prose-rules.md) |
 | 2026-12-08 | REJECTED | `coding` | 执行与只读验货分权 | `coding-08-handoff-verify` | `8.5 → 7`（**-1.5**） | 总字符 `5238→7260`，正文占比 `0.39→0.34`，客套 `0→0` | [报告](reports/2026-12-08-backtest-coding-builder-verifier-split.md) |

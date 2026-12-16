@@ -1,6 +1,6 @@
 # 高星开源 Agent Skills 仓库精选
 
-下面都是已核实真实存在、社区验证度极高的开源 Skill / 规则仓（最近核实日期：`2026-12-11`），可直接按需安装到 Claude Code、Codex、Cursor、Antigravity 等工具中，与本库提示词搭配使用。
+下面都是已核实真实存在、社区验证度极高的开源 Skill / 规则仓（最近核实日期：`2026-12-16`），可直接按需安装到 Claude Code、Codex、Cursor、Antigravity 等工具中，与本库提示词搭配使用。
 
 ---
 
@@ -63,6 +63,11 @@
 ### 13. `zahT3/china`（150+ Star，百万播放短片开源实战）
 - **仓库地址**：https://github.com/zahT3/china
 - **核心价值**：全网 97.7 万+ 播放量爆款宣传片《China》的完整 Claude Code 制片仓库（含代码、提示词、锁弧/卡顿测量脚本与《用 coding agent 做短片的十步》通用工作流），沉淀了 Agent 调度生成模型拍片的报价、测机制与防假感铁律。
+
+
+### `VoltAgent/awesome-design-md`（14.1 万+ Star，经本库 Benchmark PASS +3.0 验证）
+- **仓库地址**：https://github.com/VoltAgent/awesome-design-md
+- **核心价值**：把 134 个真实站点的设计语言写成 AI 可读的 DESIGN.md（色板角色、字体阶梯、组件、禁令、响应式）。本库抽其「先锁九段 DESIGN.md 再写页面」约束，在官网首页题上相对裸模型 **Δ = +3.0**。
 
 ---
 
