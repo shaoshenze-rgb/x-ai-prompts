@@ -8,6 +8,7 @@
 
 | 日期 | 分类 | 候选提示词 | 作者 | 基准分 → 实测分（Δ） | 淘汰 / 翻车原因 | 完整报告 |
 | :--- | :--- | :--- | :--- | :---: | :--- | :---: |
+| 2026-12-17 | `visual` | 二维动作分镜的连续博弈与镜头节奏 | Diko（@zdk003zdk） | `8.8 → 7.4`（**-1.4**） | 动作、受力、运镜和特效细节更密，但 24 秒内信息过载，招式与破坏压过主线，制作负担更高且结尾略突兀 | [报告](reports/2026-12-17-visual-diko-2d-action-storyboard.md) |
 | 2026-12-17 | `gamedev` | 整件交付 + 自验证闭环 | @addyosmani | `8.8 → 6.9`（**-1.9**） | 高赞一次要整件并自己跑通压到单文件街机题后，外链 Google Fonts、缺顿帧，还把 autoplay 调试层写进交付；裸模型已有 hitstop / 震屏 / 粒子 | [报告](reports/2026-12-17-gamedev-addy-whole-build-verify.md) |
 | 2026-12-17 | `web` | Linear / Apple Notes 级克制落地页 | @Voxyz_ai | `8.0 → 7.8`（**-0.2**） | 字和阴影变少，但活动页首屏丢掉票价与购票按钮；硬探针变好、任务痛点变差 | [报告](reports/2026-12-17-web-vox-linear-apple-notes-restraint.md) |
 | 2026-12-16 | `spine` | 生产检查表先行的立绘待机约束 | @shino_ojisan / shino369/live2d-from-image | `9.2 → 8.2`（**-1.0**） | 高赞一图转 Live2D Skill 抽成待机约束后，眨眼被移出 6 秒主循环、逐帧导演轨被失败检查挤掉；裸模型导演轨已经更完整 | [报告](reports/2026-12-16-spine-live2d-production-checks.md) |

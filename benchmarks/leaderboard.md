@@ -4,15 +4,16 @@
   <img src="assets/benchmark-leaderboard.png" alt="Benchmark 实测总榜海报" width="760" />
 </p>
 
-截至 `2026-12-17`，全库累计完成 **51 组** 隔离 A/B 盲测实跑（含 47 条候选提示词 + 1 条 2024 角色扮演校准反例）：
+截至 `2026-12-17`，全库累计完成 **52 组** 隔离 A/B 盲测实跑（含 48 条候选提示词 + 1 条 2024 角色扮演校准反例）：
 - **PASS（通过收录，保留在 `prompts/` 主库）**：**19 条**（`Δ >= +1.5` 且硬探针无倒退）
 - **WATCHLIST（边际有效 / 多轮适配 / 外部视频生图模型受限）**：**14 条**（归档见 [watchlist.md](watchlist.md)）
-- **REJECTED（打假 / 淘汰：天花板饱和、无显著收益或过度工程倒退）**：**18 条**（归档见 [rejected.md](rejected.md)）
+- **REJECTED（打假 / 淘汰：天花板饱和、无显著收益或过度工程倒退）**：**19 条**（归档见 [rejected.md](rejected.md)）
 
 ---
 
 | 日期 | 裁决 | 分类 | 提示词标题 | 测试题 | 基准分 → 实测分（Δ） | 硬探针摘要 | 报告 |
 | :--- | :---: | :--- | :--- | :--- | :---: | :--- | :---: |
+| 2026-12-17 | REJECTED | `visual` | 二维动作分镜的连续博弈与镜头节奏 | `visual-03-2d-action-storyboard` | `8.8 → 7.4`（**-1.4**） | 纯文本分镜无适用专用硬探针；通用视觉标记均无倒退，但盲评信息过载 | [报告](reports/2026-12-17-visual-diko-2d-action-storyboard.md) |
 | 2026-12-17 | WATCHLIST | `gamedev` | 最小可玩版本与双遍验收 | `gamedev-01-arcade-core-toy` | `8.6 → 9.3`（**+0.7**） | JS 语法通过，外链 `0→0`，状态机与恢复路径更完整；未做浏览器端到端验证 | [报告](reports/2026-12-17-gamedev-pj-accetturo-game-brief.md) |
 | 2026-12-08 | **PASS** | `coding` | 设计树追问拷打 | `coding-07-ambiguous-spec` | `4 → 9.5`（**+5.5**） | 总字符 `8694→3927`，正文占比 `0.64→1`，客套 `0→0` | [报告](reports/2026-12-08-backtest-coding-grilling-decision-tree.md) |
 | 2026-12-08 | **PASS** | `visual` | 封杀默认紫蓝模板（反 AI 味硬约束组合） | `visual-01-landing-page` | `5.0 → 10.0`（**+5.0**） | `transition: all` `3→0`，厚阴影 `2→0`，零编造定价/数据 | [报告](reports/2026-12-08-pilot-visual-anti-slop.md) |
