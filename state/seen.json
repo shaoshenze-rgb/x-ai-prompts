@@ -30,7 +30,8 @@
     "2132722272641384669",
     "2132737146096353512",
     "2123029498694410401",
-    "2117281830449942825"
+    "2117281830449942825",
+    "2133249490949914831"
   ],
   "seenUrls": [
     "https://x.com/poteto/status/2126754224843473374",
@@ -91,7 +92,8 @@
     "https://x.com/addyosmani/status/2132737146096353512",
     "https://x.com/emilkowalski/status/2123029498694410401",
     "https://x.com/Voxyz_ai/status/2117281830449942825",
-    "https://gist.githubusercontent.com/theatlas-hub/3b0c9acff4ae13ce65025151faa184ae/raw/d08f16f9e1491d1a69f64d19a771b845e0cf7c0e/GAME.md"
+    "https://gist.githubusercontent.com/theatlas-hub/3b0c9acff4ae13ce65025151faa184ae/raw/d08f16f9e1491d1a69f64d19a771b845e0cf7c0e/GAME.md",
+    "https://x.com/zdk003zdk/status/2133249490949914831"
   ],
   "seenSlugs": [
     "coding-scrap-and-rewrite",
@@ -167,7 +169,8 @@
     "web-vox-linear-apple-notes-restraint",
     "gamedev-pj-accetturo-game-brief",
     "visual-diko-2d-action-storyboard",
-    "2133249490949914831"
+    "2133249490949914831",
+    "visual-diko-2d-action-storyboard-v2"
   ],
   "entries": [
     {
@@ -1456,6 +1459,33 @@
         "delta": 0.7,
         "reportPath": "benchmarks/reports/2026-12-17-gamedev-pj-accetturo-game-brief.md",
         "shortSummary": "状态机与恢复路径更完整，未做浏览器验证"
+      }
+    },
+    {
+      "slug": "visual-diko-2d-action-storyboard-v2",
+      "category": "visual",
+      "title": "二维动作分镜按需选用版 v2",
+      "author": "Diko (@zdk003zdk)",
+      "addedAt": "2026-12-17",
+      "sourceUrl": "https://x.com/zdk003zdk/status/2133249490949914831",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-17",
+        "taskId": "visual-03-2d-action-storyboard",
+        "mode": "direct",
+        "baselineScore": 9.3,
+        "treatmentScore": 9.2,
+        "delta": -0.1,
+        "priorVersion": {
+          "slug": "visual-diko-2d-action-storyboard",
+          "baselineScore": 8.8,
+          "treatmentScore": 7.4,
+          "delta": -1.4,
+          "reportPath": "benchmarks/reports/2026-12-17-visual-diko-2d-action-storyboard.md"
+        },
+        "reportPath": "benchmarks/reports/2026-12-17-visual-diko-2d-action-storyboard-v2.md",
+        "shortSummary": "篇幅更短但终局动作链仍偏重，未超过 Baseline"
       }
     }
   ],
