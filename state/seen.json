@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "lastCheckedAt": "2026-12-17T17:30:00+08:00",
-  "lastUpdatedAt": "2026-12-17T17:30:00+08:00",
+  "lastCheckedAt": "2026-12-17T20:18:08+08:00",
+  "lastUpdatedAt": "2026-12-17T20:18:08+08:00",
   "seenTweetIds": [
     "2126754224843473374",
     "2128595523787431957",
@@ -31,7 +31,8 @@
     "2132737146096353512",
     "2123029498694410401",
     "2117281830449942825",
-    "2133249490949914831"
+    "2133249490949914831",
+    "2133012717850214596"
   ],
   "seenUrls": [
     "https://x.com/poteto/status/2126754224843473374",
@@ -93,7 +94,8 @@
     "https://x.com/emilkowalski/status/2123029498694410401",
     "https://x.com/Voxyz_ai/status/2117281830449942825",
     "https://gist.githubusercontent.com/theatlas-hub/3b0c9acff4ae13ce65025151faa184ae/raw/d08f16f9e1491d1a69f64d19a771b845e0cf7c0e/GAME.md",
-    "https://x.com/zdk003zdk/status/2133249490949914831"
+    "https://x.com/zdk003zdk/status/2133249490949914831",
+    "https://x.com/meow2149/status/2133012717850214596"
   ],
   "seenSlugs": [
     "coding-scrap-and-rewrite",
@@ -170,7 +172,8 @@
     "gamedev-pj-accetturo-game-brief",
     "visual-diko-2d-action-storyboard",
     "2133249490949914831",
-    "visual-diko-2d-action-storyboard-v2"
+    "visual-diko-2d-action-storyboard-v2",
+    "workflow-meow-clarify-recover-retro"
   ],
   "entries": [
     {
@@ -1182,6 +1185,26 @@
         "reportPath": "benchmarks/reports/2026-12-17-visual-diko-2d-action-storyboard.md",
         "shortSummary": "动作细节更密但信息过载，压过主线"
       }
+    },
+    {
+      "slug": "workflow-meow-clarify-recover-retro",
+      "category": "workflow",
+      "title": "协作闭环：先找术语、先定位再改、双向复盘",
+      "author": "meow (@meow2149；来源含 @poteto / @0xaneri)",
+      "addedAt": "2026-12-17",
+      "sourceUrl": "https://x.com/meow2149/status/2133012717850214596",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-17",
+        "taskId": "workflow-04-collaboration-recovery-retro",
+        "mode": "direct",
+        "baselineScore": 9.4,
+        "treatmentScore": 8.7,
+        "delta": -0.7,
+        "reportPath": "benchmarks/reports/2026-12-17-workflow-meow-clarify-recover-retro.md",
+        "shortSummary": "候选缩短输出但弱化证据与复测"
+      }
     }
   ],
   "benchmarkEnabledSince": "2026-12-08",
@@ -1487,6 +1510,21 @@
         "reportPath": "benchmarks/reports/2026-12-17-visual-diko-2d-action-storyboard-v2.md",
         "shortSummary": "篇幅更短但终局动作链仍偏重，未超过 Baseline"
       }
+    },
+    {
+      "slug": "workflow-meow-clarify-recover-retro",
+      "category": "workflow",
+      "title": "协作闭环：先找术语、先定位再改、双向复盘",
+      "author": "meow (@meow2149；来源含 @poteto / @0xaneri)",
+      "testedAt": "2026-12-17",
+      "taskId": "workflow-04-collaboration-recovery-retro",
+      "mode": "direct",
+      "baselineScore": 9.4,
+      "treatmentScore": 8.7,
+      "delta": -0.7,
+      "reason": "候选覆盖四阶段且输出更短，但裸模型提供了更具体的复现证据、已知/推测区分和替代方案复测，Treatment 反而弱化这些细节",
+      "reportPath": "benchmarks/reports/2026-12-17-workflow-meow-clarify-recover-retro.md",
+      "shortSummary": "候选缩短输出但弱化证据与复测"
     }
   ],
   "watchlistEntries": [
