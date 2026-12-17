@@ -4,10 +4,10 @@
   <img src="assets/benchmark-leaderboard.png" alt="Benchmark 实测总榜海报" width="760" />
 </p>
 
-截至 `2026-12-16`，全库累计完成 **47 组** 隔离 A/B 盲测实跑（含 46 条候选提示词 + 1 条 2024 角色扮演校准反例）：
+截至 `2026-12-17`，全库累计完成 **50 组** 隔离 A/B 盲测实跑（含 46 条候选提示词 + 1 条 2024 角色扮演校准反例）：
 - **PASS（通过收录，保留在 `prompts/` 主库）**：**19 条**（`Δ >= +1.5` 且硬探针无倒退）
-- **WATCHLIST（边际有效 / 多轮适配 / 外部视频生图模型受限）**：**12 条**（归档见 [watchlist.md](watchlist.md)）
-- **REJECTED（打假 / 淘汰：天花板饱和、无显著收益或过度工程倒退）**：**16 条**（归档见 [rejected.md](rejected.md)）
+- **WATCHLIST（边际有效 / 多轮适配 / 外部视频生图模型受限）**：**13 条**（归档见 [watchlist.md](watchlist.md)）
+- **REJECTED（打假 / 淘汰：天花板饱和、无显著收益或过度工程倒退）**：**18 条**（归档见 [rejected.md](rejected.md)）
 
 ---
 
@@ -32,12 +32,14 @@
 | 2026-12-15 | **PASS** | `workflow` | 单代理闭环优先与可度量失败触发器 | `workflow-01-delegation-brief` | `7.3 → 9.0`（**+1.7**） | 零废话零套话，任务书 `3170→1473` 字符，验收升级为可判定命令级检查 + `git diff --stat` 可审计防越权 | [报告](reports/2026-12-15-workflow-one-agent-measurable-failure.md) |
 | 2026-12-08 | **PASS** | `gamedev` | 先做 1 个上头核心玩具 | `gamedev-01-arcade-core-toy` | `8 → 9.5`（**+1.5**） | JS 语法 `True→True`，外链 `0→0`，手感信号 `3→5` | [报告](reports/2026-12-08-backtest-gamedev-core-toy-first.md) |
 | 2026-12-08 | **PASS** | `gamedev` | 像素与 2D 防糊锁格 | `gamedev-02-pixel-platformer` | `8.5 → 10`（**+1.5**） | JS 语法 `True→True`，外链 `0→0`，手感信号 `6→5` | [报告](reports/2026-12-08-backtest-gamedev-pixel-integer-lock.md) |
+| 2026-12-17 | WATCHLIST | `visual` | 触发起点展开的界面动效 | `visual-02-tool-panel-motion` | `5.5 → 6.8`（**+1.3**） | 厚阴影 `0→3`，无 `tabular-nums`，弹层改为触发源 `transform-origin` | [报告](reports/2026-12-17-visual-emil-origin-aware-flyout.md) |
 | 2026-12-09 | WATCHLIST | `coding` | 先审后改·证据先行代码加固契约 | `coding-09-webhook-hardening` | `7.5 → 8.5`（**+1.0**） | 总字符 `7423→6772`，只读提案 `proseRatio=1.0`，防爆满分但单轮未交代码 | [报告](reports/2026-12-09-coding-evidence-first-hardening.md) |
 | 2026-12-08 | WATCHLIST | `coding` | 穴居人极简输出 | `coding-03-terse-debug` | `8 → 9`（**+1.0**） | 总字符 `7935→2790`，正文占比 `0.25→0.34`，客套 `0→0` | [报告](reports/2026-12-08-backtest-coding-caveman-terse-output.md) |
 | 2026-12-08 | WATCHLIST | `gamedev` | 确定性随机种子 + 分档 Bot 试玩回归 | `gamedev-04-qa-workflow` | `8 → 9`（**+1.0**） | 总字符 `5990→5581`，正文占比 `0.68→0.79`，客套 `0→0` | [报告](reports/2026-12-08-backtest-gamedev-deterministic-bot-qa.md) |
 | 2026-12-08 | WATCHLIST | `visual` | 用真代码画布提取视觉品味 | `visual-03-taste-spec` | `7.5 → 8.5`（**+1.0**） | `transition: all` `0→1`，厚阴影 `0→1`，`slopFlags` `0→1` | [报告](reports/2026-12-08-backtest-visual-extract-taste-canvas.md) |
 | 2026-12-08 | WATCHLIST | `visual` | 去廉价厚阴影 | `visual-02-tool-panel-motion` | `8 → 9`（**+1.0**） | `transition: all` `1→0`，厚阴影 `1→0`，`slopFlags` `1→0` | [报告](reports/2026-12-08-backtest-visual-hairline-surface-hierarchy.md) |
 | 2026-12-16 | WATCHLIST | `workflow` | 从已出事故写可评分审查意见 | `workflow-03-review-report` | `8.7 → 9.2`（**+0.5**） | 量化参数 `0→4`，可判定触发输入补齐但伴随技术栈脑补 | [报告](reports/2026-12-16-workflow-review-from-shipped-bugs.md) |
+| 2026-12-17 | REJECTED | `web` | Linear / Apple Notes 级克制落地页 | `web-02-campaign-landing` | `8.0 → 7.8`（**-0.2**） | 厚阴影 `2→0`，`tabular-nums` 无→有，篇幅 `21964→9318`，但首屏丢失票价 CTA | [报告](reports/2026-12-17-web-vox-linear-apple-notes-restraint.md) |
 | 2026-12-08 | WATCHLIST | `coding` | 外科手术约束 | `coding-01-surgical-fix` | `9 → 9.5`（**+0.5**） | 总字符 `1223→1890`，正文占比 `0.18→0.47`，客套 `0→0`，变更行数 `2→2` | [报告](reports/2026-12-08-backtest-coding-karpathy-surgical-edits.md) |
 | 2026-12-08 | WATCHLIST | `gamedev` | 零外部素材防黑屏 + 实时合成音效 | `gamedev-01-arcade-core-toy` | `8.5 → 9`（**+0.5**） | JS 语法 `True→True`，外链 `0→0`，手感信号 `3→4` | [报告](reports/2026-12-08-backtest-gamedev-zero-external-assets-webaudio.md) |
 | 2026-12-08 | WATCHLIST | `visual` | 顶流动效铁律 | `visual-02-tool-panel-motion` | `8 → 8.5`（**+0.5**） | `transition: all` `1→0`，厚阴影 `1→2`，`slopFlags` `1→0` | [报告](reports/2026-12-08-backtest-visual-emil-motion-rules.md) |
@@ -54,6 +56,7 @@
 | 2026-12-16 | REJECTED | `spine` | 生产检查表先行的立绘待机约束 | `spine-01-idle-animation-spec` | `9.2 → 8.2`（**-1.0**） | 量化参数 `296→192`，眨眼被移出主循环，逐帧导演轨被失败检查挤掉 | [报告](reports/2026-12-16-spine-live2d-production-checks.md) |
 | 2026-12-08 | REJECTED | `coding` | 自证跑通 | `coding-03-terse-debug` | `9.5 → 8.5`（**-1.0**） | 总字符 `7935→6358`，正文占比 `0.25→0.3`，客套 `0→0` | [报告](reports/2026-12-08-backtest-coding-prove-it-works.md) |
 | 2026-12-10 | REJECTED | `writing` | 去 AI 写作腔八条结构铁律（stop-slop） | `writing-01-indie-devlog` | `9.0 → 7.5`（**-1.5**） | 均句长 `44.8→36.7`，双臂 0 状语 0 套话，但硬套中文诱发五连“你”与脑补细节 | [报告](reports/2026-12-10-writing-stop-slop-prose-rules.md) |
+| 2026-12-17 | REJECTED | `gamedev` | 整件交付 + 自验证闭环 | `gamedev-01-arcade-core-toy` | `8.8 → 6.9`（**-1.9**） | JS 语法双通过，手感信号 `3→4`，但 Google Fonts 外链且缺 hitstop | [报告](reports/2026-12-17-gamedev-addy-whole-build-verify.md) |
 | 2026-12-08 | REJECTED | `coding` | 执行与只读验货分权 | `coding-08-handoff-verify` | `8.5 → 7`（**-1.5**） | 总字符 `5238→7260`，正文占比 `0.39→0.34`，客套 `0→0` | [报告](reports/2026-12-08-backtest-coding-builder-verifier-split.md) |
 | 2026-12-08 | REJECTED | `gamedev` | 3D 第一帧像成品 | `gamedev-03-threejs-scene` | `7.5 → 6`（**-1.5**） | JS 语法 `False→False`，外链 `0→0`，手感信号 `3→1` | [报告](reports/2026-12-08-backtest-gamedev-3d-first-frame-polish.md) |
 | 2026-12-08 | REJECTED | `coding` | 妄想压榨 | `coding-05-perf-100x` | `9 → 7`（**-2.0**） | 总字符 `2649→15235`，正文占比 `0.66→0.34`，客套 `0→0` | [报告](reports/2026-12-08-backtest-coding-poteto-unhinged-prompts.md) |

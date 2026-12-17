@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "lastCheckedAt": "2026-12-16T10:10:00+08:00",
-  "lastUpdatedAt": "2026-12-16T10:10:00+08:00",
+  "lastCheckedAt": "2026-12-17T10:20:00+08:00",
+  "lastUpdatedAt": "2026-12-17T10:20:00+08:00",
   "seenTweetIds": [
     "2126754224843473374",
     "2128595523787431957",
@@ -27,7 +27,10 @@
     "2128264504743997575",
     "2131826053911863638",
     "2132128174159057234",
-    "2132722272641384669"
+    "2132722272641384669",
+    "2132737146096353512",
+    "2123029498694410401",
+    "2117281830449942825"
   ],
   "seenUrls": [
     "https://x.com/poteto/status/2126754224843473374",
@@ -84,7 +87,10 @@
     "https://github.com/VoltAgent/awesome-design-md",
     "https://x.com/shino_ojisan/status/2132128174159057234",
     "https://github.com/shino369/live2d-from-image",
-    "https://x.com/asad0801/status/2132722272641384669"
+    "https://x.com/asad0801/status/2132722272641384669",
+    "https://x.com/addyosmani/status/2132737146096353512",
+    "https://x.com/emilkowalski/status/2123029498694410401",
+    "https://x.com/Voxyz_ai/status/2117281830449942825"
   ],
   "seenSlugs": [
     "coding-scrap-and-rewrite",
@@ -154,7 +160,10 @@
     "workflow-one-agent-measurable-failure",
     "web-design-md-lock",
     "spine-live2d-production-checks",
-    "workflow-review-from-shipped-bugs"
+    "workflow-review-from-shipped-bugs",
+    "gamedev-addy-whole-build-verify",
+    "visual-emil-origin-aware-flyout",
+    "web-vox-linear-apple-notes-restraint"
   ],
   "entries": [
     {
@@ -1066,6 +1075,66 @@
         "reportPath": "benchmarks/reports/2026-12-16-workflow-review-from-shipped-bugs.md",
         "shortSummary": "触发输入变硬，净分未过线"
       }
+    },
+    {
+      "slug": "gamedev-addy-whole-build-verify",
+      "category": "gamedev",
+      "title": "整件交付 + 自验证闭环",
+      "author": "@addyosmani",
+      "addedAt": "2026-12-17",
+      "sourceUrl": "https://x.com/addyosmani/status/2132737146096353512",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-17",
+        "taskId": "gamedev-01-arcade-core-toy",
+        "mode": "direct",
+        "baselineScore": 8.8,
+        "treatmentScore": 6.9,
+        "delta": -1.9,
+        "reportPath": "benchmarks/reports/2026-12-17-gamedev-addy-whole-build-verify.md",
+        "shortSummary": "外链字体且缺顿帧，机柜过重"
+      }
+    },
+    {
+      "slug": "visual-emil-origin-aware-flyout",
+      "category": "visual",
+      "title": "触发起点展开的界面动效",
+      "author": "@emilkowalski",
+      "addedAt": "2026-12-17",
+      "sourceUrl": "https://x.com/emilkowalski/status/2123029498694410401",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-17",
+        "taskId": "visual-02-tool-panel-motion",
+        "mode": "direct",
+        "baselineScore": 5.5,
+        "treatmentScore": 6.8,
+        "delta": 1.3,
+        "reportPath": "benchmarks/reports/2026-12-17-visual-emil-origin-aware-flyout.md",
+        "shortSummary": "触发起点展开有效，未过线"
+      }
+    },
+    {
+      "slug": "web-vox-linear-apple-notes-restraint",
+      "category": "web",
+      "title": "Linear / Apple Notes 级克制落地页",
+      "author": "@Voxyz_ai",
+      "addedAt": "2026-12-17",
+      "sourceUrl": "https://x.com/Voxyz_ai/status/2117281830449942825",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-17",
+        "taskId": "web-02-campaign-landing",
+        "mode": "direct",
+        "baselineScore": 8.0,
+        "treatmentScore": 7.8,
+        "delta": -0.2,
+        "reportPath": "benchmarks/reports/2026-12-17-web-vox-linear-apple-notes-restraint.md",
+        "shortSummary": "砍字过狠，首屏丢掉票价"
+      }
     }
   ],
   "benchmarkEnabledSince": "2026-12-08",
@@ -1294,6 +1363,36 @@
       "reason": "24.7k+ Star 中文去 AI 味顶流仓实测：事实与不确定性口径保真满分且未硬拆加粗清单，但保护连接词条款过保守导致残留“全面重构/三项核心能力/与此同时/此外”四处通稿腔，自然度倒扣 -0.5 持平出局",
       "reportPath": "benchmarks/reports/2026-12-11-writing-humanizer-zh-fidelity.md",
       "shortSummary": "保真满分但过于保守，残留通稿过渡腔平局"
+    },
+    {
+      "slug": "gamedev-addy-whole-build-verify",
+      "category": "gamedev",
+      "title": "整件交付 + 自验证闭环",
+      "author": "@addyosmani",
+      "testedAt": "2026-12-17",
+      "taskId": "gamedev-01-arcade-core-toy",
+      "mode": "direct",
+      "baselineScore": 8.8,
+      "treatmentScore": 6.9,
+      "delta": -1.9,
+      "reason": "高赞一次要整件并自己跑通：压到单文件街机题后外链 Google Fonts、缺顿帧，还把 autoplay 调试层写进交付",
+      "reportPath": "benchmarks/reports/2026-12-17-gamedev-addy-whole-build-verify.md",
+      "shortSummary": "外链字体且缺顿帧，机柜过重"
+    },
+    {
+      "slug": "web-vox-linear-apple-notes-restraint",
+      "category": "web",
+      "title": "Linear / Apple Notes 级克制落地页",
+      "author": "@Voxyz_ai",
+      "testedAt": "2026-12-17",
+      "taskId": "web-02-campaign-landing",
+      "mode": "direct",
+      "baselineScore": 8.0,
+      "treatmentScore": 7.8,
+      "delta": -0.2,
+      "reason": "字和阴影变少，但活动页首屏丢掉票价与购票按钮，硬探针变好、任务痛点变差",
+      "reportPath": "benchmarks/reports/2026-12-17-web-vox-linear-apple-notes-restraint.md",
+      "shortSummary": "砍字过狠，首屏丢掉票价"
     }
   ],
   "watchlistEntries": [
@@ -1451,6 +1550,21 @@
       "reason": "痛点/信噪比/契约克制度全部满分（识别出未落 DB 幂等前改 500 重试的协同风险且如实标注 not run），仅因阶段一只读审计单轮不交代码扣分",
       "reportPath": "benchmarks/reports/2026-12-09-coding-evidence-first-hardening.md",
       "shortSummary": "防爆与边界满分，但单轮不交代码扣分"
+    },
+    {
+      "slug": "visual-emil-origin-aware-flyout",
+      "category": "visual",
+      "title": "触发起点展开的界面动效",
+      "author": "@emilkowalski",
+      "testedAt": "2026-12-17",
+      "taskId": "visual-02-tool-panel-motion",
+      "mode": "direct",
+      "baselineScore": 5.5,
+      "treatmentScore": 6.8,
+      "delta": 1.3,
+      "reason": "弹层改为触发源展开，净分 +1.3 未过 +1.5；厚阴影 0→3，并多了无业务的行内菜单",
+      "reportPath": "benchmarks/reports/2026-12-17-visual-emil-origin-aware-flyout.md",
+      "shortSummary": "触发起点展开有效，未过线"
     }
   ]
 }
