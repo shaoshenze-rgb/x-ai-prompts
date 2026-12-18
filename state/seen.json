@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "lastCheckedAt": "2026-12-17T20:18:08+08:00",
-  "lastUpdatedAt": "2026-12-17T20:18:08+08:00",
+  "lastCheckedAt": "2026-12-18T10:14:49+08:00",
+  "lastUpdatedAt": "2026-12-18T10:14:49+08:00",
   "seenTweetIds": [
     "2126754224843473374",
     "2128595523787431957",
@@ -32,7 +32,9 @@
     "2123029498694410401",
     "2117281830449942825",
     "2133249490949914831",
-    "2133012717850214596"
+    "2133012717850214596",
+    "2132821305636552911",
+    "2131864505831297242"
   ],
   "seenUrls": [
     "https://x.com/poteto/status/2126754224843473374",
@@ -95,7 +97,11 @@
     "https://x.com/Voxyz_ai/status/2117281830449942825",
     "https://gist.githubusercontent.com/theatlas-hub/3b0c9acff4ae13ce65025151faa184ae/raw/d08f16f9e1491d1a69f64d19a771b845e0cf7c0e/GAME.md",
     "https://x.com/zdk003zdk/status/2133249490949914831",
-    "https://x.com/meow2149/status/2133012717850214596"
+    "https://x.com/meow2149/status/2133012717850214596",
+    "https://x.com/KOF97AI/status/2132821305636552911",
+    "https://github.com/LeoStehlik/no-slop-ui",
+    "https://x.com/0xarcos/status/2131864505831297242",
+    "https://github.com/deepseek-ai/deepseek-harness"
   ],
   "seenSlugs": [
     "coding-scrap-and-rewrite",
@@ -173,7 +179,10 @@
     "visual-diko-2d-action-storyboard",
     "2133249490949914831",
     "visual-diko-2d-action-storyboard-v2",
-    "workflow-meow-clarify-recover-retro"
+    "workflow-meow-clarify-recover-retro",
+    "visual-leo-no-slop-ui",
+    "writing-dsh-prose-standard",
+    "workflow-arcos-brief-engineering"
   ],
   "entries": [
     {
@@ -1205,6 +1214,66 @@
         "reportPath": "benchmarks/reports/2026-12-17-workflow-meow-clarify-recover-retro.md",
         "shortSummary": "候选缩短输出但弱化证据与复测"
       }
+    },
+    {
+      "slug": "visual-leo-no-slop-ui",
+      "category": "visual",
+      "title": "操作台密表与状态并排",
+      "author": "LeoStehlik / @KOF97AI",
+      "addedAt": "2026-12-18",
+      "sourceUrl": "https://github.com/LeoStehlik/no-slop-ui",
+      "status": "accepted",
+      "benchmark": {
+        "verdict": "pass",
+        "testedAt": "2026-12-18",
+        "taskId": "visual-02-tool-panel-motion",
+        "mode": "direct",
+        "baselineScore": 5.5,
+        "treatmentScore": 8.5,
+        "delta": 3.0,
+        "reportPath": "benchmarks/reports/2026-12-18-visual-leo-no-slop-ui.md",
+        "shortSummary": "密表替代大卡片，扫描队列"
+      }
+    },
+    {
+      "slug": "writing-dsh-prose-standard",
+      "category": "writing",
+      "title": "先保完整命题再删旁白",
+      "author": "deepseek-ai",
+      "addedAt": "2026-12-18",
+      "sourceUrl": "https://github.com/deepseek-ai/deepseek-harness",
+      "status": "accepted",
+      "benchmark": {
+        "verdict": "pass",
+        "testedAt": "2026-12-18",
+        "taskId": "writing-01-indie-devlog",
+        "mode": "direct",
+        "baselineScore": 7.0,
+        "treatmentScore": 8.5,
+        "delta": 1.5,
+        "reportPath": "benchmarks/reports/2026-12-18-writing-dsh-prose-standard.md",
+        "shortSummary": "保事实去升华，刚过线"
+      }
+    },
+    {
+      "slug": "workflow-arcos-brief-engineering",
+      "category": "workflow",
+      "title": "Brief Engineering 任务书骨架",
+      "author": "@0xarcos",
+      "addedAt": "2026-12-18",
+      "sourceUrl": "https://x.com/0xarcos/status/2131864505831297242",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-18",
+        "taskId": "workflow-01-delegation-brief",
+        "mode": "direct",
+        "baselineScore": 9.5,
+        "treatmentScore": 7.5,
+        "delta": -2.0,
+        "reportPath": "benchmarks/reports/2026-12-18-workflow-arcos-brief-engineering.md",
+        "shortSummary": "任务书过厚，越权硬化CLI"
+      }
     }
   ],
   "benchmarkEnabledSince": "2026-12-08",
@@ -1525,6 +1594,21 @@
       "reason": "候选覆盖四阶段且输出更短，但裸模型提供了更具体的复现证据、已知/推测区分和替代方案复测，Treatment 反而弱化这些细节",
       "reportPath": "benchmarks/reports/2026-12-17-workflow-meow-clarify-recover-retro.md",
       "shortSummary": "候选缩短输出但弱化证据与复测"
+    },
+    {
+      "slug": "workflow-arcos-brief-engineering",
+      "category": "workflow",
+      "title": "Brief Engineering 任务书骨架",
+      "author": "@0xarcos",
+      "testedAt": "2026-12-18",
+      "taskId": "workflow-01-delegation-brief",
+      "mode": "direct",
+      "baselineScore": 9.5,
+      "treatmentScore": 7.5,
+      "delta": -2.0,
+      "reason": "裸模型任务书已 9.5；候选把非法输入表写成 CLI 硬化，篇幅约 3 倍并越权",
+      "reportPath": "benchmarks/reports/2026-12-18-workflow-arcos-brief-engineering.md",
+      "shortSummary": "任务书过厚，越权硬化CLI"
     }
   ],
   "watchlistEntries": [

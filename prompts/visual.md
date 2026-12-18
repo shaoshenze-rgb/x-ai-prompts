@@ -141,3 +141,26 @@
 - **为什么管用**：把“能删就删”和“每个数值只编码一次”两条视觉编辑纪律钉死在具体 DOM/SVG 穿帮点上，不仅清零脉冲点、彩色边条和编造的 SLO/P95 假数据，还把冗余 HTML/CSS 体量直接压掉一半以上。
 - **出处与参考**：Felipe Basurto 开源的 `felipebasurto/unslop-ui`（1,148+ Star，GitHub 周涨 +6,517%：https://github.com/felipebasurto/unslop-ui ）与 `@RoundtableSpace` 推荐（https://x.com/RoundtableSpace/status/2131158266075906392 ）。
 - **Benchmark 实测（2026-12-11 PASS）**：盲评 `5.5 → 10.0`（**Δ = +4.5**），`transition: all` `3→0`，厚阴影 `1→0`，`slopFlags` `1→0` 全绿，脉冲点/彩色边条/装饰图标框/编造指标全部清零，代码体量压缩 57% 并拿下满分。详见 [实测报告](../benchmarks/reports/2026-12-11-visual-unslop-ui-copy-chrome.md)。
+
+---
+
+## 8. 操作台密表与状态并排（专治大卡片队列与假仪表盘）
+
+**适用场景**：用 AI 做后台队列、审核列表、批处理面板或任何「要扫多行再做决定」的操作台时，防止它把工作台做成大卡片仪表盘。
+
+**直接复制（中文）**
+
+```text
+为正在用这个产品的人设计。先确定这个屏幕要支持的决策或动作。
+- 操作台默认用密表或紧凑列表，不要大卡片网格、不要假指标卡、不要内部仪表盘英雄区。
+- 把状态、进度、时长、文件大小放在同一行可扫；数字使用 tabular-nums。
+- 顶部筛选保留；空队列和请求失败必须是两种不同提示。
+- 弹层从触发按钮展开，不要从屏幕中心 scale(0)。
+- 单文件、系统字体；1px 边框；圆角不超过 12px；阴影最多 0 2px 8px rgba(0,0,0,0.08)。
+- 禁止玻璃拟态、装饰渐变、glow、eyebrow 标签、装饰文案、药丸按钮、hover 使用 transform、transition: all、24px 以上阴影。
+- 动效 100–200ms，只改 opacity 或 transform。界面文案用产品用语，不写“让操作更清晰”这类解说。
+```
+
+- **为什么管用**：把「比较状态」从展示页拉回工作台——密表、状态并排、空态与失败态分开，比再堆一套渐变卡片更能减少返工。
+- **出处与参考**：`LeoStehlik/no-slop-ui`（218 Star，Show HN 203 分：https://github.com/LeoStehlik/no-slop-ui ）与 `@KOF97AI` 介绍（https://x.com/KOF97AI/status/2132821305636552911 ）。
+- **Benchmark 实测（2026-12-18 PASS）**：盲评 `5.5 → 8.5`（**Δ = +3.0**），硬探针无倒退，队列从大卡片改成可扫描密表。详见 [实测报告](../benchmarks/reports/2026-12-18-visual-leo-no-slop-ui.md)。
