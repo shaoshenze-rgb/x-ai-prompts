@@ -4,15 +4,18 @@
   <img src="assets/benchmark-leaderboard.png" alt="Benchmark 实测总榜海报" width="760" />
 </p>
 
-截至 `2026-12-18`，全库累计完成 **57 组** 隔离 A/B 盲测实跑（含 50 条候选提示词 + 1 条 2024 角色扮演校准反例）：
-- **PASS（通过收录，保留在 `prompts/` 主库）**：**21 条**（`Δ >= +1.5` 且硬探针无倒退）
-- **WATCHLIST（边际有效 / 多轮适配 / 外部视频生图模型受限）**：**14 条**（归档见 [watchlist.md](watchlist.md)）
-- **REJECTED（打假 / 淘汰：天花板饱和、无显著收益或过度工程倒退）**：**22 条**（归档见 [rejected.md](rejected.md)）
+截至 `2026-12-19`，全库累计完成 **60 组** 隔离 A/B 盲测实跑（含 53 条候选提示词 + 1 条 2024 角色扮演校准反例）：
+- **PASS（通过收录，保留在 `prompts/` 主库）**：**22 条**（`Δ >= +1.5` 且硬探针无倒退）
+- **WATCHLIST（边际有效 / 多轮适配 / 外部视频生图模型受限）**：**15 条**（归档见 [watchlist.md](watchlist.md)）
+- **REJECTED（打假 / 淘汰：天花板饱和、无显著收益或过度工程倒退）**：**23 条**（归档见 [rejected.md](rejected.md)）
 
 ---
 
 | 日期 | 裁决 | 分类 | 提示词标题 | 测试题 | 基准分 → 实测分（Δ） | 硬探针摘要 | 报告 |
 | :--- | :---: | :--- | :--- | :--- | :---: | :--- | :---: |
+| 2026-12-19 | **PASS** | `visual` | 反模板前端设计铁律与真实交互 | `visual-01-landing-page` | `6.5 → 9.1`（**+2.6**） | 厚阴影 `3→2`，`tabular-nums` 无→有，`slopFlags` `0→0`，无外链 | [报告](reports/2026-12-19-visual-premium-frontend-designer.md) |
+| 2026-12-19 | WATCHLIST | `workflow` | 蓝图式歧义扫描与五问澄清 | `workflow-02-requirement-gap-probe` | `6.3 → 7.8`（**+1.5**） | 五问带推荐选项；但 `clicheCount` `1→6`（均为“闭环”）探针未过 | [报告](reports/2026-12-19-workflow-blueprint-clarify.md) |
+| 2026-12-19 | REJECTED | `writing` | 中文真人表达与去 AI 味审校 | `writing-01-indie-devlog` | `9.2 → 6.6`（**-2.6**） | 成稿后附带 3 条编辑批注，总字数 `203→330` 超出 180～260 字要求 | [报告](reports/2026-12-19-writing-chinese-human-writing.md) |
 | 2026-12-18 | **PASS** | `visual` | 操作台密表与状态并排 | `visual-02-tool-panel-motion` | `5.5 → 8.5`（**+3.0**） | 大卡片改密表，tabular-nums 覆盖时长/大小/进度 | [报告](reports/2026-12-18-visual-leo-no-slop-ui.md) |
 | 2026-12-18 | **PASS** | `writing` | 先保完整命题再删旁白 | `writing-01-indie-devlog` | `7.0 → 8.5`（**+1.5**） | 双臂 0 状语 0 套话；未编造画质，结尾改为可执行试用问题 | [报告](reports/2026-12-18-writing-dsh-prose-standard.md) |
 | 2026-12-18 | REJECTED | `workflow` | Brief Engineering 任务书骨架 | `workflow-01-delegation-brief` | `9.5 → 7.5`（**-2.0**） | 篇幅 3855→11474，非法输入表越权硬化 CLI | [报告](reports/2026-12-18-workflow-arcos-brief-engineering.md) |

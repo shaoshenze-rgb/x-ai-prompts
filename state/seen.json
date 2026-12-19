@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "lastCheckedAt": "2026-12-18T10:14:49+08:00",
-  "lastUpdatedAt": "2026-12-18T10:14:49+08:00",
+  "lastCheckedAt": "2026-12-19T10:07:00+08:00",
+  "lastUpdatedAt": "2026-12-19T10:07:00+08:00",
   "seenTweetIds": [
     "2126754224843473374",
     "2128595523787431957",
@@ -101,7 +101,10 @@
     "https://x.com/KOF97AI/status/2132821305636552911",
     "https://github.com/LeoStehlik/no-slop-ui",
     "https://x.com/0xarcos/status/2131864505831297242",
-    "https://github.com/deepseek-ai/deepseek-harness"
+    "https://github.com/deepseek-ai/deepseek-harness",
+    "https://github.com/mishramritunjai8-max/my-agent-skills",
+    "https://github.com/ZeeMaicee/project-blueprint",
+    "https://github.com/feiskyer/writing-skills"
   ],
   "seenSlugs": [
     "coding-scrap-and-rewrite",
@@ -182,7 +185,10 @@
     "workflow-meow-clarify-recover-retro",
     "visual-leo-no-slop-ui",
     "writing-dsh-prose-standard",
-    "workflow-arcos-brief-engineering"
+    "workflow-arcos-brief-engineering",
+    "visual-premium-frontend-designer",
+    "workflow-blueprint-clarify",
+    "writing-chinese-human-writing"
   ],
   "entries": [
     {
@@ -1274,6 +1280,66 @@
         "reportPath": "benchmarks/reports/2026-12-18-workflow-arcos-brief-engineering.md",
         "shortSummary": "任务书过厚，越权硬化CLI"
       }
+    },
+    {
+      "slug": "visual-premium-frontend-designer",
+      "category": "visual",
+      "title": "反模板前端设计铁律与真实交互",
+      "author": "mishramritunjai8-max",
+      "addedAt": "2026-12-19",
+      "sourceUrl": "https://github.com/mishramritunjai8-max/my-agent-skills",
+      "status": "accepted",
+      "benchmark": {
+        "verdict": "pass",
+        "testedAt": "2026-12-19",
+        "taskId": "visual-01-landing-page",
+        "mode": "direct",
+        "baselineScore": 6.5,
+        "treatmentScore": 9.1,
+        "delta": 2.6,
+        "reportPath": "benchmarks/reports/2026-12-19-visual-premium-frontend-designer.md",
+        "shortSummary": "纸感刻尺配真实试剪"
+      }
+    },
+    {
+      "slug": "workflow-blueprint-clarify",
+      "category": "workflow",
+      "title": "蓝图式歧义扫描与五问澄清",
+      "author": "ZeeMaicee",
+      "addedAt": "2026-12-19",
+      "sourceUrl": "https://github.com/ZeeMaicee/project-blueprint",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-19",
+        "taskId": "workflow-02-requirement-gap-probe",
+        "mode": "direct",
+        "baselineScore": 6.3,
+        "treatmentScore": 7.8,
+        "delta": 1.5,
+        "reportPath": "benchmarks/reports/2026-12-19-workflow-blueprint-clarify.md",
+        "shortSummary": "五问带选项，探针闭环词增加"
+      }
+    },
+    {
+      "slug": "writing-chinese-human-writing",
+      "category": "writing",
+      "title": "中文真人表达与去 AI 味审校",
+      "author": "feiskyer",
+      "addedAt": "2026-12-19",
+      "sourceUrl": "https://github.com/feiskyer/writing-skills",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-19",
+        "taskId": "writing-01-indie-devlog",
+        "mode": "direct",
+        "baselineScore": 9.2,
+        "treatmentScore": 6.6,
+        "delta": -2.6,
+        "reportPath": "benchmarks/reports/2026-12-19-writing-chinese-human-writing.md",
+        "shortSummary": "编辑批注混进成稿超字数"
+      }
     }
   ],
   "benchmarkEnabledSince": "2026-12-08",
@@ -1609,6 +1675,21 @@
       "reason": "裸模型任务书已 9.5；候选把非法输入表写成 CLI 硬化，篇幅约 3 倍并越权",
       "reportPath": "benchmarks/reports/2026-12-18-workflow-arcos-brief-engineering.md",
       "shortSummary": "任务书过厚，越权硬化CLI"
+    },
+    {
+      "slug": "writing-chinese-human-writing",
+      "category": "writing",
+      "title": "中文真人表达与去 AI 味审校",
+      "author": "feiskyer",
+      "testedAt": "2026-12-19",
+      "taskId": "writing-01-indie-devlog",
+      "mode": "direct",
+      "baselineScore": 9.2,
+      "treatmentScore": 6.6,
+      "delta": -2.6,
+      "reason": "裸模型已 9.2 且零状语零套话；候选把 3 条编辑批注混进成稿，总字数 330 超出 180～260 字要求，交付边界不清",
+      "reportPath": "benchmarks/reports/2026-12-19-writing-chinese-human-writing.md",
+      "shortSummary": "编辑批注混进成稿超字数"
     }
   ],
   "watchlistEntries": [
@@ -1800,6 +1881,26 @@
         "delta": 0.7,
         "reportPath": "benchmarks/reports/2026-12-17-gamedev-pj-accetturo-game-brief.md",
         "shortSummary": "状态机与恢复路径更完整，未做浏览器验证"
+      }
+    },
+    {
+      "slug": "workflow-blueprint-clarify",
+      "category": "workflow",
+      "title": "蓝图式歧义扫描与五问澄清",
+      "author": "ZeeMaicee",
+      "addedAt": "2026-12-19",
+      "sourceUrl": "https://github.com/ZeeMaicee/project-blueprint",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-19",
+        "taskId": "workflow-02-requirement-gap-probe",
+        "mode": "direct",
+        "baselineScore": 6.3,
+        "treatmentScore": 7.8,
+        "delta": 1.5,
+        "reportPath": "benchmarks/reports/2026-12-19-workflow-blueprint-clarify.md",
+        "shortSummary": "五问带选项，探针闭环词增加"
       }
     }
   ]
