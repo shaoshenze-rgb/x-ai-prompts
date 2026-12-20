@@ -4,15 +4,18 @@
   <img src="assets/benchmark-leaderboard.png" alt="Benchmark 实测总榜海报" width="760" />
 </p>
 
-截至 `2026-12-19`，全库累计完成 **60 组** 隔离 A/B 盲测实跑（含 53 条候选提示词 + 1 条 2024 角色扮演校准反例）：
+截至 `2026-12-20`，全库累计完成 **63 组** 隔离 A/B 盲测实跑（含 56 条候选提示词 + 1 条 2024 角色扮演校准反例）：
 - **PASS（通过收录，保留在 `prompts/` 主库）**：**22 条**（`Δ >= +1.5` 且硬探针无倒退）
-- **WATCHLIST（边际有效 / 多轮适配 / 外部视频生图模型受限）**：**15 条**（归档见 [watchlist.md](watchlist.md)）
-- **REJECTED（打假 / 淘汰：天花板饱和、无显著收益或过度工程倒退）**：**23 条**（归档见 [rejected.md](rejected.md)）
+- **WATCHLIST（边际有效 / 多轮适配 / 外部视频生图模型受限）**：**17 条**（归档见 [watchlist.md](watchlist.md)）
+- **REJECTED（打假 / 淘汰：天花板饱和、无显著收益或过度工程倒退）**：**24 条**（归档见 [rejected.md](rejected.md)）
 
 ---
 
 | 日期 | 裁决 | 分类 | 提示词标题 | 测试题 | 基准分 → 实测分（Δ） | 硬探针摘要 | 报告 |
 | :--- | :---: | :--- | :--- | :--- | :---: | :--- | :---: |
+| 2026-12-20 | WATCHLIST | `web` | 先定视觉北极星再写官网 | `web-01-product-official-site` | `7.9 → 9.1`（**+1.2**） | 厚阴影 `11→6`，Emoji `4→0`，slopFlags `0→0`；仍补写未给规格且安装落点无真实入口 | [报告](reports/2026-12-20-web-oil-ui-design-north-star.md) |
+| 2026-12-20 | WATCHLIST | `visual` | 按频率分级的游戏手感交互 | `visual-02-tool-panel-motion` | `7.5 → 8.3`（**+0.8**） | 厚阴影 `7→3`，`tabular-nums` 有→有，slopFlags `0→0`；新增音效/振动/粒子与 560ms 假等待 | [报告](reports/2026-12-20-visual-game-feel-ui-frequency-matrix.md) |
+| 2026-12-20 | REJECTED | `coding` | 先复现再单因验证的排错流程 | `coding-03-terse-debug` | `9.1 → 9.3`（**+0.2**） | 双臂 0 客套、JS 语法均通过；Treatment 篇幅减 33% 但留占位符，净分未达 +0.5 | [报告](reports/2026-12-20-coding-copybook-find-root-cause.md) |
 | 2026-12-19 | **PASS** | `visual` | 反模板前端设计铁律与真实交互 | `visual-01-landing-page` | `6.5 → 9.1`（**+2.6**） | 厚阴影 `3→2`，`tabular-nums` 无→有，`slopFlags` `0→0`，无外链 | [报告](reports/2026-12-19-visual-premium-frontend-designer.md) |
 | 2026-12-19 | WATCHLIST | `workflow` | 蓝图式歧义扫描与五问澄清 | `workflow-02-requirement-gap-probe` | `6.3 → 7.8`（**+1.5**） | 五问带推荐选项；但 `clicheCount` `1→6`（均为“闭环”）探针未过 | [报告](reports/2026-12-19-workflow-blueprint-clarify.md) |
 | 2026-12-19 | REJECTED | `writing` | 中文真人表达与去 AI 味审校 | `writing-01-indie-devlog` | `9.2 → 6.6`（**-2.6**） | 成稿后附带 3 条编辑批注，总字数 `203→330` 超出 180～260 字要求 | [报告](reports/2026-12-19-writing-chinese-human-writing.md) |

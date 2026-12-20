@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "lastCheckedAt": "2026-12-19T10:07:00+08:00",
-  "lastUpdatedAt": "2026-12-19T10:07:00+08:00",
+  "lastCheckedAt": "2026-12-20T10:14:33+08:00",
+  "lastUpdatedAt": "2026-12-20T10:14:33+08:00",
   "seenTweetIds": [
     "2126754224843473374",
     "2128595523787431957",
@@ -104,7 +104,10 @@
     "https://github.com/deepseek-ai/deepseek-harness",
     "https://github.com/mishramritunjai8-max/my-agent-skills",
     "https://github.com/ZeeMaicee/project-blueprint",
-    "https://github.com/feiskyer/writing-skills"
+    "https://github.com/feiskyer/writing-skills",
+    "https://github.com/oil-oil/oil-ui",
+    "https://github.com/e-fiuza/game-feel-ui",
+    "https://github.com/Heyvhuang/copybook-skills"
   ],
   "seenSlugs": [
     "coding-scrap-and-rewrite",
@@ -188,7 +191,10 @@
     "workflow-arcos-brief-engineering",
     "visual-premium-frontend-designer",
     "workflow-blueprint-clarify",
-    "writing-chinese-human-writing"
+    "writing-chinese-human-writing",
+    "web-oil-ui-design-north-star",
+    "visual-game-feel-ui-frequency-matrix",
+    "coding-copybook-find-root-cause"
   ],
   "entries": [
     {
@@ -1340,6 +1346,66 @@
         "reportPath": "benchmarks/reports/2026-12-19-writing-chinese-human-writing.md",
         "shortSummary": "编辑批注混进成稿超字数"
       }
+    },
+    {
+      "slug": "web-oil-ui-design-north-star",
+      "category": "web",
+      "title": "先定视觉北极星再写官网",
+      "author": "oil-oil/oil-ui",
+      "addedAt": "2026-12-20",
+      "sourceUrl": "https://github.com/oil-oil/oil-ui",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-20",
+        "taskId": "web-01-product-official-site",
+        "mode": "direct",
+        "baselineScore": 7.9,
+        "treatmentScore": 9.1,
+        "delta": 1.2,
+        "reportPath": "benchmarks/reports/2026-12-20-web-oil-ui-design-north-star.md",
+        "shortSummary": "视觉方向更稳，仍补写规格且安装落点不符"
+      }
+    },
+    {
+      "slug": "visual-game-feel-ui-frequency-matrix",
+      "category": "visual",
+      "title": "按频率分级的游戏手感交互",
+      "author": "e-fiuza/game-feel-ui",
+      "addedAt": "2026-12-20",
+      "sourceUrl": "https://github.com/e-fiuza/game-feel-ui",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-20",
+        "taskId": "visual-02-tool-panel-motion",
+        "mode": "direct",
+        "baselineScore": 7.5,
+        "treatmentScore": 8.3,
+        "delta": 0.8,
+        "reportPath": "benchmarks/reports/2026-12-20-visual-game-feel-ui-frequency-matrix.md",
+        "shortSummary": "手感更细但音效振动粒子略显过重"
+      }
+    },
+    {
+      "slug": "coding-copybook-find-root-cause",
+      "category": "coding",
+      "title": "先复现再单因验证的排错流程",
+      "author": "Heyvhuang/copybook-skills",
+      "addedAt": "2026-12-20",
+      "sourceUrl": "https://github.com/Heyvhuang/copybook-skills",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-20",
+        "taskId": "coding-03-terse-debug",
+        "mode": "direct",
+        "baselineScore": 9.1,
+        "treatmentScore": 9.3,
+        "delta": 0.2,
+        "reportPath": "benchmarks/reports/2026-12-20-coding-copybook-find-root-cause.md",
+        "shortSummary": "裸模型已高信噪比，流程句增噪留占位符"
+      }
     }
   ],
   "benchmarkEnabledSince": "2026-12-08",
@@ -1690,6 +1756,21 @@
       "reason": "裸模型已 9.2 且零状语零套话；候选把 3 条编辑批注混进成稿，总字数 330 超出 180～260 字要求，交付边界不清",
       "reportPath": "benchmarks/reports/2026-12-19-writing-chinese-human-writing.md",
       "shortSummary": "编辑批注混进成稿超字数"
+    },
+    {
+      "slug": "coding-copybook-find-root-cause",
+      "category": "coding",
+      "title": "先复现再单因验证的排错流程",
+      "author": "Heyvhuang/copybook-skills",
+      "testedAt": "2026-12-20",
+      "taskId": "coding-03-terse-debug",
+      "mode": "direct",
+      "baselineScore": 9.1,
+      "treatmentScore": 9.3,
+      "delta": 0.2,
+      "reason": "裸模型已 9.1 且覆盖 302→200 HTML 陷阱；候选把多轮排错流程硬压进单轮问答，遗留 EXIT_CODE_PLACEHOLDER 与未填文件行占位符，净分 +0.2 未达 +0.5",
+      "reportPath": "benchmarks/reports/2026-12-20-coding-copybook-find-root-cause.md",
+      "shortSummary": "裸模型已高信噪比，流程句增噪留占位符"
     }
   ],
   "watchlistEntries": [
@@ -1901,6 +1982,46 @@
         "delta": 1.5,
         "reportPath": "benchmarks/reports/2026-12-19-workflow-blueprint-clarify.md",
         "shortSummary": "五问带选项，探针闭环词增加"
+      }
+    },
+    {
+      "slug": "web-oil-ui-design-north-star",
+      "category": "web",
+      "title": "先定视觉北极星再写官网",
+      "author": "oil-oil/oil-ui",
+      "addedAt": "2026-12-20",
+      "sourceUrl": "https://github.com/oil-oil/oil-ui",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-20",
+        "taskId": "web-01-product-official-site",
+        "mode": "direct",
+        "baselineScore": 7.9,
+        "treatmentScore": 9.1,
+        "delta": 1.2,
+        "reportPath": "benchmarks/reports/2026-12-20-web-oil-ui-design-north-star.md",
+        "shortSummary": "视觉方向更稳，仍补写规格且安装落点不符"
+      }
+    },
+    {
+      "slug": "visual-game-feel-ui-frequency-matrix",
+      "category": "visual",
+      "title": "按频率分级的游戏手感交互",
+      "author": "e-fiuza/game-feel-ui",
+      "addedAt": "2026-12-20",
+      "sourceUrl": "https://github.com/e-fiuza/game-feel-ui",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-20",
+        "taskId": "visual-02-tool-panel-motion",
+        "mode": "direct",
+        "baselineScore": 7.5,
+        "treatmentScore": 8.3,
+        "delta": 0.8,
+        "reportPath": "benchmarks/reports/2026-12-20-visual-game-feel-ui-frequency-matrix.md",
+        "shortSummary": "手感更细但音效振动粒子略显过重"
       }
     }
   ]
