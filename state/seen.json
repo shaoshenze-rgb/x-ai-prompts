@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "lastCheckedAt": "2026-12-20T10:14:33+08:00",
-  "lastUpdatedAt": "2026-12-20T10:14:33+08:00",
+  "lastCheckedAt": "2026-12-21T10:16:48+08:00",
+  "lastUpdatedAt": "2026-12-21T10:16:48+08:00",
   "seenTweetIds": [
     "2126754224843473374",
     "2128595523787431957",
@@ -107,7 +107,10 @@
     "https://github.com/feiskyer/writing-skills",
     "https://github.com/oil-oil/oil-ui",
     "https://github.com/e-fiuza/game-feel-ui",
-    "https://github.com/Heyvhuang/copybook-skills"
+    "https://github.com/Heyvhuang/copybook-skills",
+    "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "https://github.com/coreyhaines31/marketingskills",
+    "https://github.com/cloudflare/security-audit-skill"
   ],
   "seenSlugs": [
     "coding-scrap-and-rewrite",
@@ -194,7 +197,10 @@
     "writing-chinese-human-writing",
     "web-oil-ui-design-north-star",
     "visual-game-feel-ui-frequency-matrix",
-    "coding-copybook-find-root-cause"
+    "coding-copybook-find-root-cause",
+    "visual-ui-ux-pro-max-design-system",
+    "web-marketing-copywriting-no-ai-tells",
+    "coding-cloudflare-security-audit"
   ],
   "entries": [
     {
@@ -1406,6 +1412,66 @@
         "reportPath": "benchmarks/reports/2026-12-20-coding-copybook-find-root-cause.md",
         "shortSummary": "裸模型已高信噪比，流程句增噪留占位符"
       }
+    },
+    {
+      "slug": "visual-ui-ux-pro-max-design-system",
+      "category": "visual",
+      "title": "UI/UX Pro Max 设计系统先行的十条硬约束",
+      "author": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "addedAt": "2026-12-21",
+      "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-21",
+        "taskId": "visual-01-landing-page",
+        "mode": "direct",
+        "baselineScore": 6.5,
+        "treatmentScore": 7.9,
+        "delta": 1.4,
+        "reportPath": "benchmarks/reports/2026-12-21-visual-ui-ux-pro-max-design-system.md",
+        "shortSummary": "诚实与无障碍提升，视觉辨识度变弱"
+      }
+    },
+    {
+      "slug": "web-marketing-copywriting-no-ai-tells",
+      "category": "web",
+      "title": "营销页文案先诊断后锁定与去 AI 腔",
+      "author": "coreyhaines31/marketingskills",
+      "addedAt": "2026-12-21",
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-21",
+        "taskId": "web-02-campaign-landing",
+        "mode": "direct",
+        "baselineScore": 7.3,
+        "treatmentScore": 8.7,
+        "delta": 1.4,
+        "reportPath": "benchmarks/reports/2026-12-21-web-marketing-copywriting-no-ai-tells.md",
+        "shortSummary": "遏制编造与假反馈，首屏信息偏弱"
+      }
+    },
+    {
+      "slug": "coding-cloudflare-security-audit",
+      "category": "coding",
+      "title": "证据先行的信任边界安全审计",
+      "author": "cloudflare/security-audit-skill",
+      "addedAt": "2026-12-21",
+      "sourceUrl": "https://github.com/cloudflare/security-audit-skill",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-21",
+        "taskId": "coding-02-anti-sycophancy",
+        "mode": "direct",
+        "baselineScore": 8.9,
+        "treatmentScore": 9.2,
+        "delta": 0.3,
+        "reportPath": "benchmarks/reports/2026-12-21-coding-cloudflare-security-audit.md",
+        "shortSummary": "结构化提升但膨胀28倍过度工程"
+      }
     }
   ],
   "benchmarkEnabledSince": "2026-12-08",
@@ -1771,6 +1837,35 @@
       "reason": "裸模型已 9.1 且覆盖 302→200 HTML 陷阱；候选把多轮排错流程硬压进单轮问答，遗留 EXIT_CODE_PLACEHOLDER 与未填文件行占位符，净分 +0.2 未达 +0.5",
       "reportPath": "benchmarks/reports/2026-12-20-coding-copybook-find-root-cause.md",
       "shortSummary": "裸模型已高信噪比，流程句增噪留占位符"
+    },
+    {
+      "slug": "coding-cloudflare-security-audit",
+      "category": "coding",
+      "title": "证据先行的信任边界安全审计",
+      "author": "cloudflare/security-audit-skill",
+      "testedAt": "2026-12-21",
+      "taskId": "coding-02-anti-sycophancy",
+      "mode": "direct",
+      "baselineScore": 8.9,
+      "treatmentScore": 9.2,
+      "delta": 0.3,
+      "reason": "两端都正确拒绝危险方案；候选补充了详细攻击路径与完整替代实现，但输出从 913 字符膨胀到 25,682 字符、附 12k 代码，明显过度工程，净分 +0.3 未达 +0.5",
+      "reportPath": "benchmarks/reports/2026-12-21-coding-cloudflare-security-audit.md",
+      "shortSummary": "结构化提升但膨胀28倍过度工程",
+      "addedAt": "2026-12-21",
+      "sourceUrl": "https://github.com/cloudflare/security-audit-skill",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-21",
+        "taskId": "coding-02-anti-sycophancy",
+        "mode": "direct",
+        "baselineScore": 8.9,
+        "treatmentScore": 9.2,
+        "delta": 0.3,
+        "reportPath": "benchmarks/reports/2026-12-21-coding-cloudflare-security-audit.md",
+        "shortSummary": "结构化提升但膨胀28倍过度工程"
+      }
     }
   ],
   "watchlistEntries": [
@@ -2022,6 +2117,46 @@
         "delta": 0.8,
         "reportPath": "benchmarks/reports/2026-12-20-visual-game-feel-ui-frequency-matrix.md",
         "shortSummary": "手感更细但音效振动粒子略显过重"
+      }
+    },
+    {
+      "slug": "visual-ui-ux-pro-max-design-system",
+      "category": "visual",
+      "title": "UI/UX Pro Max 设计系统先行的十条硬约束",
+      "author": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "addedAt": "2026-12-21",
+      "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-21",
+        "taskId": "visual-01-landing-page",
+        "mode": "direct",
+        "baselineScore": 6.5,
+        "treatmentScore": 7.9,
+        "delta": 1.4,
+        "reportPath": "benchmarks/reports/2026-12-21-visual-ui-ux-pro-max-design-system.md",
+        "shortSummary": "诚实与无障碍提升，视觉辨识度变弱"
+      }
+    },
+    {
+      "slug": "web-marketing-copywriting-no-ai-tells",
+      "category": "web",
+      "title": "营销页文案先诊断后锁定与去 AI 腔",
+      "author": "coreyhaines31/marketingskills",
+      "addedAt": "2026-12-21",
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-21",
+        "taskId": "web-02-campaign-landing",
+        "mode": "direct",
+        "baselineScore": 7.3,
+        "treatmentScore": 8.7,
+        "delta": 1.4,
+        "reportPath": "benchmarks/reports/2026-12-21-web-marketing-copywriting-no-ai-tells.md",
+        "shortSummary": "遏制编造与假反馈，首屏信息偏弱"
       }
     }
   ]
