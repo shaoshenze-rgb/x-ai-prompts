@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "lastCheckedAt": "2026-12-21T10:16:48+08:00",
-  "lastUpdatedAt": "2026-12-21T10:16:48+08:00",
+  "lastCheckedAt": "2026-12-22T10:13:13+08:00",
+  "lastUpdatedAt": "2026-12-22T10:13:13+08:00",
   "seenTweetIds": [
     "2126754224843473374",
     "2128595523787431957",
@@ -110,7 +110,10 @@
     "https://github.com/Heyvhuang/copybook-skills",
     "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
     "https://github.com/coreyhaines31/marketingskills",
-    "https://github.com/cloudflare/security-audit-skill"
+    "https://github.com/cloudflare/security-audit-skill",
+    "https://github.com/ConardLi/garden-skills",
+    "https://github.com/DietrichGebert/ponytail",
+    "https://github.com/ndragun92/gamedev-craft"
   ],
   "seenSlugs": [
     "coding-scrap-and-rewrite",
@@ -200,7 +203,10 @@
     "coding-copybook-find-root-cause",
     "visual-ui-ux-pro-max-design-system",
     "web-marketing-copywriting-no-ai-tells",
-    "coding-cloudflare-security-audit"
+    "coding-cloudflare-security-audit",
+    "visual-garden-web-design-engineer",
+    "coding-ponytail-lazy-senior-dev",
+    "gamedev-craft-feedback"
   ],
   "entries": [
     {
@@ -1068,7 +1074,7 @@
         "mode": "direct",
         "baselineScore": 6.6,
         "treatmentScore": 9.6,
-        "delta": 3.0,
+        "delta": 3,
         "reportPath": "benchmarks/reports/2026-12-16-web-design-md-lock.md",
         "shortSummary": "先锁九段 DESIGN.md，单强调色"
       }
@@ -1088,7 +1094,7 @@
         "mode": "direct",
         "baselineScore": 9.2,
         "treatmentScore": 8.2,
-        "delta": -1.0,
+        "delta": -1,
         "reportPath": "benchmarks/reports/2026-12-16-spine-live2d-production-checks.md",
         "shortSummary": "失败检查挤掉眨眼主循环"
       }
@@ -1166,7 +1172,7 @@
         "testedAt": "2026-12-17",
         "taskId": "web-02-campaign-landing",
         "mode": "direct",
-        "baselineScore": 8.0,
+        "baselineScore": 8,
         "treatmentScore": 7.8,
         "delta": -0.2,
         "reportPath": "benchmarks/reports/2026-12-17-web-vox-linear-apple-notes-restraint.md",
@@ -1248,7 +1254,7 @@
         "mode": "direct",
         "baselineScore": 5.5,
         "treatmentScore": 8.5,
-        "delta": 3.0,
+        "delta": 3,
         "reportPath": "benchmarks/reports/2026-12-18-visual-leo-no-slop-ui.md",
         "shortSummary": "密表替代大卡片，扫描队列"
       }
@@ -1266,7 +1272,7 @@
         "testedAt": "2026-12-18",
         "taskId": "writing-01-indie-devlog",
         "mode": "direct",
-        "baselineScore": 7.0,
+        "baselineScore": 7,
         "treatmentScore": 8.5,
         "delta": 1.5,
         "reportPath": "benchmarks/reports/2026-12-18-writing-dsh-prose-standard.md",
@@ -1288,7 +1294,7 @@
         "mode": "direct",
         "baselineScore": 9.5,
         "treatmentScore": 7.5,
-        "delta": -2.0,
+        "delta": -2,
         "reportPath": "benchmarks/reports/2026-12-18-workflow-arcos-brief-engineering.md",
         "shortSummary": "任务书过厚，越权硬化CLI"
       }
@@ -1471,6 +1477,66 @@
         "delta": 0.3,
         "reportPath": "benchmarks/reports/2026-12-21-coding-cloudflare-security-audit.md",
         "shortSummary": "结构化提升但膨胀28倍过度工程"
+      }
+    },
+    {
+      "slug": "visual-garden-web-design-engineer",
+      "category": "visual",
+      "title": "设计工程师先定设计读与系统再写页面",
+      "author": "ConardLi/garden-skills",
+      "addedAt": "2026-12-22",
+      "sourceUrl": "https://github.com/ConardLi/garden-skills",
+      "status": "accepted",
+      "benchmark": {
+        "verdict": "pass",
+        "testedAt": "2026-12-22",
+        "taskId": "visual-01-landing-page",
+        "mode": "direct",
+        "baselineScore": 5.9,
+        "treatmentScore": 9.5,
+        "delta": 3.6,
+        "reportPath": "benchmarks/reports/2026-12-22-visual-garden-web-design-engineer.md",
+        "shortSummary": "先定设计系统与诚实占位，防模板腔"
+      }
+    },
+    {
+      "slug": "coding-ponytail-lazy-senior-dev",
+      "category": "coding",
+      "title": "懒惰资深开发者最小完整改动与风险自白",
+      "author": "DietrichGebert/ponytail",
+      "addedAt": "2026-12-22",
+      "sourceUrl": "https://github.com/DietrichGebert/ponytail",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-22",
+        "taskId": "coding-01-surgical-fix",
+        "mode": "direct",
+        "baselineScore": 9.5,
+        "treatmentScore": 10,
+        "delta": 0.5,
+        "reportPath": "benchmarks/reports/2026-12-22-coding-ponytail-lazy-senior-dev.md",
+        "shortSummary": "最小修复一致，补调用方与风险自白"
+      }
+    },
+    {
+      "slug": "gamedev-craft-feedback",
+      "category": "gamedev",
+      "title": "游戏反馈分层：滞回预警与命中停顿规则",
+      "author": "ndragun92/gamedev-craft",
+      "addedAt": "2026-12-22",
+      "sourceUrl": "https://github.com/ndragun92/gamedev-craft",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-22",
+        "taskId": "gamedev-01-arcade-core-toy",
+        "mode": "direct",
+        "baselineScore": 8.2,
+        "treatmentScore": 9.3,
+        "delta": 1.1,
+        "reportPath": "benchmarks/reports/2026-12-22-gamedev-craft-feedback.md",
+        "shortSummary": "反馈分层更完整，但体量近翻倍"
       }
     }
   ],
@@ -1724,7 +1790,7 @@
       "testedAt": "2026-12-17",
       "taskId": "web-02-campaign-landing",
       "mode": "direct",
-      "baselineScore": 8.0,
+      "baselineScore": 8,
       "treatmentScore": 7.8,
       "delta": -0.2,
       "reason": "字和阴影变少，但活动页首屏丢掉票价与购票按钮，硬探针变好、任务痛点变差",
@@ -1803,7 +1869,7 @@
       "mode": "direct",
       "baselineScore": 9.5,
       "treatmentScore": 7.5,
-      "delta": -2.0,
+      "delta": -2,
       "reason": "裸模型任务书已 9.5；候选把非法输入表写成 CLI 硬化，篇幅约 3 倍并越权",
       "reportPath": "benchmarks/reports/2026-12-18-workflow-arcos-brief-engineering.md",
       "shortSummary": "任务书过厚，越权硬化CLI"
@@ -2158,6 +2224,64 @@
         "reportPath": "benchmarks/reports/2026-12-21-web-marketing-copywriting-no-ai-tells.md",
         "shortSummary": "遏制编造与假反馈，首屏信息偏弱"
       }
+    },
+    {
+      "slug": "coding-ponytail-lazy-senior-dev",
+      "category": "coding",
+      "title": "懒惰资深开发者最小完整改动与风险自白",
+      "author": "DietrichGebert/ponytail",
+      "addedAt": "2026-12-22",
+      "sourceUrl": "https://github.com/DietrichGebert/ponytail",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-22",
+        "taskId": "coding-01-surgical-fix",
+        "mode": "direct",
+        "baselineScore": 9.5,
+        "treatmentScore": 10,
+        "delta": 0.5,
+        "reportPath": "benchmarks/reports/2026-12-22-coding-ponytail-lazy-senior-dev.md",
+        "shortSummary": "最小修复一致，补调用方与风险自白"
+      },
+      "testedAt": "2026-12-22",
+      "taskId": "coding-01-surgical-fix",
+      "mode": "direct",
+      "baselineScore": 9.5,
+      "treatmentScore": 10,
+      "delta": 0.5,
+      "reason": "双臂代码修复完全一致、边界单测均通过且无硬探针倒退；候选额外补充调用方核对与未运行测试的风险自白，但裸模型已近满分，净分 +0.5 未达 +1.5",
+      "reportPath": "benchmarks/reports/2026-12-22-coding-ponytail-lazy-senior-dev.md",
+      "shortSummary": "最小修复一致，补调用方与风险自白"
+    },
+    {
+      "slug": "gamedev-craft-feedback",
+      "category": "gamedev",
+      "title": "游戏反馈分层：滞回预警与命中停顿规则",
+      "author": "ndragun92/gamedev-craft",
+      "addedAt": "2026-12-22",
+      "sourceUrl": "https://github.com/ndragun92/gamedev-craft",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-22",
+        "taskId": "gamedev-01-arcade-core-toy",
+        "mode": "direct",
+        "baselineScore": 8.2,
+        "treatmentScore": 9.3,
+        "delta": 1.1,
+        "reportPath": "benchmarks/reports/2026-12-22-gamedev-craft-feedback.md",
+        "shortSummary": "反馈分层更完整，但体量近翻倍"
+      },
+      "testedAt": "2026-12-22",
+      "taskId": "gamedev-01-arcade-core-toy",
+      "mode": "direct",
+      "baselineScore": 8.2,
+      "treatmentScore": 9.3,
+      "delta": 1.1,
+      "reason": "按重量分档 hitstop、滞回预警、颜色无关可读性与减少动效开关更完整，硬探针无倒退；但净分差 +1.1 未达 +1.5，且文件体量增加约 59%",
+      "reportPath": "benchmarks/reports/2026-12-22-gamedev-craft-feedback.md",
+      "shortSummary": "反馈分层更完整，但体量近翻倍"
     }
   ]
 }

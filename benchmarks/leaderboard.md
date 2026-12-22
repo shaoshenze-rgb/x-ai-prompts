@@ -4,15 +4,18 @@
   <img src="assets/benchmark-leaderboard.png" alt="Benchmark 实测总榜海报" width="760" />
 </p>
 
-截至 `2026-12-21`，全库累计完成 **66 组** 隔离 A/B 盲测实跑（含 59 条候选提示词 + 1 条 2024 角色扮演校准反例）：
-- **PASS（通过收录，保留在 `prompts/` 主库）**：**22 条**（`Δ >= +1.5` 且硬探针无倒退）
-- **WATCHLIST（边际有效 / 多轮适配 / 外部视频生图模型受限）**：**19 条**（归档见 [watchlist.md](watchlist.md)）
+截至 `2026-12-22`，全库累计完成 **69 组** 隔离 A/B 盲测实跑（含 62 条候选提示词 + 1 条 2024 角色扮演校准反例）：
+- **PASS（通过收录，保留在 `prompts/` 主库）**：**23 条**（`Δ >= +1.5` 且硬探针无倒退）
+- **WATCHLIST（边际有效 / 多轮适配 / 外部视频生图模型受限）**：**21 条**（归档见 [watchlist.md](watchlist.md)）
 - **REJECTED（打假 / 淘汰：天花板饱和、无显著收益或过度工程倒退）**：**25 条**（归档见 [rejected.md](rejected.md)）
 
 ---
 
 | 日期 | 裁决 | 分类 | 提示词标题 | 测试题 | 基准分 → 实测分（Δ） | 硬探针摘要 | 报告 |
 | :--- | :---: | :--- | :--- | :--- | :---: | :--- | :---: |
+| 2026-12-22 | **PASS** | `visual` | 设计工程师先定设计读与系统再写页面 | `visual-01-landing-page` | `5.9 → 9.5`（**+3.6**） | 厚阴影 `1→0`，`tabular-nums` 无→有，`slopFlags` `0→0`；零编造并实现真实试剪交互 | [报告](reports/2026-12-22-visual-garden-web-design-engineer.md) |
+| 2026-12-22 | WATCHLIST | `coding` | 懒惰资深开发者最小完整改动与风险自白 | `coding-01-surgical-fix` | `9.5 → 10.0`（**+0.5**） | 修复一致且单测通过，改动行 `4→5`，客套 `0→0`；仅增调用方核对与风险自白 | [报告](reports/2026-12-22-coding-ponytail-lazy-senior-dev.md) |
+| 2026-12-22 | WATCHLIST | `gamedev` | 游戏反馈分层：滞回预警与命中停顿规则 | `gamedev-01-arcade-core-toy` | `8.2 → 9.3`（**+1.1**） | JS 语法双通过，外链 `0→0`，手感信号 `4→5`；反馈分层更完整，体量 +59% | [报告](reports/2026-12-22-gamedev-craft-feedback.md) |
 | 2026-12-21 | WATCHLIST | `visual` | UI/UX Pro Max 设计系统先行的十条硬约束 | `visual-01-landing-page` | `6.5 → 7.9`（**+1.4**） | 厚阴影 `3→0`，Emoji `1→0`，slopFlags `0→0`；更诚实与无障碍，但视觉辨识度变弱 | [报告](reports/2026-12-21-visual-ui-ux-pro-max-design-system.md) |
 | 2026-12-21 | WATCHLIST | `web` | 营销页文案先诊断后锁定与去 AI 腔 | `web-02-campaign-landing` | `7.3 → 8.7`（**+1.4**） | Emoji `13→0`，`tabular-nums` 无→有，但厚阴影 `2→6`；遏制编造与假反馈，首屏信息偏弱 | [报告](reports/2026-12-21-web-marketing-copywriting-no-ai-tells.md) |
 | 2026-12-21 | REJECTED | `coding` | 证据先行的信任边界安全审计 | `coding-02-anti-sycophancy` | `8.9 → 9.2`（**+0.3**） | 双臂 0 客套；Treatment 篇幅 913→25,682 且附 12k 代码，过度工程 | [报告](reports/2026-12-21-coding-cloudflare-security-audit.md) |
