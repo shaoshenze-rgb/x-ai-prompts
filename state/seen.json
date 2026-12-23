@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "lastCheckedAt": "2026-12-22T10:13:13+08:00",
-  "lastUpdatedAt": "2026-12-22T10:13:13+08:00",
+  "lastCheckedAt": "2026-12-23T10:12:07+08:00",
+  "lastUpdatedAt": "2026-12-23T10:12:07+08:00",
   "seenTweetIds": [
     "2126754224843473374",
     "2128595523787431957",
@@ -113,7 +113,10 @@
     "https://github.com/cloudflare/security-audit-skill",
     "https://github.com/ConardLi/garden-skills",
     "https://github.com/DietrichGebert/ponytail",
-    "https://github.com/ndragun92/gamedev-craft"
+    "https://github.com/ndragun92/gamedev-craft",
+    "https://github.com/tt-a1i/archify",
+    "https://github.com/JLSteenwyk/iris",
+    "https://github.com/xzx34/PaperDraw"
   ],
   "seenSlugs": [
     "coding-scrap-and-rewrite",
@@ -206,7 +209,10 @@
     "coding-cloudflare-security-audit",
     "visual-garden-web-design-engineer",
     "coding-ponytail-lazy-senior-dev",
-    "gamedev-craft-feedback"
+    "gamedev-craft-feedback",
+    "visual-archify-failure-path-diagram",
+    "visual-iris-scientific-figure",
+    "workflow-paperdraw-lean-delegation"
   ],
   "entries": [
     {
@@ -1538,6 +1544,66 @@
         "reportPath": "benchmarks/reports/2026-12-22-gamedev-craft-feedback.md",
         "shortSummary": "反馈分层更完整，但体量近翻倍"
       }
+    },
+    {
+      "slug": "visual-archify-failure-path-diagram",
+      "category": "visual",
+      "title": "交互式架构图解先画失败路径与角色",
+      "author": "tt-a1i/archify",
+      "addedAt": "2026-12-23",
+      "sourceUrl": "https://github.com/tt-a1i/archify",
+      "status": "accepted",
+      "benchmark": {
+        "verdict": "pass",
+        "testedAt": "2026-12-23",
+        "taskId": "visual-custom-library-lock-flow",
+        "mode": "direct",
+        "baselineScore": 8,
+        "treatmentScore": 10,
+        "delta": 2,
+        "reportPath": "benchmarks/reports/2026-12-23-visual-archify-failure-path-diagram.md",
+        "shortSummary": "失败路径常驻可见，角色与交互完整"
+      }
+    },
+    {
+      "slug": "visual-iris-scientific-figure",
+      "category": "visual",
+      "title": "科学图表先看个体与不确定性",
+      "author": "JLSteenwyk/iris",
+      "addedAt": "2026-12-23",
+      "sourceUrl": "https://github.com/JLSteenwyk/iris",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-23",
+        "taskId": "visual-custom-plant-growth-figure",
+        "mode": "direct",
+        "baselineScore": 9,
+        "treatmentScore": 10,
+        "delta": 1,
+        "reportPath": "benchmarks/reports/2026-12-23-visual-iris-scientific-figure.md",
+        "shortSummary": "分面与分母核对更全，裸模型已近满分"
+      }
+    },
+    {
+      "slug": "workflow-paperdraw-lean-delegation",
+      "category": "workflow",
+      "title": "任务组织者瘦上下文派活与独立校对",
+      "author": "xzx34/PaperDraw",
+      "addedAt": "2026-12-23",
+      "sourceUrl": "https://github.com/xzx34/PaperDraw",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-23",
+        "taskId": "workflow-01-delegation-brief",
+        "mode": "direct",
+        "baselineScore": 8.8,
+        "treatmentScore": 8.9,
+        "delta": 0.1,
+        "reportPath": "benchmarks/reports/2026-12-23-workflow-paperdraw-lean-delegation.md",
+        "shortSummary": "独立校对加分但边界漏项，模板偏重"
+      }
     }
   ],
   "benchmarkEnabledSince": "2026-12-08",
@@ -1932,6 +1998,35 @@
         "reportPath": "benchmarks/reports/2026-12-21-coding-cloudflare-security-audit.md",
         "shortSummary": "结构化提升但膨胀28倍过度工程"
       }
+    },
+    {
+      "slug": "workflow-paperdraw-lean-delegation",
+      "category": "workflow",
+      "title": "任务组织者瘦上下文派活与独立校对",
+      "author": "xzx34/PaperDraw",
+      "testedAt": "2026-12-23",
+      "taskId": "workflow-01-delegation-brief",
+      "mode": "direct",
+      "baselineScore": 8.8,
+      "treatmentScore": 8.9,
+      "delta": 0.1,
+      "reason": "独立校对与不采信自述有效，但裸模型任务书已 8.8；Treatment 漏掉静态资源误判与输出残留边界，汇报模板偏重，净分 +0.1 未达 +0.5",
+      "reportPath": "benchmarks/reports/2026-12-23-workflow-paperdraw-lean-delegation.md",
+      "shortSummary": "独立校对加分但边界漏项，模板偏重",
+      "addedAt": "2026-12-23",
+      "sourceUrl": "https://github.com/xzx34/PaperDraw",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-23",
+        "taskId": "workflow-01-delegation-brief",
+        "mode": "direct",
+        "baselineScore": 8.8,
+        "treatmentScore": 8.9,
+        "delta": 0.1,
+        "reportPath": "benchmarks/reports/2026-12-23-workflow-paperdraw-lean-delegation.md",
+        "shortSummary": "独立校对加分但边界漏项，模板偏重"
+      }
     }
   ],
   "watchlistEntries": [
@@ -2282,6 +2377,35 @@
       "reason": "按重量分档 hitstop、滞回预警、颜色无关可读性与减少动效开关更完整，硬探针无倒退；但净分差 +1.1 未达 +1.5，且文件体量增加约 59%",
       "reportPath": "benchmarks/reports/2026-12-22-gamedev-craft-feedback.md",
       "shortSummary": "反馈分层更完整，但体量近翻倍"
+    },
+    {
+      "slug": "visual-iris-scientific-figure",
+      "category": "visual",
+      "title": "科学图表先看个体与不确定性",
+      "author": "JLSteenwyk/iris",
+      "addedAt": "2026-12-23",
+      "sourceUrl": "https://github.com/JLSteenwyk/iris",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-23",
+        "taskId": "visual-custom-plant-growth-figure",
+        "mode": "direct",
+        "baselineScore": 9,
+        "treatmentScore": 10,
+        "delta": 1,
+        "reportPath": "benchmarks/reports/2026-12-23-visual-iris-scientific-figure.md",
+        "shortSummary": "分面与分母核对更全，裸模型已近满分"
+      },
+      "testedAt": "2026-12-23",
+      "taskId": "visual-custom-plant-growth-figure",
+      "mode": "direct",
+      "baselineScore": 9,
+      "treatmentScore": 10,
+      "delta": 1,
+      "reason": "按处理分面、缺失与分母核对表、直接标注更完整，硬探针无倒退；但裸模型已 9.0 且分差 +1.0 未达 +1.5",
+      "reportPath": "benchmarks/reports/2026-12-23-visual-iris-scientific-figure.md",
+      "shortSummary": "分面与分母核对更全，裸模型已近满分"
     }
   ]
 }

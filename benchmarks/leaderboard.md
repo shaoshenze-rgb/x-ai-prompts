@@ -4,15 +4,18 @@
   <img src="assets/benchmark-leaderboard.png" alt="Benchmark 实测总榜海报" width="760" />
 </p>
 
-截至 `2026-12-22`，全库累计完成 **69 组** 隔离 A/B 盲测实跑（含 62 条候选提示词 + 1 条 2024 角色扮演校准反例）：
-- **PASS（通过收录，保留在 `prompts/` 主库）**：**23 条**（`Δ >= +1.5` 且硬探针无倒退）
-- **WATCHLIST（边际有效 / 多轮适配 / 外部视频生图模型受限）**：**21 条**（归档见 [watchlist.md](watchlist.md)）
-- **REJECTED（打假 / 淘汰：天花板饱和、无显著收益或过度工程倒退）**：**25 条**（归档见 [rejected.md](rejected.md)）
+截至 `2026-12-23`，全库累计完成 **72 组** 隔离 A/B 盲测实跑（含 65 条候选提示词 + 1 条 2024 角色扮演校准反例）：
+- **PASS（通过收录，保留在 `prompts/` 主库）**：**24 条**（`Δ >= +1.5` 且硬探针无倒退）
+- **WATCHLIST（边际有效 / 多轮适配 / 外部视频生图模型受限）**：**22 条**（归档见 [watchlist.md](watchlist.md)）
+- **REJECTED（打假 / 淘汰：天花板饱和、无显著收益或过度工程倒退）**：**26 条**（归档见 [rejected.md](rejected.md)）
 
 ---
 
 | 日期 | 裁决 | 分类 | 提示词标题 | 测试题 | 基准分 → 实测分（Δ） | 硬探针摘要 | 报告 |
 | :--- | :---: | :--- | :--- | :--- | :---: | :--- | :---: |
+| 2026-12-23 | **PASS** | `visual` | 交互式架构图解先画失败路径与角色 | `visual-custom-library-lock-flow` | `8.0 → 10.0`（**+2.0**） | `transition: all` `1→0`，`slopFlags` `1→0`，无渐变/厚阴影；失败路径常驻、键盘可达 | [报告](reports/2026-12-23-visual-archify-failure-path-diagram.md) |
+| 2026-12-23 | WATCHLIST | `visual` | 科学图表先看个体与不确定性 | `visual-custom-plant-growth-figure` | `9.0 → 10.0`（**+1.0**） | 双臂 slopFlags `0→0`、`tabular-nums` 有→有；分面个体轨迹与分母核对表更完整，分差未达 +1.5 | [报告](reports/2026-12-23-visual-iris-scientific-figure.md) |
+| 2026-12-23 | REJECTED | `workflow` | 任务组织者瘦上下文派活与独立校对 | `workflow-01-delegation-brief` | `8.8 → 8.9`（**+0.1**） | 双臂 0 客套/套话/模糊措辞；独立验收更强但漏掉静态资源/输出残留边界，篇幅与模板偏重 | [报告](reports/2026-12-23-workflow-paperdraw-lean-delegation.md) |
 | 2026-12-22 | **PASS** | `visual` | 设计工程师先定设计读与系统再写页面 | `visual-01-landing-page` | `5.9 → 9.5`（**+3.6**） | 厚阴影 `1→0`，`tabular-nums` 无→有，`slopFlags` `0→0`；零编造并实现真实试剪交互 | [报告](reports/2026-12-22-visual-garden-web-design-engineer.md) |
 | 2026-12-22 | WATCHLIST | `coding` | 懒惰资深开发者最小完整改动与风险自白 | `coding-01-surgical-fix` | `9.5 → 10.0`（**+0.5**） | 修复一致且单测通过，改动行 `4→5`，客套 `0→0`；仅增调用方核对与风险自白 | [报告](reports/2026-12-22-coding-ponytail-lazy-senior-dev.md) |
 | 2026-12-22 | WATCHLIST | `gamedev` | 游戏反馈分层：滞回预警与命中停顿规则 | `gamedev-01-arcade-core-toy` | `8.2 → 9.3`（**+1.1**） | JS 语法双通过，外链 `0→0`，手感信号 `4→5`；反馈分层更完整，体量 +59% | [报告](reports/2026-12-22-gamedev-craft-feedback.md) |
