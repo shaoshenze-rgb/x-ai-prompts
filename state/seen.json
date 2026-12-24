@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "lastCheckedAt": "2026-12-23T10:12:07+08:00",
-  "lastUpdatedAt": "2026-12-23T10:12:07+08:00",
+  "lastCheckedAt": "2026-12-24T10:20:00+08:00",
+  "lastUpdatedAt": "2026-12-24T10:20:00+08:00",
   "seenTweetIds": [
     "2126754224843473374",
     "2128595523787431957",
@@ -34,7 +34,8 @@
     "2133249490949914831",
     "2133012717850214596",
     "2132821305636552911",
-    "2131864505831297242"
+    "2131864505831297242",
+    "2135113217105895428"
   ],
   "seenUrls": [
     "https://x.com/poteto/status/2126754224843473374",
@@ -116,7 +117,11 @@
     "https://github.com/ndragun92/gamedev-craft",
     "https://github.com/tt-a1i/archify",
     "https://github.com/JLSteenwyk/iris",
-    "https://github.com/xzx34/PaperDraw"
+    "https://github.com/xzx34/PaperDraw",
+    "https://github.com/YILING0013/character-rig-craft",
+    "https://github.com/Motionsites-AI/walk-in-skill",
+    "https://github.com/biv0711/insane-motion-graphics",
+    "https://x.com/atlastwts/status/2135113217105895428"
   ],
   "seenSlugs": [
     "coding-scrap-and-rewrite",
@@ -212,7 +217,10 @@
     "gamedev-craft-feedback",
     "visual-archify-failure-path-diagram",
     "visual-iris-scientific-figure",
-    "workflow-paperdraw-lean-delegation"
+    "workflow-paperdraw-lean-delegation",
+    "spine-character-rig-self-audit",
+    "web-walk-in-tea-house",
+    "visual-motion-director-paper-city"
   ],
   "entries": [
     {
@@ -1604,6 +1612,66 @@
         "reportPath": "benchmarks/reports/2026-12-23-workflow-paperdraw-lean-delegation.md",
         "shortSummary": "独立校对加分但边界漏项，模板偏重"
       }
+    },
+    {
+      "slug": "spine-character-rig-self-audit",
+      "category": "spine",
+      "title": "角色绑定与动画先自检再交付",
+      "author": "YILING0013/character-rig-craft",
+      "addedAt": "2026-12-24",
+      "sourceUrl": "https://github.com/YILING0013/character-rig-craft",
+      "status": "accepted",
+      "benchmark": {
+        "verdict": "pass",
+        "testedAt": "2026-12-24",
+        "taskId": "spine-01-idle-animation-spec",
+        "mode": "direct",
+        "baselineScore": 7.7,
+        "treatmentScore": 9.2,
+        "delta": 1.5,
+        "reportPath": "benchmarks/reports/2026-12-24-spine-character-rig-craft.md",
+        "shortSummary": "锁定支撑脚与逐层错峰，帧号幅度可验收"
+      }
+    },
+    {
+      "slug": "web-walk-in-tea-house",
+      "category": "web",
+      "title": "走入式茶馆官网：滚动即行走",
+      "author": "Motionsites-AI/walk-in-skill",
+      "addedAt": "2026-12-24",
+      "sourceUrl": "https://github.com/Motionsites-AI/walk-in-skill",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-24",
+        "taskId": "web-custom-walk-in-tea-house",
+        "mode": "direct",
+        "baselineScore": 9,
+        "treatmentScore": 8,
+        "delta": -1,
+        "reportPath": "benchmarks/reports/2026-12-24-web-walk-in-tea-house.md",
+        "shortSummary": "滚动纵深与交互不如裸模型，分差 -1.0"
+      }
+    },
+    {
+      "slug": "visual-motion-director-paper-city",
+      "category": "visual",
+      "title": "动态图形导演：同一批对象贯穿镜头",
+      "author": "biv0711/insane-motion-graphics",
+      "addedAt": "2026-12-24",
+      "sourceUrl": "https://github.com/biv0711/insane-motion-graphics",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-24",
+        "taskId": "visual-custom-paper-city-motion-graphic",
+        "mode": "direct",
+        "baselineScore": 9.5,
+        "treatmentScore": 9.6,
+        "delta": 0.1,
+        "reportPath": "benchmarks/reports/2026-12-24-visual-motion-director-paper-city.md",
+        "shortSummary": "三态映射略胜，裸模型质感与响应式更全"
+      }
     }
   ],
   "benchmarkEnabledSince": "2026-12-08",
@@ -2027,6 +2095,64 @@
         "reportPath": "benchmarks/reports/2026-12-23-workflow-paperdraw-lean-delegation.md",
         "shortSummary": "独立校对加分但边界漏项，模板偏重"
       }
+    },
+    {
+      "slug": "web-walk-in-tea-house",
+      "category": "web",
+      "title": "走入式茶馆官网：滚动即行走",
+      "author": "Motionsites-AI/walk-in-skill",
+      "addedAt": "2026-12-24",
+      "sourceUrl": "https://github.com/Motionsites-AI/walk-in-skill",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-24",
+        "taskId": "web-custom-walk-in-tea-house",
+        "mode": "direct",
+        "baselineScore": 9,
+        "treatmentScore": 8,
+        "delta": -1,
+        "reportPath": "benchmarks/reports/2026-12-24-web-walk-in-tea-house.md",
+        "shortSummary": "滚动纵深与交互不如裸模型，分差 -1.0"
+      },
+      "testedAt": "2026-12-24",
+      "taskId": "web-custom-walk-in-tea-house",
+      "mode": "direct",
+      "baselineScore": 9,
+      "treatmentScore": 8,
+      "delta": -1,
+      "reason": "裸模型以 5 停靠点、纵深推进与镜头内开门动画、纸面文案卡与完整预约交互拿到 9.0；候选虽更紧凑且厚阴影 10→2，但仅 4 站且窗区重复、横向平移压平走入纵深、文案面板遮挡场景，净分 -1.0",
+      "reportPath": "benchmarks/reports/2026-12-24-web-walk-in-tea-house.md",
+      "shortSummary": "滚动纵深与交互不如裸模型，分差 -1.0"
+    },
+    {
+      "slug": "visual-motion-director-paper-city",
+      "category": "visual",
+      "title": "动态图形导演：同一批对象贯穿镜头",
+      "author": "biv0711/insane-motion-graphics",
+      "addedAt": "2026-12-24",
+      "sourceUrl": "https://github.com/biv0711/insane-motion-graphics",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-24",
+        "taskId": "visual-custom-paper-city-motion-graphic",
+        "mode": "direct",
+        "baselineScore": 9.5,
+        "treatmentScore": 9.6,
+        "delta": 0.1,
+        "reportPath": "benchmarks/reports/2026-12-24-visual-motion-director-paper-city.md",
+        "shortSummary": "三态映射略胜，裸模型质感与响应式更全"
+      },
+      "testedAt": "2026-12-24",
+      "taskId": "visual-custom-paper-city-motion-graphic",
+      "mode": "direct",
+      "baselineScore": 9.5,
+      "treatmentScore": 9.6,
+      "delta": 0.1,
+      "reason": "候选 48 片纸片三态映射与环绕镜头略胜，但裸模型纸粒/窗格/咖啡液质感与响应式更完整、已拿 9.5；候选响应式媒体查询有→无，净分 +0.1 未达 +0.5",
+      "reportPath": "benchmarks/reports/2026-12-24-visual-motion-director-paper-city.md",
+      "shortSummary": "三态映射略胜，裸模型质感与响应式更全"
     }
   ],
   "watchlistEntries": [
