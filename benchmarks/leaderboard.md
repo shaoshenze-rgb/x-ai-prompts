@@ -4,15 +4,18 @@
   <img src="assets/benchmark-leaderboard.png" alt="Benchmark 实测总榜海报" width="760" />
 </p>
 
-截至 `2026-12-24`，全库累计完成 **75 组** 隔离 A/B 盲测实跑（含 65 条候选提示词 + 1 条 2024 角色扮演校准反例）：
-- **PASS（通过收录，保留在 `prompts/` 主库）**：**25 条**（`Δ >= +1.5` 且硬探针无倒退）
+截至 `2026-12-25`，全库累计完成 **78 组** 隔离 A/B 盲测实跑（含 1 条 2024 角色扮演校准反例）：
+- **PASS（通过收录，保留在 `prompts/` 主库）**：**26 条**（`Δ >= +1.5` 且硬探针无倒退）
 - **WATCHLIST（边际有效 / 多轮适配 / 外部视频生图模型受限）**：**22 条**（归档见 [watchlist.md](watchlist.md)）
-- **REJECTED（打假 / 淘汰：天花板饱和、无显著收益或过度工程倒退）**：**28 条**（归档见 [rejected.md](rejected.md)）
+- **REJECTED（打假 / 淘汰：天花板饱和、无显著收益或过度工程倒退）**：**30 条**（归档见 [rejected.md](rejected.md)）
 
 ---
 
 | 日期 | 裁决 | 分类 | 提示词标题 | 测试题 | 基准分 → 实测分（Δ） | 硬探针摘要 | 报告 |
 | :--- | :---: | :--- | :--- | :--- | :---: | :--- | :---: |
+| 2026-12-25 | **PASS** | `visual` | 题材长出设计、真实交互与诚实演示 | `visual-01-landing-page` | `6.7 → 8.8`（**+2.1**） | 厚阴影 `7→1`，`slopFlags` `0→0`，`tabular-nums`/响应式有→有；可调试剪演示与合成数据声明 | [报告](reports/2026-12-25-visual-huashu-design.md) |
+| 2026-12-25 | REJECTED | `writing` | 说人话：保住原意与口气的去 AI 味改写 | `writing-custom-xinghe-market-retro` | `10.0 → 9.0`（**-1.0**） | 双臂 0 状语 0 套话；裸模型已 10.0，Treatment 保留书面连接词并轻微收窄原意 | [报告](reports/2026-12-25-writing-shuorenhua.md) |
+| 2026-12-25 | REJECTED | `gamedev` | 小说改游戏：原著出处、玩法比选与盲玩验收 | `gamedev-custom-fog-harbor-interactive-story` | `9.0 → 9.0`（**+0.0**） | JS 语法通过、外链 `0→0`，但手感信号 `1→0` 倒退；溯源失实与因果断裂抵消机制优势 | [报告](reports/2026-12-25-gamedev-novel-to-game.md) |
 | 2026-12-24 | **PASS** | `spine` | 角色绑定与动画先自检再交付 | `spine-01-idle-animation-spec` | `7.7 → 9.2`（**+1.5**） | 量化参数 `251→308`，零客套零套话；支撑脚锁定、高光跟随、循环导出更可靠 | [报告](reports/2026-12-24-spine-character-rig-craft.md) |
 | 2026-12-24 | REJECTED | `web` | 走入式茶馆官网：滚动即行走 | `web-custom-walk-in-tea-house` | `9.0 → 8.0`（**-1.0**） | 厚阴影 `10→2`、体量 -67%，但停靠点 5→4、横向平移压平纵深、文案遮挡、交互更弱 | [报告](reports/2026-12-24-web-walk-in-tea-house.md) |
 | 2026-12-24 | REJECTED | `visual` | 动态图形导演：同一批对象贯穿镜头 | `visual-custom-paper-city-motion-graphic` | `9.5 → 9.6`（**+0.1**） | 48 片纸片三态映射与环绕镜头略胜；裸模型质感/响应式更全，候选响应式有→无，净分未达 +0.5 | [报告](reports/2026-12-24-visual-motion-director-paper-city.md) |

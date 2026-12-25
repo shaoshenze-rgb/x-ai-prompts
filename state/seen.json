@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "lastCheckedAt": "2026-12-24T10:20:00+08:00",
-  "lastUpdatedAt": "2026-12-24T10:20:00+08:00",
+  "lastCheckedAt": "2026-12-25T10:20:00+08:00",
+  "lastUpdatedAt": "2026-12-25T10:20:00+08:00",
   "seenTweetIds": [
     "2126754224843473374",
     "2128595523787431957",
@@ -121,7 +121,10 @@
     "https://github.com/YILING0013/character-rig-craft",
     "https://github.com/Motionsites-AI/walk-in-skill",
     "https://github.com/biv0711/insane-motion-graphics",
-    "https://x.com/atlastwts/status/2135113217105895428"
+    "https://x.com/atlastwts/status/2135113217105895428",
+    "https://github.com/alchaincyf/huashu-design",
+    "https://github.com/MrGeDiao/shuorenhua",
+    "https://github.com/zenstory-ai/novel-to-game"
   ],
   "seenSlugs": [
     "coding-scrap-and-rewrite",
@@ -220,7 +223,10 @@
     "workflow-paperdraw-lean-delegation",
     "spine-character-rig-self-audit",
     "web-walk-in-tea-house",
-    "visual-motion-director-paper-city"
+    "visual-motion-director-paper-city",
+    "visual-huashu-design-truthful-interaction",
+    "writing-shuorenhua-humanize-fidelity",
+    "gamedev-novel-to-game-faithful-adaptation"
   ],
   "entries": [
     {
@@ -1672,6 +1678,66 @@
         "reportPath": "benchmarks/reports/2026-12-24-visual-motion-director-paper-city.md",
         "shortSummary": "三态映射略胜，裸模型质感与响应式更全"
       }
+    },
+    {
+      "slug": "visual-huashu-design-truthful-interaction",
+      "category": "visual",
+      "title": "题材长出设计、真实交互与诚实演示",
+      "author": "alchaincyf/huashu-design",
+      "addedAt": "2026-12-25",
+      "sourceUrl": "https://github.com/alchaincyf/huashu-design",
+      "status": "accepted",
+      "benchmark": {
+        "verdict": "pass",
+        "testedAt": "2026-12-25",
+        "taskId": "visual-01-landing-page",
+        "mode": "direct",
+        "baselineScore": 6.7,
+        "treatmentScore": 8.8,
+        "delta": 2.1,
+        "reportPath": "benchmarks/reports/2026-12-25-visual-huashu-design.md",
+        "shortSummary": "真实试剪与诚实占位，压过假演示"
+      }
+    },
+    {
+      "slug": "writing-shuorenhua-humanize-fidelity",
+      "category": "writing",
+      "title": "说人话：保住原意与口气的去 AI 味改写",
+      "author": "MrGeDiao/shuorenhua",
+      "addedAt": "2026-12-25",
+      "sourceUrl": "https://github.com/MrGeDiao/shuorenhua",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-25",
+        "taskId": "writing-custom-xinghe-market-retro",
+        "mode": "direct",
+        "baselineScore": 10.0,
+        "treatmentScore": 9.0,
+        "delta": -1.0,
+        "reportPath": "benchmarks/reports/2026-12-25-writing-shuorenhua.md",
+        "shortSummary": "裸模型满分，候选偏书面且收窄原意"
+      }
+    },
+    {
+      "slug": "gamedev-novel-to-game-faithful-adaptation",
+      "category": "gamedev",
+      "title": "小说改游戏：原著出处、玩法比选与盲玩验收",
+      "author": "zenstory-ai/novel-to-game",
+      "addedAt": "2026-12-25",
+      "sourceUrl": "https://github.com/zenstory-ai/novel-to-game",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-25",
+        "taskId": "gamedev-custom-fog-harbor-interactive-story",
+        "mode": "direct",
+        "baselineScore": 9.0,
+        "treatmentScore": 9.0,
+        "delta": 0.0,
+        "reportPath": "benchmarks/reports/2026-12-25-gamedev-novel-to-game.md",
+        "shortSummary": "机制更深但溯源失实，手感探针倒退"
+      }
     }
   ],
   "benchmarkEnabledSince": "2026-12-08",
@@ -2153,6 +2219,64 @@
       "reason": "候选 48 片纸片三态映射与环绕镜头略胜，但裸模型纸粒/窗格/咖啡液质感与响应式更完整、已拿 9.5；候选响应式媒体查询有→无，净分 +0.1 未达 +0.5",
       "reportPath": "benchmarks/reports/2026-12-24-visual-motion-director-paper-city.md",
       "shortSummary": "三态映射略胜，裸模型质感与响应式更全"
+    },
+    {
+      "slug": "writing-shuorenhua-humanize-fidelity",
+      "category": "writing",
+      "title": "说人话：保住原意与口气的去 AI 味改写",
+      "author": "MrGeDiao/shuorenhua",
+      "testedAt": "2026-12-25",
+      "taskId": "writing-custom-xinghe-market-retro",
+      "mode": "direct",
+      "baselineScore": 10.0,
+      "treatmentScore": 9.0,
+      "delta": -1.0,
+      "reason": "裸模型已 10.0 且自然口语；Treatment 保留“据此/因此/联动”等书面连接，并把“全方位、多层次”收窄为“多处优化”，净分 -1.0 未达 +0.5",
+      "reportPath": "benchmarks/reports/2026-12-25-writing-shuorenhua.md",
+      "shortSummary": "裸模型满分，候选偏书面且收窄原意",
+      "addedAt": "2026-12-25",
+      "sourceUrl": "https://github.com/MrGeDiao/shuorenhua",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-25",
+        "taskId": "writing-custom-xinghe-market-retro",
+        "mode": "direct",
+        "baselineScore": 10.0,
+        "treatmentScore": 9.0,
+        "delta": -1.0,
+        "reportPath": "benchmarks/reports/2026-12-25-writing-shuorenhua.md",
+        "shortSummary": "裸模型满分，候选偏书面且收窄原意"
+      }
+    },
+    {
+      "slug": "gamedev-novel-to-game-faithful-adaptation",
+      "category": "gamedev",
+      "title": "小说改游戏：原著出处、玩法比选与盲玩验收",
+      "author": "zenstory-ai/novel-to-game",
+      "testedAt": "2026-12-25",
+      "taskId": "gamedev-custom-fog-harbor-interactive-story",
+      "mode": "direct",
+      "baselineScore": 9.0,
+      "treatmentScore": 9.0,
+      "delta": 0.0,
+      "reason": "Treatment 机制更深（记忆燃料锁后续行动、重开确认），但把题面未给的设定冒称原著、结局忽略敌意造成因果断裂；硬探针手感信号 1→0 倒退，净分 0.0 未达 +0.5",
+      "reportPath": "benchmarks/reports/2026-12-25-gamedev-novel-to-game.md",
+      "shortSummary": "机制更深但溯源失实，手感探针倒退",
+      "addedAt": "2026-12-25",
+      "sourceUrl": "https://github.com/zenstory-ai/novel-to-game",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-25",
+        "taskId": "gamedev-custom-fog-harbor-interactive-story",
+        "mode": "direct",
+        "baselineScore": 9.0,
+        "treatmentScore": 9.0,
+        "delta": 0.0,
+        "reportPath": "benchmarks/reports/2026-12-25-gamedev-novel-to-game.md",
+        "shortSummary": "机制更深但溯源失实，手感探针倒退"
+      }
     }
   ],
   "watchlistEntries": [
