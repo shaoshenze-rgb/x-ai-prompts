@@ -4,15 +4,18 @@
   <img src="assets/benchmark-leaderboard.png" alt="Benchmark 实测总榜海报" width="760" />
 </p>
 
-截至 `2026-12-25`，全库累计完成 **78 组** 隔离 A/B 盲测实跑（含 1 条 2024 角色扮演校准反例）：
+截至 `2026-12-26`，全库累计完成 **81 组** 隔离 A/B 盲测实跑（含 1 条 2024 角色扮演校准反例）：
 - **PASS（通过收录，保留在 `prompts/` 主库）**：**26 条**（`Δ >= +1.5` 且硬探针无倒退）
-- **WATCHLIST（边际有效 / 多轮适配 / 外部视频生图模型受限）**：**22 条**（归档见 [watchlist.md](watchlist.md)）
-- **REJECTED（打假 / 淘汰：天花板饱和、无显著收益或过度工程倒退）**：**30 条**（归档见 [rejected.md](rejected.md)）
+- **WATCHLIST（边际有效 / 多轮适配 / 外部视频生图模型受限）**：**24 条**（归档见 [watchlist.md](watchlist.md)）
+- **REJECTED（打假 / 淘汰：天花板饱和、无显著收益或过度工程倒退）**：**31 条**（归档见 [rejected.md](rejected.md)）
 
 ---
 
 | 日期 | 裁决 | 分类 | 提示词标题 | 测试题 | 基准分 → 实测分（Δ） | 硬探针摘要 | 报告 |
 | :--- | :---: | :--- | :--- | :--- | :---: | :--- | :---: |
+| 2026-12-26 | WATCHLIST | `workflow` | 付费墙与定价决策：先补数据再给唯一结论 | `workflow-custom-calm-isle-paywall-pricing` | `8.5 → 9.1`（**+0.6**） | 双臂 0 客套 0 套话 0 模糊；更短并给出回滚线，但量化参数 `38→27` 下降 | [报告](reports/2026-12-26-workflow-paywall-expert.md) |
+| 2026-12-26 | WATCHLIST | `web` | 滚动叙事官网：滚动即播放、逐幕成器 | `web-custom-yunqi-tea-scroll-story` | `8.8 → 9.3`（**+0.5**） | `tabular-nums` 无→有，厚阴影 `1→0`，`slopFlags` `0→0`；六幕绘制与窑拱砖缝更完整，手机信息入口偏深 | [报告](reports/2026-12-26-web-cinematic-scroll.md) |
+| 2026-12-26 | REJECTED | `spine` | Live2D 生产检查表：先看素材缺口再给方案 | `spine-01-idle-animation-spec` | `8.0 → 8.3`（**+0.3**） | 量化参数 `231→123`、模糊措辞 `0→1` 倒退；素材缺口识别更好但逐帧时间轴更弱 | [报告](reports/2026-12-26-spine-build-live2d.md) |
 | 2026-12-25 | **PASS** | `visual` | 题材长出设计、真实交互与诚实演示 | `visual-01-landing-page` | `6.7 → 8.8`（**+2.1**） | 厚阴影 `7→1`，`slopFlags` `0→0`，`tabular-nums`/响应式有→有；可调试剪演示与合成数据声明 | [报告](reports/2026-12-25-visual-huashu-design.md) |
 | 2026-12-25 | REJECTED | `writing` | 说人话：保住原意与口气的去 AI 味改写 | `writing-custom-xinghe-market-retro` | `10.0 → 9.0`（**-1.0**） | 双臂 0 状语 0 套话；裸模型已 10.0，Treatment 保留书面连接词并轻微收窄原意 | [报告](reports/2026-12-25-writing-shuorenhua.md) |
 | 2026-12-25 | REJECTED | `gamedev` | 小说改游戏：原著出处、玩法比选与盲玩验收 | `gamedev-custom-fog-harbor-interactive-story` | `9.0 → 9.0`（**+0.0**） | JS 语法通过、外链 `0→0`，但手感信号 `1→0` 倒退；溯源失实与因果断裂抵消机制优势 | [报告](reports/2026-12-25-gamedev-novel-to-game.md) |

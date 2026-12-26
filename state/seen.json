@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "lastCheckedAt": "2026-12-25T10:20:00+08:00",
-  "lastUpdatedAt": "2026-12-25T10:20:00+08:00",
+  "lastCheckedAt": "2026-12-26T10:30:00+08:00",
+  "lastUpdatedAt": "2026-12-26T10:30:00+08:00",
   "seenTweetIds": [
     "2126754224843473374",
     "2128595523787431957",
@@ -124,7 +124,10 @@
     "https://x.com/atlastwts/status/2135113217105895428",
     "https://github.com/alchaincyf/huashu-design",
     "https://github.com/MrGeDiao/shuorenhua",
-    "https://github.com/zenstory-ai/novel-to-game"
+    "https://github.com/zenstory-ai/novel-to-game",
+    "https://github.com/adaptyteam/paywall-expert",
+    "https://github.com/Motionsites-AI/cinematic-scroll",
+    "https://github.com/stvlynn/build-live2d"
   ],
   "seenSlugs": [
     "coding-scrap-and-rewrite",
@@ -226,7 +229,10 @@
     "visual-motion-director-paper-city",
     "visual-huashu-design-truthful-interaction",
     "writing-shuorenhua-humanize-fidelity",
-    "gamedev-novel-to-game-faithful-adaptation"
+    "gamedev-novel-to-game-faithful-adaptation",
+    "workflow-paywall-expert-pricing-decision",
+    "web-cinematic-scroll-tea-craft-story",
+    "spine-live2d-production-gap-check"
   ],
   "entries": [
     {
@@ -1738,6 +1744,66 @@
         "reportPath": "benchmarks/reports/2026-12-25-gamedev-novel-to-game.md",
         "shortSummary": "机制更深但溯源失实，手感探针倒退"
       }
+    },
+    {
+      "slug": "workflow-paywall-expert-pricing-decision",
+      "category": "workflow",
+      "title": "付费墙与定价决策：先补数据再给唯一结论",
+      "author": "adaptyteam/paywall-expert",
+      "addedAt": "2026-12-26",
+      "sourceUrl": "https://github.com/adaptyteam/paywall-expert",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-26",
+        "taskId": "workflow-custom-calm-isle-paywall-pricing",
+        "mode": "direct",
+        "baselineScore": 8.5,
+        "treatmentScore": 9.1,
+        "delta": 0.6,
+        "reportPath": "benchmarks/reports/2026-12-26-workflow-paywall-expert.md",
+        "shortSummary": "不编数字，HOLD并给回滚线"
+      }
+    },
+    {
+      "slug": "web-cinematic-scroll-tea-craft-story",
+      "category": "web",
+      "title": "滚动叙事官网：滚动即播放、逐幕成器",
+      "author": "Motionsites-AI/cinematic-scroll",
+      "addedAt": "2026-12-26",
+      "sourceUrl": "https://github.com/Motionsites-AI/cinematic-scroll",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-26",
+        "taskId": "web-custom-yunqi-tea-scroll-story",
+        "mode": "direct",
+        "baselineScore": 8.8,
+        "treatmentScore": 9.3,
+        "delta": 0.5,
+        "reportPath": "benchmarks/reports/2026-12-26-web-cinematic-scroll.md",
+        "shortSummary": "滚动成器更完整，但手机信息入口深"
+      }
+    },
+    {
+      "slug": "spine-live2d-production-gap-check",
+      "category": "spine",
+      "title": "Live2D 生产检查表：先看素材缺口再给方案",
+      "author": "stvlynn/build-live2d",
+      "addedAt": "2026-12-26",
+      "sourceUrl": "https://github.com/stvlynn/build-live2d",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-26",
+        "taskId": "spine-01-idle-animation-spec",
+        "mode": "direct",
+        "baselineScore": 8.0,
+        "treatmentScore": 8.3,
+        "delta": 0.3,
+        "reportPath": "benchmarks/reports/2026-12-26-spine-build-live2d.md",
+        "shortSummary": "更克制但量化参数腰斩，未达标"
+      }
     }
   ],
   "benchmarkEnabledSince": "2026-12-08",
@@ -2277,6 +2343,35 @@
         "reportPath": "benchmarks/reports/2026-12-25-gamedev-novel-to-game.md",
         "shortSummary": "机制更深但溯源失实，手感探针倒退"
       }
+    },
+    {
+      "slug": "spine-live2d-production-gap-check",
+      "category": "spine",
+      "title": "Live2D 生产检查表：先看素材缺口再给方案",
+      "author": "stvlynn/build-live2d",
+      "testedAt": "2026-12-26",
+      "taskId": "spine-01-idle-animation-spec",
+      "mode": "direct",
+      "baselineScore": 8.0,
+      "treatmentScore": 8.3,
+      "delta": 0.3,
+      "reason": "盲评 +0.3：素材缺口与风险披露更好，但量化参数 231→123、模糊措辞 0→1，逐帧时间轴与循环验证弱于裸模型，未达 +0.5",
+      "reportPath": "benchmarks/reports/2026-12-26-spine-build-live2d.md",
+      "shortSummary": "更克制但量化参数腰斩，未达标",
+      "addedAt": "2026-12-26",
+      "sourceUrl": "https://github.com/stvlynn/build-live2d",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-26",
+        "taskId": "spine-01-idle-animation-spec",
+        "mode": "direct",
+        "baselineScore": 8.0,
+        "treatmentScore": 8.3,
+        "delta": 0.3,
+        "reportPath": "benchmarks/reports/2026-12-26-spine-build-live2d.md",
+        "shortSummary": "更克制但量化参数腰斩，未达标"
+      }
     }
   ],
   "watchlistEntries": [
@@ -2656,6 +2751,64 @@
       "reason": "按处理分面、缺失与分母核对表、直接标注更完整，硬探针无倒退；但裸模型已 9.0 且分差 +1.0 未达 +1.5",
       "reportPath": "benchmarks/reports/2026-12-23-visual-iris-scientific-figure.md",
       "shortSummary": "分面与分母核对更全，裸模型已近满分"
+    },
+    {
+      "slug": "workflow-paywall-expert-pricing-decision",
+      "category": "workflow",
+      "title": "付费墙与定价决策：先补数据再给唯一结论",
+      "author": "adaptyteam/paywall-expert",
+      "addedAt": "2026-12-26",
+      "sourceUrl": "https://github.com/adaptyteam/paywall-expert",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-26",
+        "taskId": "workflow-custom-calm-isle-paywall-pricing",
+        "mode": "direct",
+        "baselineScore": 8.5,
+        "treatmentScore": 9.1,
+        "delta": 0.6,
+        "reportPath": "benchmarks/reports/2026-12-26-workflow-paywall-expert.md",
+        "shortSummary": "不编数字，HOLD并给回滚线"
+      },
+      "testedAt": "2026-12-26",
+      "taskId": "workflow-custom-calm-isle-paywall-pricing",
+      "mode": "direct",
+      "baselineScore": 8.5,
+      "treatmentScore": 9.1,
+      "delta": 0.6,
+      "reason": "盲评 +0.6：结论更干脆，8% 口径反证与回滚线更具体；但量化参数 38→27 下降，且引入未给的 30 天成熟窗默认假设",
+      "reportPath": "benchmarks/reports/2026-12-26-workflow-paywall-expert.md",
+      "shortSummary": "不编数字，HOLD并给回滚线"
+    },
+    {
+      "slug": "web-cinematic-scroll-tea-craft-story",
+      "category": "web",
+      "title": "滚动叙事官网：滚动即播放、逐幕成器",
+      "author": "Motionsites-AI/cinematic-scroll",
+      "addedAt": "2026-12-26",
+      "sourceUrl": "https://github.com/Motionsites-AI/cinematic-scroll",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-26",
+        "taskId": "web-custom-yunqi-tea-scroll-story",
+        "mode": "direct",
+        "baselineScore": 8.8,
+        "treatmentScore": 9.3,
+        "delta": 0.5,
+        "reportPath": "benchmarks/reports/2026-12-26-web-cinematic-scroll.md",
+        "shortSummary": "滚动成器更完整，但手机信息入口深"
+      },
+      "testedAt": "2026-12-26",
+      "taskId": "web-custom-yunqi-tea-scroll-story",
+      "mode": "direct",
+      "baselineScore": 8.8,
+      "treatmentScore": 9.3,
+      "delta": 0.5,
+      "reason": "盲评 +0.5：逐幕六幕绘制、窑拱砖缝、导航跳幕与复制回退更完整，硬探针无倒退；但分差仅到观望下限，手机隐藏固定轨导致到店信息入口过深，覆盖层语义与极矮屏裁减有副作用",
+      "reportPath": "benchmarks/reports/2026-12-26-web-cinematic-scroll.md",
+      "shortSummary": "滚动成器更完整，但手机信息入口深"
     }
   ]
 }
