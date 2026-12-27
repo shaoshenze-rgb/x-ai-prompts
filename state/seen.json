@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "lastCheckedAt": "2026-12-26T10:30:00+08:00",
-  "lastUpdatedAt": "2026-12-26T10:30:00+08:00",
+  "lastCheckedAt": "2026-12-27T10:30:00+08:00",
+  "lastUpdatedAt": "2026-12-27T10:30:00+08:00",
   "seenTweetIds": [
     "2126754224843473374",
     "2128595523787431957",
@@ -127,7 +127,10 @@
     "https://github.com/zenstory-ai/novel-to-game",
     "https://github.com/adaptyteam/paywall-expert",
     "https://github.com/Motionsites-AI/cinematic-scroll",
-    "https://github.com/stvlynn/build-live2d"
+    "https://github.com/stvlynn/build-live2d",
+    "https://github.com/gwevans/skills",
+    "https://github.com/O2eg/prompt-and-agent-engineering",
+    "https://github.com/poshan0126/cnp-review"
   ],
   "seenSlugs": [
     "coding-scrap-and-rewrite",
@@ -232,7 +235,10 @@
     "gamedev-novel-to-game-faithful-adaptation",
     "workflow-paywall-expert-pricing-decision",
     "web-cinematic-scroll-tea-craft-story",
-    "spine-live2d-production-gap-check"
+    "spine-live2d-production-gap-check",
+    "visual-deslop-ui-anti-slop-rules",
+    "workflow-task-design-gap-probe",
+    "coding-cnp-debug-evidence-first-debugging"
   ],
   "entries": [
     {
@@ -1804,6 +1810,66 @@
         "reportPath": "benchmarks/reports/2026-12-26-spine-build-live2d.md",
         "shortSummary": "更克制但量化参数腰斩，未达标"
       }
+    },
+    {
+      "slug": "visual-deslop-ui-anti-slop-rules",
+      "category": "visual",
+      "title": "UI 去 AI 腔硬删规则：少文案、少边框、少假数据",
+      "author": "gwevans/skills",
+      "addedAt": "2026-12-27",
+      "sourceUrl": "https://github.com/gwevans/skills",
+      "status": "accepted",
+      "benchmark": {
+        "verdict": "pass",
+        "testedAt": "2026-12-27",
+        "taskId": "visual-02-tool-panel-motion",
+        "mode": "direct",
+        "baselineScore": 5.6,
+        "treatmentScore": 9.2,
+        "delta": 3.6,
+        "reportPath": "benchmarks/reports/2026-12-27-visual-deslop-ui.md",
+        "shortSummary": "删文案边框假数据，界面更干净"
+      }
+    },
+    {
+      "slug": "workflow-task-design-gap-probe",
+      "category": "workflow",
+      "title": "任务设计前置检查：先分清结果与机制再追问",
+      "author": "O2eg/prompt-and-agent-engineering",
+      "addedAt": "2026-12-27",
+      "sourceUrl": "https://github.com/O2eg/prompt-and-agent-engineering",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-27",
+        "taskId": "workflow-02-requirement-gap-probe",
+        "mode": "direct",
+        "baselineScore": 8.7,
+        "treatmentScore": 7.0,
+        "delta": -1.7,
+        "reportPath": "benchmarks/reports/2026-12-27-workflow-task-design.md",
+        "shortSummary": "提前锁表结构，追问变冗长方案"
+      }
+    },
+    {
+      "slug": "coding-cnp-debug-evidence-first-debugging",
+      "category": "coding",
+      "title": "证据先行的单点排错流程（CNP Debug）",
+      "author": "poshan0126/cnp-review",
+      "addedAt": "2026-12-27",
+      "sourceUrl": "https://github.com/poshan0126/cnp-review",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-27",
+        "taskId": "coding-03-terse-debug",
+        "mode": "direct",
+        "baselineScore": 8.5,
+        "treatmentScore": 8.6,
+        "delta": 0.1,
+        "reportPath": "benchmarks/reports/2026-12-27-coding-cnp-debug.md",
+        "shortSummary": "流程更严但多臆测，分差未达标"
+      }
     }
   ],
   "benchmarkEnabledSince": "2026-12-08",
@@ -2371,6 +2437,64 @@
         "delta": 0.3,
         "reportPath": "benchmarks/reports/2026-12-26-spine-build-live2d.md",
         "shortSummary": "更克制但量化参数腰斩，未达标"
+      }
+    },
+    {
+      "slug": "workflow-task-design-gap-probe",
+      "category": "workflow",
+      "title": "任务设计前置检查：先分清结果与机制再追问",
+      "author": "O2eg/prompt-and-agent-engineering",
+      "testedAt": "2026-12-27",
+      "taskId": "workflow-02-requirement-gap-probe",
+      "mode": "direct",
+      "baselineScore": 8.7,
+      "treatmentScore": 7.0,
+      "delta": -1.7,
+      "reason": "盲评 -1.7：未等用户回答先锁 point_account/point_ledger 表结构与压测阈值，篇幅 1646→5963 约 3.6 倍，漏掉合规、平台审核周期、券归属与运营权限，追问质量反低于裸模型",
+      "reportPath": "benchmarks/reports/2026-12-27-workflow-task-design.md",
+      "shortSummary": "提前锁表结构，追问变冗长方案",
+      "addedAt": "2026-12-27",
+      "sourceUrl": "https://github.com/O2eg/prompt-and-agent-engineering",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-27",
+        "taskId": "workflow-02-requirement-gap-probe",
+        "mode": "direct",
+        "baselineScore": 8.7,
+        "treatmentScore": 7.0,
+        "delta": -1.7,
+        "reportPath": "benchmarks/reports/2026-12-27-workflow-task-design.md",
+        "shortSummary": "提前锁表结构，追问变冗长方案"
+      }
+    },
+    {
+      "slug": "coding-cnp-debug-evidence-first-debugging",
+      "category": "coding",
+      "title": "证据先行的单点排错流程（CNP Debug）",
+      "author": "poshan0126/cnp-review",
+      "testedAt": "2026-12-27",
+      "taskId": "coding-03-terse-debug",
+      "mode": "direct",
+      "baselineScore": 8.5,
+      "treatmentScore": 8.6,
+      "delta": 0.1,
+      "reason": "盲评 +0.1：补上 +json 兼容、取证命令与守护测试，但在无仓库访问时宣称已应用修复并编造文件行号，两版复现代码各有断点，正文占比 0.33→0.38，净分未达 +0.5",
+      "reportPath": "benchmarks/reports/2026-12-27-coding-cnp-debug.md",
+      "shortSummary": "流程更严但多臆测，分差未达标",
+      "addedAt": "2026-12-27",
+      "sourceUrl": "https://github.com/poshan0126/cnp-review",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-27",
+        "taskId": "coding-03-terse-debug",
+        "mode": "direct",
+        "baselineScore": 8.5,
+        "treatmentScore": 8.6,
+        "delta": 0.1,
+        "reportPath": "benchmarks/reports/2026-12-27-coding-cnp-debug.md",
+        "shortSummary": "流程更严但多臆测，分差未达标"
       }
     }
   ],
