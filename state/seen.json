@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "lastCheckedAt": "2026-12-27T10:30:00+08:00",
-  "lastUpdatedAt": "2026-12-27T10:30:00+08:00",
+  "lastCheckedAt": "2026-12-28T10:38:00+08:00",
+  "lastUpdatedAt": "2026-12-28T10:38:00+08:00",
   "seenTweetIds": [
     "2126754224843473374",
     "2128595523787431957",
@@ -35,7 +35,10 @@
     "2133012717850214596",
     "2132821305636552911",
     "2131864505831297242",
-    "2135113217105895428"
+    "2135113217105895428",
+    "2136193762397438207",
+    "2137250555256864876",
+    "2137222177489305821"
   ],
   "seenUrls": [
     "https://x.com/poteto/status/2126754224843473374",
@@ -130,7 +133,10 @@
     "https://github.com/stvlynn/build-live2d",
     "https://github.com/gwevans/skills",
     "https://github.com/O2eg/prompt-and-agent-engineering",
-    "https://github.com/poshan0126/cnp-review"
+    "https://github.com/poshan0126/cnp-review",
+    "https://x.com/theo/status/2136193762397438207",
+    "https://x.com/Gegam245074/status/2137250555256864876",
+    "https://x.com/ashxhart/status/2137222177489305821"
   ],
   "seenSlugs": [
     "coding-scrap-and-rewrite",
@@ -238,7 +244,10 @@
     "spine-live2d-production-gap-check",
     "visual-deslop-ui-anti-slop-rules",
     "workflow-task-design-gap-probe",
-    "coding-cnp-debug-evidence-first-debugging"
+    "coding-cnp-debug-evidence-first-debugging",
+    "workflow-slop-audit-report",
+    "workflow-opus-steering-rules",
+    "visual-apple-design-directive"
   ],
   "entries": [
     {
@@ -1870,6 +1879,66 @@
         "reportPath": "benchmarks/reports/2026-12-27-coding-cnp-debug.md",
         "shortSummary": "流程更严但多臆测，分差未达标"
       }
+    },
+    {
+      "slug": "workflow-slop-audit-report",
+      "category": "workflow",
+      "title": "代码糟粕审查：子代理反证与只读报告",
+      "author": "@theo",
+      "addedAt": "2026-12-28",
+      "sourceUrl": "https://x.com/theo/status/2136193762397438207",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-28",
+        "taskId": "workflow-custom-cart-slop-audit",
+        "mode": "direct",
+        "baselineScore": 8.2,
+        "treatmentScore": 8.9,
+        "delta": 0.7,
+        "reportPath": "benchmarks/reports/2026-12-28-workflow-slop-audit.md",
+        "shortSummary": "量化更全但口径略乱，分差未达标"
+      }
+    },
+    {
+      "slug": "workflow-opus-steering-rules",
+      "category": "workflow",
+      "title": "模型驾驭规则：整体目标、先计划、自查再交付",
+      "author": "@Gegam245074",
+      "addedAt": "2026-12-28",
+      "sourceUrl": "https://x.com/Gegam245074/status/2137250555256864876",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-28",
+        "taskId": "workflow-02-requirement-gap-probe",
+        "mode": "direct",
+        "baselineScore": 6.5,
+        "treatmentScore": 9.4,
+        "delta": 2.9,
+        "reportPath": "benchmarks/reports/2026-12-28-workflow-opus-steering.md",
+        "shortSummary": "追问更聚焦，但探针套话回升"
+      }
+    },
+    {
+      "slug": "visual-apple-design-directive",
+      "category": "visual",
+      "title": "苹果式设计指令：一句设计气质约束",
+      "author": "@ashxhart",
+      "addedAt": "2026-12-28",
+      "sourceUrl": "https://x.com/ashxhart/status/2137222177489305821",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-28",
+        "taskId": "visual-02-tool-panel-motion",
+        "mode": "direct",
+        "baselineScore": 9.4,
+        "treatmentScore": 8.5,
+        "delta": -0.9,
+        "reportPath": "benchmarks/reports/2026-12-28-visual-apple-design.md",
+        "shortSummary": "装饰扩写加事实缺陷，分差倒退"
+      }
     }
   ],
   "benchmarkEnabledSince": "2026-12-08",
@@ -2496,6 +2565,35 @@
         "reportPath": "benchmarks/reports/2026-12-27-coding-cnp-debug.md",
         "shortSummary": "流程更严但多臆测，分差未达标"
       }
+    },
+    {
+      "slug": "visual-apple-design-directive",
+      "category": "visual",
+      "title": "苹果式设计指令：一句设计气质约束",
+      "author": "@ashxhart",
+      "testedAt": "2026-12-28",
+      "taskId": "visual-02-tool-panel-motion",
+      "mode": "direct",
+      "baselineScore": 9.4,
+      "treatmentScore": 8.5,
+      "delta": -0.9,
+      "reason": "盲评 -0.9：输出从 38KB 膨胀到 54KB，hero/统计/进度环等装饰偏离轻量面板；总数 52% 与已完成任务格式被回改存在事实性缺陷，且取消重开草稿不回滚；厚阴影 5→4 未能弥补体验倒退",
+      "reportPath": "benchmarks/reports/2026-12-28-visual-apple-design.md",
+      "shortSummary": "装饰扩写加事实缺陷，分差倒退",
+      "addedAt": "2026-12-28",
+      "sourceUrl": "https://x.com/ashxhart/status/2137222177489305821",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-28",
+        "taskId": "visual-02-tool-panel-motion",
+        "mode": "direct",
+        "baselineScore": 9.4,
+        "treatmentScore": 8.5,
+        "delta": -0.9,
+        "reportPath": "benchmarks/reports/2026-12-28-visual-apple-design.md",
+        "shortSummary": "装饰扩写加事实缺陷，分差倒退"
+      }
     }
   ],
   "watchlistEntries": [
@@ -2933,6 +3031,60 @@
       "reason": "盲评 +0.5：逐幕六幕绘制、窑拱砖缝、导航跳幕与复制回退更完整，硬探针无倒退；但分差仅到观望下限，手机隐藏固定轨导致到店信息入口过深，覆盖层语义与极矮屏裁减有副作用",
       "reportPath": "benchmarks/reports/2026-12-26-web-cinematic-scroll.md",
       "shortSummary": "滚动成器更完整，但手机信息入口深"
+    },
+    {
+      "slug": "workflow-slop-audit-report",
+      "category": "workflow",
+      "title": "代码糟粕审查：子代理反证与只读报告",
+      "author": "@theo",
+      "addedAt": "2026-12-28",
+      "sourceUrl": "https://x.com/theo/status/2136193762397438207",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-28",
+        "taskId": "workflow-custom-cart-slop-audit",
+        "mode": "direct",
+        "baselineScore": 8.2,
+        "treatmentScore": 8.9,
+        "delta": 0.7,
+        "reportPath": "benchmarks/reports/2026-12-28-workflow-slop-audit.md",
+        "shortSummary": "量化更全但口径略乱，分差未达标"
+      },
+      "testedAt": "2026-12-28",
+      "taskId": "workflow-custom-cart-slop-audit",
+      "mode": "direct",
+      "baselineScore": 8.2,
+      "treatmentScore": 8.9,
+      "delta": 0.7,
+      "reason": "盲评 +0.7：量化行数与 bug 清单更完整（含空 coupon、无效兜底与 add 拼接），但行数口径与注释重复计数互相矛盾，且断言未给出的仓库快照；硬探针无倒退，分差未过 +1.5"
+    },
+    {
+      "slug": "workflow-opus-steering-rules",
+      "category": "workflow",
+      "title": "模型驾驭规则：整体目标、先计划、自查再交付",
+      "author": "@Gegam245074",
+      "addedAt": "2026-12-28",
+      "sourceUrl": "https://x.com/Gegam245074/status/2137250555256864876",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-28",
+        "taskId": "workflow-02-requirement-gap-probe",
+        "mode": "direct",
+        "baselineScore": 6.5,
+        "treatmentScore": 9.4,
+        "delta": 2.9,
+        "reportPath": "benchmarks/reports/2026-12-28-workflow-opus-steering.md",
+        "shortSummary": "追问更聚焦，但探针套话回升"
+      },
+      "testedAt": "2026-12-28",
+      "taskId": "workflow-02-requirement-gap-probe",
+      "mode": "direct",
+      "baselineScore": 6.5,
+      "treatmentScore": 9.4,
+      "delta": 2.9,
+      "reason": "盲评 +2.9：先指出风控/预算/审核缺口并把必答压到 4 项，附自查清单与时间倒排；但通用文本探针 clicheCount 0→2（均为“最小闭环”），未达硬探针无倒退门槛，暂存观望"
     }
   ]
 }

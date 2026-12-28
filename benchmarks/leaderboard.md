@@ -4,15 +4,18 @@
   <img src="assets/benchmark-leaderboard.png" alt="Benchmark 实测总榜海报" width="760" />
 </p>
 
-截至 `2026-12-27`，全库累计完成 **84 组** 隔离 A/B 盲测实跑（含 1 条 2024 角色扮演校准反例）：
+截至 `2026-12-28`，全库累计完成 **87 组** 隔离 A/B 盲测实跑（含 1 条 2024 角色扮演校准反例）：
 - **PASS（通过收录，保留在 `prompts/` 主库）**：**27 条**（`Δ >= +1.5` 且硬探针无倒退）
-- **WATCHLIST（边际有效 / 多轮适配 / 外部视频生图模型受限）**：**24 条**（归档见 [watchlist.md](watchlist.md)）
-- **REJECTED（打假 / 淘汰：天花板饱和、无显著收益或过度工程倒退）**：**33 条**（归档见 [rejected.md](rejected.md)）
+- **WATCHLIST（边际有效 / 多轮适配 / 外部视频生图模型受限）**：**26 条**（归档见 [watchlist.md](watchlist.md)）
+- **REJECTED（打假 / 淘汰：天花板饱和、无显著收益或过度工程倒退）**：**34 条**（归档见 [rejected.md](rejected.md)）
 
 ---
 
 | 日期 | 裁决 | 分类 | 提示词标题 | 测试题 | 基准分 → 实测分（Δ） | 硬探针摘要 | 报告 |
 | :--- | :---: | :--- | :--- | :--- | :---: | :--- | :---: |
+| 2026-12-28 | WATCHLIST | `workflow` | 代码糟粕审查：子代理反证与只读报告 | `workflow-custom-cart-slop-audit` | `8.2 → 8.9`（**+0.7**） | 客套/套话/模糊 `0→0`，量化参数 `14→17`；行数口径与 bug 覆盖更全，分差未达 +1.5 | [报告](reports/2026-12-28-workflow-slop-audit.md) |
+| 2026-12-28 | WATCHLIST | `workflow` | 模型驾驭规则：整体目标、先计划、自查再交付 | `workflow-02-requirement-gap-probe` | `6.5 → 9.4`（**+2.9**） | 量化参数 `2→5`，但套话模板词 `0→2`（均为“最小闭环”）；硬探针未达无倒退门槛 | [报告](reports/2026-12-28-workflow-opus-steering.md) |
+| 2026-12-28 | REJECTED | `visual` | 苹果式设计指令：一句设计气质约束 | `visual-02-tool-panel-motion` | `9.4 → 8.5`（**-0.9**） | 体量 `38k→54k`，厚阴影 `5→4` 但缺暂停/失败态、进度失真、改回已完成格式 | [报告](reports/2026-12-28-visual-apple-design.md) |
 | 2026-12-27 | **PASS** | `visual` | UI 去 AI 腔硬删规则：少文案、少边框、少假数据 | `visual-02-tool-panel-motion` | `5.6 → 9.2`（**+3.6**） | 厚阴影 `4→1`，体量 -33%，`transition: all` `0→0`，`slopFlags` `0→0`；无渐变/假数据 | [报告](reports/2026-12-27-visual-deslop-ui.md) |
 | 2026-12-27 | REJECTED | `workflow` | 任务设计前置检查：先分清结果与机制再追问 | `workflow-02-requirement-gap-probe` | `8.7 → 7.0`（**-1.7**） | 篇幅 `1646→5963`、列表 `19→79`；漏合规/审核/券归属，未答先锁表结构 | [报告](reports/2026-12-27-workflow-task-design.md) |
 | 2026-12-27 | REJECTED | `coding` | 证据先行的单点排错流程（CNP Debug） | `coding-03-terse-debug` | `8.5 → 8.6`（**+0.1**） | 双臂 0 客套；正文占比 `0.33→0.38`，编造已应用修复与文件行号，分差未达 +0.5 | [报告](reports/2026-12-27-coding-cnp-debug.md) |
