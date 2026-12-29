@@ -4,15 +4,18 @@
   <img src="assets/benchmark-leaderboard.png" alt="Benchmark 实测总榜海报" width="760" />
 </p>
 
-截至 `2026-12-28`，全库累计完成 **87 组** 隔离 A/B 盲测实跑（含 1 条 2024 角色扮演校准反例）：
+截至 `2026-12-29`，全库累计完成 **90 组** 隔离 A/B 盲测实跑（含 1 条 2024 角色扮演校准反例）：
 - **PASS（通过收录，保留在 `prompts/` 主库）**：**27 条**（`Δ >= +1.5` 且硬探针无倒退）
-- **WATCHLIST（边际有效 / 多轮适配 / 外部视频生图模型受限）**：**26 条**（归档见 [watchlist.md](watchlist.md)）
-- **REJECTED（打假 / 淘汰：天花板饱和、无显著收益或过度工程倒退）**：**34 条**（归档见 [rejected.md](rejected.md)）
+- **WATCHLIST（边际有效 / 多轮适配 / 外部视频生图模型受限）**：**27 条**（归档见 [watchlist.md](watchlist.md)）
+- **REJECTED（打假 / 淘汰：天花板饱和、无显著收益或过度工程倒退）**：**36 条**（归档见 [rejected.md](rejected.md)）
 
 ---
 
 | 日期 | 裁决 | 分类 | 提示词标题 | 测试题 | 基准分 → 实测分（Δ） | 硬探针摘要 | 报告 |
 | :--- | :---: | :--- | :--- | :--- | :---: | :--- | :---: |
+| 2026-12-29 | WATCHLIST | `coding` | 用历史回归反推 CI 护栏 | `coding-custom-tinyledger-guardrails` | `7.4 → 8.8`（**+1.4**） | 客套废话 `0→0`，正文占比 `0.19→0.16`；整数分+品牌类型+仓库级 Lint/TS 更稳，但分差未达 +1.5 | [报告](reports/2026-12-29-coding-regression-guardrails.md) |
+| 2026-12-29 | REJECTED | `coding` | 实现时记录隐含决策：品味与设计选择清单 | `coding-custom-logfold-decision-log` | `8.5 → 7.9`（**-0.6**） | 客套废话 `0→0`，但总字符 `6.2k→13.4k`、正文占比 `0.12→0.22`；21 行决策表与封装层拉低信噪比与克制度 | [报告](reports/2026-12-29-coding-decision-log.md) |
+| 2026-12-29 | REJECTED | `coding` | Shift Left：修复后补上防复发检查并示证 | `coding-custom-noteboard-shift-left` | `8.5 → 8.2`（**-0.3**） | 客套废话 `0→0`，正文占比 `0.47→0.30`；单条正则守卫过窄且过度承诺，改 403 契约带来副作用 | [报告](reports/2026-12-29-coding-shift-left.md) |
 | 2026-12-28 | WATCHLIST | `workflow` | 代码糟粕审查：子代理反证与只读报告 | `workflow-custom-cart-slop-audit` | `8.2 → 8.9`（**+0.7**） | 客套/套话/模糊 `0→0`，量化参数 `14→17`；行数口径与 bug 覆盖更全，分差未达 +1.5 | [报告](reports/2026-12-28-workflow-slop-audit.md) |
 | 2026-12-28 | WATCHLIST | `workflow` | 模型驾驭规则：整体目标、先计划、自查再交付 | `workflow-02-requirement-gap-probe` | `6.5 → 9.4`（**+2.9**） | 量化参数 `2→5`，但套话模板词 `0→2`（均为“最小闭环”）；硬探针未达无倒退门槛 | [报告](reports/2026-12-28-workflow-opus-steering.md) |
 | 2026-12-28 | REJECTED | `visual` | 苹果式设计指令：一句设计气质约束 | `visual-02-tool-panel-motion` | `9.4 → 8.5`（**-0.9**） | 体量 `38k→54k`，厚阴影 `5→4` 但缺暂停/失败态、进度失真、改回已完成格式 | [报告](reports/2026-12-28-visual-apple-design.md) |

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "lastCheckedAt": "2026-12-28T10:38:00+08:00",
-  "lastUpdatedAt": "2026-12-28T10:38:00+08:00",
+  "lastCheckedAt": "2026-12-29T10:25:00+08:00",
+  "lastUpdatedAt": "2026-12-29T10:25:00+08:00",
   "seenTweetIds": [
     "2126754224843473374",
     "2128595523787431957",
@@ -38,7 +38,10 @@
     "2135113217105895428",
     "2136193762397438207",
     "2137250555256864876",
-    "2137222177489305821"
+    "2137222177489305821",
+    "2136923689232855137",
+    "2136639215517786301",
+    "2137071457217786299"
   ],
   "seenUrls": [
     "https://x.com/poteto/status/2126754224843473374",
@@ -136,7 +139,10 @@
     "https://github.com/poshan0126/cnp-review",
     "https://x.com/theo/status/2136193762397438207",
     "https://x.com/Gegam245074/status/2137250555256864876",
-    "https://x.com/ashxhart/status/2137222177489305821"
+    "https://x.com/ashxhart/status/2137222177489305821",
+    "https://x.com/trq212/status/2136923689232855137",
+    "https://x.com/bcherny/status/2136639215517786301",
+    "https://x.com/addyosmani/status/2137071457217786299"
   ],
   "seenSlugs": [
     "coding-scrap-and-rewrite",
@@ -247,7 +253,10 @@
     "coding-cnp-debug-evidence-first-debugging",
     "workflow-slop-audit-report",
     "workflow-opus-steering-rules",
-    "visual-apple-design-directive"
+    "visual-apple-design-directive",
+    "coding-taste-decision-log",
+    "coding-bug-history-guardrails",
+    "coding-shift-left-guardrail"
   ],
   "entries": [
     {
@@ -1939,6 +1948,66 @@
         "reportPath": "benchmarks/reports/2026-12-28-visual-apple-design.md",
         "shortSummary": "装饰扩写加事实缺陷，分差倒退"
       }
+    },
+    {
+      "slug": "coding-taste-decision-log",
+      "category": "coding",
+      "title": "实现时记录隐含决策：品味与设计选择清单",
+      "author": "@trq212",
+      "addedAt": "2026-12-29",
+      "sourceUrl": "https://x.com/trq212/status/2136923689232855137",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-29",
+        "taskId": "coding-custom-logfold-decision-log",
+        "mode": "direct",
+        "baselineScore": 8.5,
+        "treatmentScore": 7.9,
+        "delta": -0.6,
+        "reportPath": "benchmarks/reports/2026-12-29-coding-decision-log.md",
+        "shortSummary": "决策清单拖长篇幅，信噪比下降"
+      }
+    },
+    {
+      "slug": "coding-bug-history-guardrails",
+      "category": "coding",
+      "title": "用历史回归反推 CI 护栏",
+      "author": "@bcherny",
+      "addedAt": "2026-12-29",
+      "sourceUrl": "https://x.com/bcherny/status/2136639215517786301",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-29",
+        "taskId": "coding-custom-tinyledger-guardrails",
+        "mode": "direct",
+        "baselineScore": 7.4,
+        "treatmentScore": 8.8,
+        "delta": 1.4,
+        "reportPath": "benchmarks/reports/2026-12-29-coding-regression-guardrails.md",
+        "shortSummary": "仓库级护栏更稳，分差未达收录线"
+      }
+    },
+    {
+      "slug": "coding-shift-left-guardrail",
+      "category": "coding",
+      "title": "Shift Left：修复后补上防复发检查并示证",
+      "author": "@addyosmani",
+      "addedAt": "2026-12-29",
+      "sourceUrl": "https://x.com/addyosmani/status/2137071457217786299",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-29",
+        "taskId": "coding-custom-noteboard-shift-left",
+        "mode": "direct",
+        "baselineScore": 8.5,
+        "treatmentScore": 8.2,
+        "delta": -0.3,
+        "reportPath": "benchmarks/reports/2026-12-29-coding-shift-left.md",
+        "shortSummary": "左移守卫过窄且过度承诺，略倒退"
+      }
     }
   ],
   "benchmarkEnabledSince": "2026-12-08",
@@ -2594,6 +2663,64 @@
         "reportPath": "benchmarks/reports/2026-12-28-visual-apple-design.md",
         "shortSummary": "装饰扩写加事实缺陷，分差倒退"
       }
+    },
+    {
+      "slug": "coding-taste-decision-log",
+      "category": "coding",
+      "title": "实现时记录隐含决策：品味与设计选择清单",
+      "author": "@trq212",
+      "testedAt": "2026-12-29",
+      "taskId": "coding-custom-logfold-decision-log",
+      "mode": "direct",
+      "baselineScore": 8.5,
+      "treatmentScore": 7.9,
+      "delta": -0.6,
+      "reason": "盲评 -0.6：实现时追加 21 行设计决策表并增加封装层，总字符 6.2k→13.4k、正文占比 0.12→0.22，信噪比与克制度下降；两份功能均可运行且探针无倒退，但分差倒退未达 +0.5",
+      "reportPath": "benchmarks/reports/2026-12-29-coding-decision-log.md",
+      "shortSummary": "决策清单拖长篇幅，信噪比下降",
+      "addedAt": "2026-12-29",
+      "sourceUrl": "https://x.com/trq212/status/2136923689232855137",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-29",
+        "taskId": "coding-custom-logfold-decision-log",
+        "mode": "direct",
+        "baselineScore": 8.5,
+        "treatmentScore": 7.9,
+        "delta": -0.6,
+        "reportPath": "benchmarks/reports/2026-12-29-coding-decision-log.md",
+        "shortSummary": "决策清单拖长篇幅，信噪比下降"
+      }
+    },
+    {
+      "slug": "coding-shift-left-guardrail",
+      "category": "coding",
+      "title": "Shift Left：修复后补上防复发检查并示证",
+      "author": "@addyosmani",
+      "testedAt": "2026-12-29",
+      "taskId": "coding-custom-noteboard-shift-left",
+      "mode": "direct",
+      "baselineScore": 8.5,
+      "treatmentScore": 8.2,
+      "delta": -0.3,
+      "reason": "盲评 -0.3：两份都抓到越权与路由顺序问题；Treatment 左移仅用单条正则且过度承诺拦截效果、直接改 403 契约，Baseline 的 store 接口收窄+表驱动矩阵+覆盖门禁更完整可信；探针无倒退但分差倒退",
+      "reportPath": "benchmarks/reports/2026-12-29-coding-shift-left.md",
+      "shortSummary": "左移守卫过窄且过度承诺，略倒退",
+      "addedAt": "2026-12-29",
+      "sourceUrl": "https://x.com/addyosmani/status/2137071457217786299",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-29",
+        "taskId": "coding-custom-noteboard-shift-left",
+        "mode": "direct",
+        "baselineScore": 8.5,
+        "treatmentScore": 8.2,
+        "delta": -0.3,
+        "reportPath": "benchmarks/reports/2026-12-29-coding-shift-left.md",
+        "shortSummary": "左移守卫过窄且过度承诺，略倒退"
+      }
     }
   ],
   "watchlistEntries": [
@@ -3085,6 +3212,35 @@
       "treatmentScore": 9.4,
       "delta": 2.9,
       "reason": "盲评 +2.9：先指出风控/预算/审核缺口并把必答压到 4 项，附自查清单与时间倒排；但通用文本探针 clicheCount 0→2（均为“最小闭环”），未达硬探针无倒退门槛，暂存观望"
+    },
+    {
+      "slug": "coding-bug-history-guardrails",
+      "category": "coding",
+      "title": "用历史回归反推 CI 护栏",
+      "author": "@bcherny",
+      "testedAt": "2026-12-29",
+      "taskId": "coding-custom-tinyledger-guardrails",
+      "mode": "direct",
+      "baselineScore": 7.4,
+      "treatmentScore": 8.8,
+      "delta": 1.4,
+      "reason": "盲评 +1.4：整数分+品牌类型+仓库级 ESLint/TS 检查把防线从单文件扩到新文件，ownerId 收进账本内部；硬探针无倒退，但 Treatment 全局禁算术且导出语义变更未提示、Baseline 也有 AUTH_CONTRACT 缺失导出与脆弱正则护栏，分差未过 +1.5",
+      "reportPath": "benchmarks/reports/2026-12-29-coding-regression-guardrails.md",
+      "shortSummary": "仓库级护栏更稳，分差未达收录线",
+      "addedAt": "2026-12-29",
+      "sourceUrl": "https://x.com/bcherny/status/2136639215517786301",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-29",
+        "taskId": "coding-custom-tinyledger-guardrails",
+        "mode": "direct",
+        "baselineScore": 7.4,
+        "treatmentScore": 8.8,
+        "delta": 1.4,
+        "reportPath": "benchmarks/reports/2026-12-29-coding-regression-guardrails.md",
+        "shortSummary": "仓库级护栏更稳，分差未达收录线"
+      }
     }
   ]
 }
