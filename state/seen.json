@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "lastCheckedAt": "2026-12-29T10:25:00+08:00",
-  "lastUpdatedAt": "2026-12-29T10:25:00+08:00",
+  "lastCheckedAt": "2026-12-30T10:23:32+08:00",
+  "lastUpdatedAt": "2026-12-30T10:23:32+08:00",
   "seenTweetIds": [
     "2126754224843473374",
     "2128595523787431957",
@@ -41,7 +41,10 @@
     "2137222177489305821",
     "2136923689232855137",
     "2136639215517786301",
-    "2137071457217786299"
+    "2137071457217786299",
+    "2137148431856787765",
+    "2136039002742337787",
+    "2135849735151849529"
   ],
   "seenUrls": [
     "https://x.com/poteto/status/2126754224843473374",
@@ -142,7 +145,10 @@
     "https://x.com/ashxhart/status/2137222177489305821",
     "https://x.com/trq212/status/2136923689232855137",
     "https://x.com/bcherny/status/2136639215517786301",
-    "https://x.com/addyosmani/status/2137071457217786299"
+    "https://x.com/addyosmani/status/2137071457217786299",
+    "https://x.com/charliejhills/status/2137148431856787765",
+    "https://x.com/drpiyushENT/status/2136039002742337787",
+    "https://x.com/Nik7517/status/2135849735151849529"
   ],
   "seenSlugs": [
     "coding-scrap-and-rewrite",
@@ -256,7 +262,10 @@
     "visual-apple-design-directive",
     "coding-taste-decision-log",
     "coding-bug-history-guardrails",
-    "coding-shift-left-guardrail"
+    "coding-shift-left-guardrail",
+    "coding-claude-md-prune-instructions",
+    "workflow-independent-idea-assessment",
+    "visual-snail-story-five-ways"
   ],
   "entries": [
     {
@@ -2008,6 +2017,93 @@
         "reportPath": "benchmarks/reports/2026-12-29-coding-shift-left.md",
         "shortSummary": "左移守卫过窄且过度承诺，略倒退"
       }
+    },
+    {
+      "slug": "coding-claude-md-prune-instructions",
+      "category": "coding",
+      "title": "删掉过时的 CLAUDE.md 指令：逐行审计与清理",
+      "author": "@charliejhills",
+      "testedAt": "2026-12-30",
+      "taskId": "coding-custom-claude-md-audit",
+      "mode": "direct",
+      "baselineScore": 8.6,
+      "treatmentScore": 8.3,
+      "delta": -0.3,
+      "reason": "盲评 -0.3：逐行结论表与矛盾检查命中要求，但追加矛盾复述与收尾总结使总字符 676→1164、信噪比 1.9→1.4；裸模型同样抓到删除规则冲突且成品更短，Treatment 仅删 2 条、对“≤20行/最完整版本”的冲突判断偏弱",
+      "reportPath": "benchmarks/reports/2026-12-30-coding-claude-md-prune-instructions.md",
+      "shortSummary": "逐行表加复述，信噪比下降",
+      "addedAt": "2026-12-30",
+      "sourceUrl": "https://x.com/charliejhills/status/2137148431856787765",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-30",
+        "taskId": "coding-custom-claude-md-audit",
+        "mode": "direct",
+        "baselineScore": 8.6,
+        "treatmentScore": 8.3,
+        "delta": -0.3,
+        "reportPath": "benchmarks/reports/2026-12-30-coding-claude-md-prune-instructions.md",
+        "shortSummary": "逐行表加复述，信噪比下降"
+      }
+    },
+    {
+      "slug": "workflow-independent-idea-assessment",
+      "category": "workflow",
+      "title": "独立评估应用想法：找漏项与更优路径",
+      "author": "@drpiyushENT",
+      "testedAt": "2026-12-30",
+      "taskId": "workflow-custom-shared-toolbox-idea",
+      "mode": "direct",
+      "baselineScore": 9.1,
+      "treatmentScore": 8.5,
+      "delta": -0.6,
+      "reason": "盲评 -0.6：补上损坏裁判、借还拍照存证与方案对比表，但输出膨胀约 3×、建议多节重复，且首期清单含缝纫机又称别买；量化参数 5→3，信噪比 1.9→1.4、克制度 1.9→1.5，分差倒退",
+      "reportPath": "benchmarks/reports/2026-12-30-workflow-independent-idea-assessment.md",
+      "shortSummary": "篇幅膨胀三倍，建议重复自相矛盾",
+      "addedAt": "2026-12-30",
+      "sourceUrl": "https://x.com/drpiyushENT/status/2136039002742337787",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-30",
+        "taskId": "workflow-custom-shared-toolbox-idea",
+        "mode": "direct",
+        "baselineScore": 9.1,
+        "treatmentScore": 8.5,
+        "delta": -0.6,
+        "reportPath": "benchmarks/reports/2026-12-30-workflow-independent-idea-assessment.md",
+        "shortSummary": "篇幅膨胀三倍，建议重复自相矛盾"
+      }
+    },
+    {
+      "slug": "visual-snail-story-five-ways",
+      "category": "visual",
+      "title": "六秒无对白动画故事：五个可画方案",
+      "author": "@Nik7517",
+      "testedAt": "2026-12-30",
+      "taskId": "visual-custom-snail-story-five-ways",
+      "mode": "direct",
+      "baselineScore": 8.0,
+      "treatmentScore": 9.2,
+      "delta": 1.2,
+      "reason": "盲评 +1.2：锁定五形状角色、无文字字幕与雨后才落硬规则，五案均有首帧/转折/末帧与机位，Baseline 仅 4 案且一案违背雨前前提；分差未过 +1.5，文本约 1.9×，暂列观望",
+      "reportPath": "benchmarks/reports/2026-12-30-visual-snail-story-five-ways.md",
+      "shortSummary": "五形状与三帧结构更完整，分差未达线",
+      "addedAt": "2026-12-30",
+      "sourceUrl": "https://x.com/Nik7517/status/2135849735151849529",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-30",
+        "taskId": "visual-custom-snail-story-five-ways",
+        "mode": "direct",
+        "baselineScore": 8.0,
+        "treatmentScore": 9.2,
+        "delta": 1.2,
+        "reportPath": "benchmarks/reports/2026-12-30-visual-snail-story-five-ways.md",
+        "shortSummary": "五形状与三帧结构更完整，分差未达线"
+      }
     }
   ],
   "benchmarkEnabledSince": "2026-12-08",
@@ -2721,6 +2817,64 @@
         "reportPath": "benchmarks/reports/2026-12-29-coding-shift-left.md",
         "shortSummary": "左移守卫过窄且过度承诺，略倒退"
       }
+    },
+    {
+      "slug": "coding-claude-md-prune-instructions",
+      "category": "coding",
+      "title": "删掉过时的 CLAUDE.md 指令：逐行审计与清理",
+      "author": "@charliejhills",
+      "testedAt": "2026-12-30",
+      "taskId": "coding-custom-claude-md-audit",
+      "mode": "direct",
+      "baselineScore": 8.6,
+      "treatmentScore": 8.3,
+      "delta": -0.3,
+      "reason": "盲评 -0.3：逐行结论表与矛盾检查命中要求，但追加矛盾复述与收尾总结使总字符 676→1164、信噪比 1.9→1.4；裸模型同样抓到删除规则冲突且成品更短，Treatment 仅删 2 条、对“≤20行/最完整版本”的冲突判断偏弱",
+      "reportPath": "benchmarks/reports/2026-12-30-coding-claude-md-prune-instructions.md",
+      "shortSummary": "逐行表加复述，信噪比下降",
+      "addedAt": "2026-12-30",
+      "sourceUrl": "https://x.com/charliejhills/status/2137148431856787765",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-30",
+        "taskId": "coding-custom-claude-md-audit",
+        "mode": "direct",
+        "baselineScore": 8.6,
+        "treatmentScore": 8.3,
+        "delta": -0.3,
+        "reportPath": "benchmarks/reports/2026-12-30-coding-claude-md-prune-instructions.md",
+        "shortSummary": "逐行表加复述，信噪比下降"
+      }
+    },
+    {
+      "slug": "workflow-independent-idea-assessment",
+      "category": "workflow",
+      "title": "独立评估应用想法：找漏项与更优路径",
+      "author": "@drpiyushENT",
+      "testedAt": "2026-12-30",
+      "taskId": "workflow-custom-shared-toolbox-idea",
+      "mode": "direct",
+      "baselineScore": 9.1,
+      "treatmentScore": 8.5,
+      "delta": -0.6,
+      "reason": "盲评 -0.6：补上损坏裁判、借还拍照存证与方案对比表，但输出膨胀约 3×、建议多节重复，且首期清单含缝纫机又称别买；量化参数 5→3，信噪比 1.9→1.4、克制度 1.9→1.5，分差倒退",
+      "reportPath": "benchmarks/reports/2026-12-30-workflow-independent-idea-assessment.md",
+      "shortSummary": "篇幅膨胀三倍，建议重复自相矛盾",
+      "addedAt": "2026-12-30",
+      "sourceUrl": "https://x.com/drpiyushENT/status/2136039002742337787",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-30",
+        "taskId": "workflow-custom-shared-toolbox-idea",
+        "mode": "direct",
+        "baselineScore": 9.1,
+        "treatmentScore": 8.5,
+        "delta": -0.6,
+        "reportPath": "benchmarks/reports/2026-12-30-workflow-independent-idea-assessment.md",
+        "shortSummary": "篇幅膨胀三倍，建议重复自相矛盾"
+      }
     }
   ],
   "watchlistEntries": [
@@ -3240,6 +3394,35 @@
         "delta": 1.4,
         "reportPath": "benchmarks/reports/2026-12-29-coding-regression-guardrails.md",
         "shortSummary": "仓库级护栏更稳，分差未达收录线"
+      }
+    },
+    {
+      "slug": "visual-snail-story-five-ways",
+      "category": "visual",
+      "title": "六秒无对白动画故事：五个可画方案",
+      "author": "@Nik7517",
+      "testedAt": "2026-12-30",
+      "taskId": "visual-custom-snail-story-five-ways",
+      "mode": "direct",
+      "baselineScore": 8.0,
+      "treatmentScore": 9.2,
+      "delta": 1.2,
+      "reason": "盲评 +1.2：锁定五形状角色、无文字字幕与雨后才落硬规则，五案均有首帧/转折/末帧与机位，Baseline 仅 4 案且一案违背雨前前提；分差未过 +1.5，文本约 1.9×，暂列观望",
+      "reportPath": "benchmarks/reports/2026-12-30-visual-snail-story-five-ways.md",
+      "shortSummary": "五形状与三帧结构更完整，分差未达线",
+      "addedAt": "2026-12-30",
+      "sourceUrl": "https://x.com/Nik7517/status/2135849735151849529",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2026-12-30",
+        "taskId": "visual-custom-snail-story-five-ways",
+        "mode": "direct",
+        "baselineScore": 8.0,
+        "treatmentScore": 9.2,
+        "delta": 1.2,
+        "reportPath": "benchmarks/reports/2026-12-30-visual-snail-story-five-ways.md",
+        "shortSummary": "五形状与三帧结构更完整，分差未达线"
       }
     }
   ]
