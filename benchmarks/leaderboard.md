@@ -4,15 +4,18 @@
   <img src="assets/benchmark-leaderboard.png" alt="Benchmark 实测总榜海报" width="760" />
 </p>
 
-截至 `2026-12-30`，全库累计完成 **93 组** 隔离 A/B 盲测实跑（含 1 条 2024 角色扮演校准反例）：
+截至 `2026-12-31`，全库累计完成 **96 组** 隔离 A/B 盲测实跑（含 1 条 2024 角色扮演校准反例）：
 - **PASS（通过收录，保留在 `prompts/` 主库）**：**27 条**（`Δ >= +1.5` 且硬探针无倒退）
 - **WATCHLIST（边际有效 / 多轮适配 / 外部视频生图模型受限）**：**28 条**（归档见 [watchlist.md](watchlist.md)）
-- **REJECTED（打假 / 淘汰：天花板饱和、无显著收益或过度工程倒退）**：**38 条**（归档见 [rejected.md](rejected.md)）
+- **REJECTED（打假 / 淘汰：天花板饱和、无显著收益或过度工程倒退）**：**41 条**（归档见 [rejected.md](rejected.md)）
 
 ---
 
 | 日期 | 裁决 | 分类 | 提示词标题 | 测试题 | 基准分 → 实测分（Δ） | 硬探针摘要 | 报告 |
 | :--- | :---: | :--- | :--- | :--- | :---: | :--- | :---: |
+| 2026-12-31 | REJECTED | `gamedev` | 像素美术先锁原生分辨率、支点与接触再动笔 | `gamedev-custom-mole-lantern-pixel-idle` | `8.4 → 8.6`（**+0.2**） | 纯文本规格无 JS/外链探针，`juiceSignals` 与语法探针不适用；逐帧坐标与世界位移更自洽、篇幅 -18%，但光照取舍与待机眨眼不及裸模型，分差未达 +0.5 | [报告](reports/2026-12-31-gamedev-wet-pixels.md) |
+| 2026-12-31 | REJECTED | `visual` | 电商视觉先建证据账本再出主图与文案 | `visual-custom-mountain-cup-listing` | `8.4 → 8.2`（**-0.2**） | 纯文本方案无 HTML 专用探针，`slopFlags` `0→0`；合规证据更严但首图缺文案、自造半折叠且篇幅 +34%，总分倒退 | [报告](reports/2026-12-31-visual-ecommerce-evidence.md) |
+| 2026-12-31 | REJECTED | `coding` | 别过度防御：按入口与契约做最小正确改动 | `coding-custom-formatname-overdefense-review` | `8.9 → 9.0`（**+0.1**） | 客套废话 `0→0`、正文占比 `0.82→0.92`；Treatment 更短更克制，但裸模型已抓到死代码与静默吞错，分差未达 +0.5 | [报告](reports/2026-12-31-coding-stop-overdefending.md) |
 | 2026-12-30 | WATCHLIST | `visual` | 六秒无对白动画故事：五个可画方案 | `visual-custom-snail-story-five-ways` | `8.0 → 9.2`（**+1.2**） | 纯文本无 HTML 专用探针，`slopFlags` `0→0`；锁定五形状/无字幕/雨后才落，五案均有首帧-转折-末帧，分差未达 +1.5 | [报告](reports/2026-12-30-visual-snail-story-five-ways.md) |
 | 2026-12-30 | REJECTED | `workflow` | 独立评估应用想法：找漏项与更优路径 | `workflow-custom-shared-toolbox-idea` | `9.1 → 8.5`（**-0.6**） | 客套/套话/模糊 `0→0`，总字符 `1250→3818`、量化参数 `5→3`；建议重复且自相矛盾，信噪比与克制度下降 | [报告](reports/2026-12-30-workflow-independent-idea-assessment.md) |
 | 2026-12-30 | REJECTED | `coding` | 删掉过时的 CLAUDE.md 指令：逐行审计与清理 | `coding-custom-claude-md-audit` | `8.6 → 8.3`（**-0.3**） | 客套废话 `0→0`、正文占比 `0.80→0.80`；总字符 `676→1164`，逐行表与复述拉低信噪比，分差倒退 | [报告](reports/2026-12-30-coding-claude-md-prune-instructions.md) |

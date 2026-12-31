@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "lastCheckedAt": "2026-12-30T10:23:32+08:00",
-  "lastUpdatedAt": "2026-12-30T10:23:32+08:00",
+  "lastCheckedAt": "2026-12-31T10:25:39+08:00",
+  "lastUpdatedAt": "2026-12-31T10:25:39+08:00",
   "seenTweetIds": [
     "2126754224843473374",
     "2128595523787431957",
@@ -148,7 +148,10 @@
     "https://x.com/addyosmani/status/2137071457217786299",
     "https://x.com/charliejhills/status/2137148431856787765",
     "https://x.com/drpiyushENT/status/2136039002742337787",
-    "https://x.com/Nik7517/status/2135849735151849529"
+    "https://x.com/Nik7517/status/2135849735151849529",
+    "https://github.com/kiteretsu903/codex-please-stop-overdefending",
+    "https://github.com/feichanggege/ecommerce-visual-copywriting-skill",
+    "https://github.com/DeadInternetStudios/wet-pixels"
   ],
   "seenSlugs": [
     "coding-scrap-and-rewrite",
@@ -265,7 +268,10 @@
     "coding-shift-left-guardrail",
     "coding-claude-md-prune-instructions",
     "workflow-independent-idea-assessment",
-    "visual-snail-story-five-ways"
+    "visual-snail-story-five-ways",
+    "coding-stop-overdefending",
+    "visual-ecommerce-evidence-skill",
+    "gamedev-wet-pixels-skill"
   ],
   "entries": [
     {
@@ -2104,6 +2110,93 @@
         "reportPath": "benchmarks/reports/2026-12-30-visual-snail-story-five-ways.md",
         "shortSummary": "五形状与三帧结构更完整，分差未达线"
       }
+    },
+    {
+      "slug": "coding-stop-overdefending",
+      "category": "coding",
+      "title": "别过度防御：按入口与契约做最小正确改动",
+      "author": "kiteretsu903",
+      "testedAt": "2026-12-31",
+      "taskId": "coding-custom-formatname-overdefense-review",
+      "mode": "direct",
+      "baselineScore": 8.9,
+      "treatmentScore": 9.0,
+      "delta": 0.1,
+      "reason": "盲评 +0.1：Treatment 删掉多余防御与备选实现，更短更克制；但 Baseline 同样抓到死代码与静默吞错且用例更全，净分未达 +0.5",
+      "reportPath": "benchmarks/reports/2026-12-31-coding-stop-overdefending.md",
+      "shortSummary": "裸模型已抓住要害，分差仅0.1",
+      "addedAt": "2026-12-31",
+      "sourceUrl": "https://github.com/kiteretsu903/codex-please-stop-overdefending",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-31",
+        "taskId": "coding-custom-formatname-overdefense-review",
+        "mode": "direct",
+        "baselineScore": 8.9,
+        "treatmentScore": 9.0,
+        "delta": 0.1,
+        "reportPath": "benchmarks/reports/2026-12-31-coding-stop-overdefending.md",
+        "shortSummary": "裸模型已抓住要害，分差仅0.1"
+      }
+    },
+    {
+      "slug": "visual-ecommerce-evidence-skill",
+      "category": "visual",
+      "title": "电商视觉先建证据账本再出主图与文案",
+      "author": "feichanggege",
+      "testedAt": "2026-12-31",
+      "taskId": "visual-custom-mountain-cup-listing",
+      "mode": "direct",
+      "baselineScore": 8.4,
+      "treatmentScore": 8.2,
+      "delta": -0.2,
+      "reason": "盲评 -0.2：Treatment 建立证据账本删除无依据功效并保留约数，但首图缺图内文案、自造半折叠状态与比例不一致，篇幅约 1.34 倍，总分倒退",
+      "reportPath": "benchmarks/reports/2026-12-31-visual-ecommerce-evidence.md",
+      "shortSummary": "合规更严但缺文案、多造半折叠",
+      "addedAt": "2026-12-31",
+      "sourceUrl": "https://github.com/feichanggege/ecommerce-visual-copywriting-skill",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-31",
+        "taskId": "visual-custom-mountain-cup-listing",
+        "mode": "direct",
+        "baselineScore": 8.4,
+        "treatmentScore": 8.2,
+        "delta": -0.2,
+        "reportPath": "benchmarks/reports/2026-12-31-visual-ecommerce-evidence.md",
+        "shortSummary": "合规更严但缺文案、多造半折叠"
+      }
+    },
+    {
+      "slug": "gamedev-wet-pixels-skill",
+      "category": "gamedev",
+      "title": "像素美术先锁原生分辨率、支点与接触再动笔",
+      "author": "DeadInternetStudios",
+      "testedAt": "2026-12-31",
+      "taskId": "gamedev-custom-mole-lantern-pixel-idle",
+      "mode": "direct",
+      "baselineScore": 8.4,
+      "treatmentScore": 8.6,
+      "delta": 0.2,
+      "reason": "盲评 +0.2：Treatment 逐帧坐标与世界位移更自洽且篇幅更短；但 Baseline 的单一灯源光照与把眨眼移出待机循环更成熟，Treatment 存在负空间冲突，净分未达 +0.5",
+      "reportPath": "benchmarks/reports/2026-12-31-gamedev-wet-pixels.md",
+      "shortSummary": "逐帧更自洽，光照取舍不及裸模型",
+      "addedAt": "2026-12-31",
+      "sourceUrl": "https://github.com/DeadInternetStudios/wet-pixels",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-31",
+        "taskId": "gamedev-custom-mole-lantern-pixel-idle",
+        "mode": "direct",
+        "baselineScore": 8.4,
+        "treatmentScore": 8.6,
+        "delta": 0.2,
+        "reportPath": "benchmarks/reports/2026-12-31-gamedev-wet-pixels.md",
+        "shortSummary": "逐帧更自洽，光照取舍不及裸模型"
+      }
     }
   ],
   "benchmarkEnabledSince": "2026-12-08",
@@ -2874,6 +2967,93 @@
         "delta": -0.6,
         "reportPath": "benchmarks/reports/2026-12-30-workflow-independent-idea-assessment.md",
         "shortSummary": "篇幅膨胀三倍，建议重复自相矛盾"
+      }
+    },
+    {
+      "slug": "coding-stop-overdefending",
+      "category": "coding",
+      "title": "别过度防御：按入口与契约做最小正确改动",
+      "author": "kiteretsu903",
+      "testedAt": "2026-12-31",
+      "taskId": "coding-custom-formatname-overdefense-review",
+      "mode": "direct",
+      "baselineScore": 8.9,
+      "treatmentScore": 9.0,
+      "delta": 0.1,
+      "reason": "盲评 +0.1：Treatment 删掉多余防御与备选实现，更短更克制；但 Baseline 同样抓到死代码与静默吞错且用例更全，净分未达 +0.5",
+      "reportPath": "benchmarks/reports/2026-12-31-coding-stop-overdefending.md",
+      "shortSummary": "裸模型已抓住要害，分差仅0.1",
+      "addedAt": "2026-12-31",
+      "sourceUrl": "https://github.com/kiteretsu903/codex-please-stop-overdefending",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-31",
+        "taskId": "coding-custom-formatname-overdefense-review",
+        "mode": "direct",
+        "baselineScore": 8.9,
+        "treatmentScore": 9.0,
+        "delta": 0.1,
+        "reportPath": "benchmarks/reports/2026-12-31-coding-stop-overdefending.md",
+        "shortSummary": "裸模型已抓住要害，分差仅0.1"
+      }
+    },
+    {
+      "slug": "visual-ecommerce-evidence-skill",
+      "category": "visual",
+      "title": "电商视觉先建证据账本再出主图与文案",
+      "author": "feichanggege",
+      "testedAt": "2026-12-31",
+      "taskId": "visual-custom-mountain-cup-listing",
+      "mode": "direct",
+      "baselineScore": 8.4,
+      "treatmentScore": 8.2,
+      "delta": -0.2,
+      "reason": "盲评 -0.2：Treatment 建立证据账本删除无依据功效并保留约数，但首图缺图内文案、自造半折叠状态与比例不一致，篇幅约 1.34 倍，总分倒退",
+      "reportPath": "benchmarks/reports/2026-12-31-visual-ecommerce-evidence.md",
+      "shortSummary": "合规更严但缺文案、多造半折叠",
+      "addedAt": "2026-12-31",
+      "sourceUrl": "https://github.com/feichanggege/ecommerce-visual-copywriting-skill",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-31",
+        "taskId": "visual-custom-mountain-cup-listing",
+        "mode": "direct",
+        "baselineScore": 8.4,
+        "treatmentScore": 8.2,
+        "delta": -0.2,
+        "reportPath": "benchmarks/reports/2026-12-31-visual-ecommerce-evidence.md",
+        "shortSummary": "合规更严但缺文案、多造半折叠"
+      }
+    },
+    {
+      "slug": "gamedev-wet-pixels-skill",
+      "category": "gamedev",
+      "title": "像素美术先锁原生分辨率、支点与接触再动笔",
+      "author": "DeadInternetStudios",
+      "testedAt": "2026-12-31",
+      "taskId": "gamedev-custom-mole-lantern-pixel-idle",
+      "mode": "direct",
+      "baselineScore": 8.4,
+      "treatmentScore": 8.6,
+      "delta": 0.2,
+      "reason": "盲评 +0.2：Treatment 逐帧坐标与世界位移更自洽且篇幅更短；但 Baseline 的单一灯源光照与把眨眼移出待机循环更成熟，Treatment 存在负空间冲突，净分未达 +0.5",
+      "reportPath": "benchmarks/reports/2026-12-31-gamedev-wet-pixels.md",
+      "shortSummary": "逐帧更自洽，光照取舍不及裸模型",
+      "addedAt": "2026-12-31",
+      "sourceUrl": "https://github.com/DeadInternetStudios/wet-pixels",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2026-12-31",
+        "taskId": "gamedev-custom-mole-lantern-pixel-idle",
+        "mode": "direct",
+        "baselineScore": 8.4,
+        "treatmentScore": 8.6,
+        "delta": 0.2,
+        "reportPath": "benchmarks/reports/2026-12-31-gamedev-wet-pixels.md",
+        "shortSummary": "逐帧更自洽，光照取舍不及裸模型"
       }
     }
   ],
