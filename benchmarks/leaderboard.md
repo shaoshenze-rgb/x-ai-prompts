@@ -4,15 +4,18 @@
   <img src="assets/benchmark-leaderboard.png" alt="Benchmark 实测总榜海报" width="760" />
 </p>
 
-截至 `2026-12-31`，全库累计完成 **96 组** 隔离 A/B 盲测实跑（含 1 条 2024 角色扮演校准反例）：
-- **PASS（通过收录，保留在 `prompts/` 主库）**：**27 条**（`Δ >= +1.5` 且硬探针无倒退）
-- **WATCHLIST（边际有效 / 多轮适配 / 外部视频生图模型受限）**：**28 条**（归档见 [watchlist.md](watchlist.md)）
-- **REJECTED（打假 / 淘汰：天花板饱和、无显著收益或过度工程倒退）**：**41 条**（归档见 [rejected.md](rejected.md)）
+截至 `2027-01-01`，全库累计完成 **99 组** 隔离 A/B 盲测实跑（含 1 条 2024 角色扮演校准反例）：
+- **PASS（通过收录，保留在 `prompts/` 主库）**：**28 条**（`Δ >= +1.5` 且硬探针无倒退）
+- **WATCHLIST（边际有效 / 多轮适配 / 外部视频生图模型受限）**：**29 条**（归档见 [watchlist.md](watchlist.md)）
+- **REJECTED（打假 / 淘汰：天花板饱和、无显著收益或过度工程倒退）**：**42 条**（归档见 [rejected.md](rejected.md)）
 
 ---
 
 | 日期 | 裁决 | 分类 | 提示词标题 | 测试题 | 基准分 → 实测分（Δ） | 硬探针摘要 | 报告 |
 | :--- | :---: | :--- | :--- | :--- | :---: | :--- | :---: |
+| 2027-01-01 | **PASS** | `web` | 视觉设计原理主干：优先级、秩序与明度先行 | `web-01-product-official-site` | `8.0 → 9.8`（**+1.8**） | 厚阴影 `8→2`，`tabular-nums` 无→有，`slopFlags` `0→0`，无紫蓝渐变/假社会证明；真实可交互放大演示，零编造承诺 | [报告](reports/2027-01-01-web-design-principles.md) |
+| 2027-01-01 | WATCHLIST | `workflow` | 多角度代码审查：去重验证后按严重度排序 | `workflow-custom-cache-review` | `8.8 → 9.8`（**+1.0**） | 客套/套话/模糊 `0→0`，总字符 `3469→832`；抓全三类阻断缺陷并给行号证据，但量化参数 `10→3`、列表 `25→0`，分差未达 +1.5 | [报告](reports/2027-01-01-workflow-code-review-skill.md) |
+| 2027-01-01 | REJECTED | `visual` | 仪表盘逐层去 AI 味：间距、颜色、字体与图表重排 | `visual-custom-warehouse-dashboard-redesign` | `8.8 → 8.3`（**-0.5**） | 硬探针 `slopFlags` `0→0` 无倒退；擅删任务要求保留的原文案，趋势图只剩散点仍标「默认折线图」，总分倒退 | [报告](reports/2027-01-01-visual-unslop-dashboard.md) |
 | 2026-12-31 | REJECTED | `gamedev` | 像素美术先锁原生分辨率、支点与接触再动笔 | `gamedev-custom-mole-lantern-pixel-idle` | `8.4 → 8.6`（**+0.2**） | 纯文本规格无 JS/外链探针，`juiceSignals` 与语法探针不适用；逐帧坐标与世界位移更自洽、篇幅 -18%，但光照取舍与待机眨眼不及裸模型，分差未达 +0.5 | [报告](reports/2026-12-31-gamedev-wet-pixels.md) |
 | 2026-12-31 | REJECTED | `visual` | 电商视觉先建证据账本再出主图与文案 | `visual-custom-mountain-cup-listing` | `8.4 → 8.2`（**-0.2**） | 纯文本方案无 HTML 专用探针，`slopFlags` `0→0`；合规证据更严但首图缺文案、自造半折叠且篇幅 +34%，总分倒退 | [报告](reports/2026-12-31-visual-ecommerce-evidence.md) |
 | 2026-12-31 | REJECTED | `coding` | 别过度防御：按入口与契约做最小正确改动 | `coding-custom-formatname-overdefense-review` | `8.9 → 9.0`（**+0.1**） | 客套废话 `0→0`、正文占比 `0.82→0.92`；Treatment 更短更克制，但裸模型已抓到死代码与静默吞错，分差未达 +0.5 | [报告](reports/2026-12-31-coding-stop-overdefending.md) |

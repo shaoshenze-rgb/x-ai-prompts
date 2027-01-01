@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "lastCheckedAt": "2026-12-31T10:25:39+08:00",
-  "lastUpdatedAt": "2026-12-31T10:25:39+08:00",
+  "lastCheckedAt": "2027-01-01T10:17:05+08:00",
+  "lastUpdatedAt": "2027-01-01T10:17:05+08:00",
   "seenTweetIds": [
     "2126754224843473374",
     "2128595523787431957",
@@ -151,7 +151,10 @@
     "https://x.com/Nik7517/status/2135849735151849529",
     "https://github.com/kiteretsu903/codex-please-stop-overdefending",
     "https://github.com/feichanggege/ecommerce-visual-copywriting-skill",
-    "https://github.com/DeadInternetStudios/wet-pixels"
+    "https://github.com/DeadInternetStudios/wet-pixels",
+    "https://github.com/YukiagoTpf/design-principles",
+    "https://github.com/eamodio/code-review-skill",
+    "https://github.com/yasirnoori/unslop-dashboard"
   ],
   "seenSlugs": [
     "coding-scrap-and-rewrite",
@@ -271,7 +274,10 @@
     "visual-snail-story-five-ways",
     "coding-stop-overdefending",
     "visual-ecommerce-evidence-skill",
-    "gamedev-wet-pixels-skill"
+    "gamedev-wet-pixels-skill",
+    "web-design-principles",
+    "workflow-code-review-skill",
+    "visual-unslop-dashboard"
   ],
   "entries": [
     {
@@ -2197,6 +2203,93 @@
         "reportPath": "benchmarks/reports/2026-12-31-gamedev-wet-pixels.md",
         "shortSummary": "逐帧更自洽，光照取舍不及裸模型"
       }
+    },
+    {
+      "slug": "web-design-principles",
+      "category": "web",
+      "title": "视觉设计原理主干：优先级、秩序与明度先行",
+      "author": "YukiagoTpf",
+      "testedAt": "2027-01-01",
+      "taskId": "web-01-product-official-site",
+      "mode": "direct",
+      "baselineScore": 8.0,
+      "treatmentScore": 9.8,
+      "delta": 1.8,
+      "reason": "盲评 +1.8：Treatment 用一句主张锁定唯一卖点，走米白纸感编辑风并做出随指针实时缩放的交互演示；未编造背书/支付/退款/隐私承诺，厚阴影 8→2、tabular-nums 无→有，硬探针无倒退",
+      "reportPath": "benchmarks/reports/2027-01-01-web-design-principles.md",
+      "shortSummary": "用真实交互兑现卖点，零编造",
+      "addedAt": "2027-01-01",
+      "sourceUrl": "https://github.com/YukiagoTpf/design-principles",
+      "status": "accepted",
+      "benchmark": {
+        "verdict": "pass",
+        "testedAt": "2027-01-01",
+        "taskId": "web-01-product-official-site",
+        "mode": "direct",
+        "baselineScore": 8.0,
+        "treatmentScore": 9.8,
+        "delta": 1.8,
+        "reportPath": "benchmarks/reports/2027-01-01-web-design-principles.md",
+        "shortSummary": "用真实交互兑现卖点，零编造"
+      }
+    },
+    {
+      "slug": "workflow-code-review-skill",
+      "category": "workflow",
+      "title": "多角度代码审查：去重验证后按严重度排序",
+      "author": "eamodio",
+      "testedAt": "2027-01-01",
+      "taskId": "workflow-custom-cache-review",
+      "mode": "direct",
+      "baselineScore": 8.8,
+      "treatmentScore": 9.8,
+      "delta": 1.0,
+      "reason": "盲评 +1.0：Treatment 抓全跨用户键缺失、TTL 秒当毫秒与吞异常三项阻断缺陷并给行号证据，篇幅更短；但分差未过 +1.5，且量化参数 10→3、列表项 25→0 下降",
+      "reportPath": "benchmarks/reports/2027-01-01-workflow-code-review-skill.md",
+      "shortSummary": "审查更准更短，分差未达收录线",
+      "addedAt": "2027-01-01",
+      "sourceUrl": "https://github.com/eamodio/code-review-skill",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2027-01-01",
+        "taskId": "workflow-custom-cache-review",
+        "mode": "direct",
+        "baselineScore": 8.8,
+        "treatmentScore": 9.8,
+        "delta": 1.0,
+        "reportPath": "benchmarks/reports/2027-01-01-workflow-code-review-skill.md",
+        "shortSummary": "审查更准更短，分差未达收录线"
+      }
+    },
+    {
+      "slug": "visual-unslop-dashboard",
+      "category": "visual",
+      "title": "仪表盘逐层去 AI 味：间距、颜色、字体与图表重排",
+      "author": "yasirnoori",
+      "testedAt": "2027-01-01",
+      "taskId": "visual-custom-warehouse-dashboard-redesign",
+      "mode": "direct",
+      "baselineScore": 8.8,
+      "treatmentScore": 8.3,
+      "delta": -0.5,
+      "reason": "盲评 -0.5：Treatment 间距刻度与无障碍细节更讲究，但擅自删掉任务要求保留的原稿重复文案，趋势图只剩无连线散点仍标「默认折线图」，总分倒退",
+      "reportPath": "benchmarks/reports/2027-01-01-visual-unslop-dashboard.md",
+      "shortSummary": "细节更讲究但删原文案、图表矛盾",
+      "addedAt": "2027-01-01",
+      "sourceUrl": "https://github.com/yasirnoori/unslop-dashboard",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2027-01-01",
+        "taskId": "visual-custom-warehouse-dashboard-redesign",
+        "mode": "direct",
+        "baselineScore": 8.8,
+        "treatmentScore": 8.3,
+        "delta": -0.5,
+        "reportPath": "benchmarks/reports/2027-01-01-visual-unslop-dashboard.md",
+        "shortSummary": "细节更讲究但删原文案、图表矛盾"
+      }
     }
   ],
   "benchmarkEnabledSince": "2026-12-08",
@@ -3055,6 +3148,35 @@
         "reportPath": "benchmarks/reports/2026-12-31-gamedev-wet-pixels.md",
         "shortSummary": "逐帧更自洽，光照取舍不及裸模型"
       }
+    },
+    {
+      "slug": "visual-unslop-dashboard",
+      "category": "visual",
+      "title": "仪表盘逐层去 AI 味：间距、颜色、字体与图表重排",
+      "author": "yasirnoori",
+      "testedAt": "2027-01-01",
+      "taskId": "visual-custom-warehouse-dashboard-redesign",
+      "mode": "direct",
+      "baselineScore": 8.8,
+      "treatmentScore": 8.3,
+      "delta": -0.5,
+      "reason": "盲评 -0.5：Treatment 间距刻度与无障碍细节更讲究，但擅自删掉任务要求保留的原稿重复文案，趋势图只剩无连线散点仍标「默认折线图」，总分倒退",
+      "reportPath": "benchmarks/reports/2027-01-01-visual-unslop-dashboard.md",
+      "shortSummary": "细节更讲究但删原文案、图表矛盾",
+      "addedAt": "2027-01-01",
+      "sourceUrl": "https://github.com/yasirnoori/unslop-dashboard",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2027-01-01",
+        "taskId": "visual-custom-warehouse-dashboard-redesign",
+        "mode": "direct",
+        "baselineScore": 8.8,
+        "treatmentScore": 8.3,
+        "delta": -0.5,
+        "reportPath": "benchmarks/reports/2027-01-01-visual-unslop-dashboard.md",
+        "shortSummary": "细节更讲究但删原文案、图表矛盾"
+      }
     }
   ],
   "watchlistEntries": [
@@ -3603,6 +3725,35 @@
         "delta": 1.2,
         "reportPath": "benchmarks/reports/2026-12-30-visual-snail-story-five-ways.md",
         "shortSummary": "五形状与三帧结构更完整，分差未达线"
+      }
+    },
+    {
+      "slug": "workflow-code-review-skill",
+      "category": "workflow",
+      "title": "多角度代码审查：去重验证后按严重度排序",
+      "author": "eamodio",
+      "testedAt": "2027-01-01",
+      "taskId": "workflow-custom-cache-review",
+      "mode": "direct",
+      "baselineScore": 8.8,
+      "treatmentScore": 9.8,
+      "delta": 1.0,
+      "reason": "盲评 +1.0：Treatment 抓全跨用户键缺失、TTL 秒当毫秒与吞异常三项阻断缺陷并给行号证据，篇幅更短；但分差未过 +1.5，且量化参数 10→3、列表项 25→0 下降",
+      "reportPath": "benchmarks/reports/2027-01-01-workflow-code-review-skill.md",
+      "shortSummary": "审查更准更短，分差未达收录线",
+      "addedAt": "2027-01-01",
+      "sourceUrl": "https://github.com/eamodio/code-review-skill",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2027-01-01",
+        "taskId": "workflow-custom-cache-review",
+        "mode": "direct",
+        "baselineScore": 8.8,
+        "treatmentScore": 9.8,
+        "delta": 1.0,
+        "reportPath": "benchmarks/reports/2027-01-01-workflow-code-review-skill.md",
+        "shortSummary": "审查更准更短，分差未达收录线"
       }
     }
   ]
