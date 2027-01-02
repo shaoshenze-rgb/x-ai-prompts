@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "lastCheckedAt": "2027-01-01T10:17:05+08:00",
-  "lastUpdatedAt": "2027-01-01T10:17:05+08:00",
+  "lastCheckedAt": "2027-01-02T10:16:00+08:00",
+  "lastUpdatedAt": "2027-01-02T10:16:00+08:00",
   "seenTweetIds": [
     "2126754224843473374",
     "2128595523787431957",
@@ -154,7 +154,10 @@
     "https://github.com/DeadInternetStudios/wet-pixels",
     "https://github.com/YukiagoTpf/design-principles",
     "https://github.com/eamodio/code-review-skill",
-    "https://github.com/yasirnoori/unslop-dashboard"
+    "https://github.com/yasirnoori/unslop-dashboard",
+    "https://github.com/PestoPost/claude-marketing-skills",
+    "https://github.com/zga21/roblox-unslop",
+    "https://github.com/gorpnostic/reverse-predictive-engineering"
   ],
   "seenSlugs": [
     "coding-scrap-and-rewrite",
@@ -277,7 +280,10 @@
     "gamedev-wet-pixels-skill",
     "web-design-principles",
     "workflow-code-review-skill",
-    "visual-unslop-dashboard"
+    "visual-unslop-dashboard",
+    "writing-sound-like-me",
+    "gamedev-roblox-unslop-style-bible",
+    "coding-rpe-server-rebuild"
   ],
   "entries": [
     {
@@ -2290,6 +2296,93 @@
         "reportPath": "benchmarks/reports/2027-01-01-visual-unslop-dashboard.md",
         "shortSummary": "细节更讲究但删原文案、图表矛盾"
       }
+    },
+    {
+      "slug": "writing-sound-like-me",
+      "category": "writing",
+      "title": "先量自己的声音再改稿：保留怪习惯，逐条修 AI 腔",
+      "author": "PestoPost",
+      "testedAt": "2027-01-02",
+      "taskId": "writing-custom-voice-guide-rewrite",
+      "mode": "direct",
+      "baselineScore": 7.3,
+      "treatmentScore": 9.2,
+      "delta": 1.9,
+      "reason": "盲评 +1.9：Treatment 的声音指南带句长统计与原句证据，改写守住 180～260 字与全部事实数字，无编造经历且删掉客套模板；Baseline 新增未给的测试经历、结尾客服腔。",
+      "reportPath": "benchmarks/reports/2027-01-02-writing-sound-like-me.md",
+      "shortSummary": "先量作者声音再改稿，零编造",
+      "addedAt": "2027-01-02",
+      "sourceUrl": "https://github.com/PestoPost/claude-marketing-skills",
+      "status": "accepted",
+      "benchmark": {
+        "verdict": "pass",
+        "testedAt": "2027-01-02",
+        "taskId": "writing-custom-voice-guide-rewrite",
+        "mode": "direct",
+        "baselineScore": 7.3,
+        "treatmentScore": 9.2,
+        "delta": 1.9,
+        "reportPath": "benchmarks/reports/2027-01-02-writing-sound-like-me.md",
+        "shortSummary": "先量作者声音再改稿，零编造"
+      }
+    },
+    {
+      "slug": "gamedev-roblox-unslop-style-bible",
+      "category": "gamedev",
+      "title": "Roblox 风格圣经：先钉死设定、色板、声音与硬规则",
+      "author": "zga21",
+      "testedAt": "2027-01-02",
+      "taskId": "gamedev-custom-rain-alley-style-bible",
+      "mode": "direct",
+      "baselineScore": 8.7,
+      "treatmentScore": 9.1,
+      "delta": 0.4,
+      "reason": "盲评 +0.4（原始加权差 +0.48）：Treatment 诚实边界、具体物件与手机外放响度更好，但循环时长/24 家音高/无音乐又加口琴/换名测试多处矛盾，原始分差未达 +0.5。",
+      "reportPath": "benchmarks/reports/2027-01-02-gamedev-roblox-unslop-style-bible.md",
+      "shortSummary": "细节具体但内部口径多处矛盾",
+      "addedAt": "2027-01-02",
+      "sourceUrl": "https://github.com/zga21/roblox-unslop",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2027-01-02",
+        "taskId": "gamedev-custom-rain-alley-style-bible",
+        "mode": "direct",
+        "baselineScore": 8.7,
+        "treatmentScore": 9.1,
+        "delta": 0.4,
+        "reportPath": "benchmarks/reports/2027-01-02-gamedev-roblox-unslop-style-bible.md",
+        "shortSummary": "细节具体但内部口径多处矛盾"
+      }
+    },
+    {
+      "slug": "coding-rpe-server-rebuild",
+      "category": "coding",
+      "title": "反向预测工程：从客户端期望重建缺失服务器",
+      "author": "gorpnostic",
+      "testedAt": "2027-01-02",
+      "taskId": "coding-custom-toss-game-server-rebuild",
+      "mode": "direct",
+      "baselineScore": 8.4,
+      "treatmentScore": 9.2,
+      "delta": 0.8,
+      "reason": "盲评 +0.8：Treatment 明确无实测不标 PROVEN、抓全 per-recipient ackSeq 与幂等/重连细节且不冒称已跑通；但篇幅约 1.58 倍、未做真实双臂联调，分差未达 +1.5。",
+      "reportPath": "benchmarks/reports/2027-01-02-coding-rpe-server-rebuild.md",
+      "shortSummary": "证据标签更严谨，篇幅偏长",
+      "addedAt": "2027-01-02",
+      "sourceUrl": "https://github.com/gorpnostic/reverse-predictive-engineering",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2027-01-02",
+        "taskId": "coding-custom-toss-game-server-rebuild",
+        "mode": "direct",
+        "baselineScore": 8.4,
+        "treatmentScore": 9.2,
+        "delta": 0.8,
+        "reportPath": "benchmarks/reports/2027-01-02-coding-rpe-server-rebuild.md",
+        "shortSummary": "证据标签更严谨，篇幅偏长"
+      }
     }
   ],
   "benchmarkEnabledSince": "2026-12-08",
@@ -3177,6 +3270,35 @@
         "reportPath": "benchmarks/reports/2027-01-01-visual-unslop-dashboard.md",
         "shortSummary": "细节更讲究但删原文案、图表矛盾"
       }
+    },
+    {
+      "slug": "gamedev-roblox-unslop-style-bible",
+      "category": "gamedev",
+      "title": "Roblox 风格圣经：先钉死设定、色板、声音与硬规则",
+      "author": "zga21",
+      "testedAt": "2027-01-02",
+      "taskId": "gamedev-custom-rain-alley-style-bible",
+      "mode": "direct",
+      "baselineScore": 8.7,
+      "treatmentScore": 9.1,
+      "delta": 0.4,
+      "reason": "盲评 +0.4（原始加权差 +0.48）：Treatment 诚实边界、具体物件与手机外放响度更好，但循环时长/24 家音高/无音乐又加口琴/换名测试多处矛盾，原始分差未达 +0.5。",
+      "reportPath": "benchmarks/reports/2027-01-02-gamedev-roblox-unslop-style-bible.md",
+      "shortSummary": "细节具体但内部口径多处矛盾",
+      "addedAt": "2027-01-02",
+      "sourceUrl": "https://github.com/zga21/roblox-unslop",
+      "status": "rejected",
+      "benchmark": {
+        "verdict": "rejected",
+        "testedAt": "2027-01-02",
+        "taskId": "gamedev-custom-rain-alley-style-bible",
+        "mode": "direct",
+        "baselineScore": 8.7,
+        "treatmentScore": 9.1,
+        "delta": 0.4,
+        "reportPath": "benchmarks/reports/2027-01-02-gamedev-roblox-unslop-style-bible.md",
+        "shortSummary": "细节具体但内部口径多处矛盾"
+      }
     }
   ],
   "watchlistEntries": [
@@ -3754,6 +3876,35 @@
         "delta": 1.0,
         "reportPath": "benchmarks/reports/2027-01-01-workflow-code-review-skill.md",
         "shortSummary": "审查更准更短，分差未达收录线"
+      }
+    },
+    {
+      "slug": "coding-rpe-server-rebuild",
+      "category": "coding",
+      "title": "反向预测工程：从客户端期望重建缺失服务器",
+      "author": "gorpnostic",
+      "testedAt": "2027-01-02",
+      "taskId": "coding-custom-toss-game-server-rebuild",
+      "mode": "direct",
+      "baselineScore": 8.4,
+      "treatmentScore": 9.2,
+      "delta": 0.8,
+      "reason": "盲评 +0.8：Treatment 明确无实测不标 PROVEN、抓全 per-recipient ackSeq 与幂等/重连细节且不冒称已跑通；但篇幅约 1.58 倍、未做真实双臂联调，分差未达 +1.5。",
+      "reportPath": "benchmarks/reports/2027-01-02-coding-rpe-server-rebuild.md",
+      "shortSummary": "证据标签更严谨，篇幅偏长",
+      "addedAt": "2027-01-02",
+      "sourceUrl": "https://github.com/gorpnostic/reverse-predictive-engineering",
+      "status": "watchlist",
+      "benchmark": {
+        "verdict": "watchlist",
+        "testedAt": "2027-01-02",
+        "taskId": "coding-custom-toss-game-server-rebuild",
+        "mode": "direct",
+        "baselineScore": 8.4,
+        "treatmentScore": 9.2,
+        "delta": 0.8,
+        "reportPath": "benchmarks/reports/2027-01-02-coding-rpe-server-rebuild.md",
+        "shortSummary": "证据标签更严谨，篇幅偏长"
       }
     }
   ]
